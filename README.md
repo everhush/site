@@ -15,3 +15,5 @@ The display name is defined once in `config.tsx`. Social URLs are configured in 
 Production smoke checks: after `npm run build` and `npm start`, run `npm run test:smoke` in another terminal. The checks exercise the home, content routes, idea hierarchy, RSS, manifest, logo and invalid idea paths. Use `TEST_ORIGIN` for a different local origin.
 
 CI also runs isolated Playwright Chromium checks at desktop and mobile sizes, verifies theme persistence and navigation, and runs automated axe WCAG A/AA checks. Visual screenshots and accessibility results are available in the `site-visual-checks` workflow artifact. Browser test tools are isolated from production dependencies. Automated checks do not establish complete WCAG compliance.
+
+The hero's decorative SVG accent uses a native scroll timeline over the first 320 CSS pixels of document scrolling. It remains stationary without scrolling, reverses on upward scrolling, and is static with reduced motion or unsupported browsers. Browser checks cover these behaviors at desktop and mobile viewport widths.

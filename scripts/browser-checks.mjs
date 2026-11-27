@@ -43,6 +43,41 @@ async function noOverflow(page, name) {
 }
 
 try {
+  // Scroll-linked decoration: no elapsed-time animation, reversible, reduced-motion safe.
+  const motionResults = []
+  for (const width of [1440, 390]) {
+    const context = await browser.newContext({ viewport: { width, height: 700 }, reducedMotion: "no-preference" })
+    const motion = await context.newPage()
+    await motion.goto(origin)
+    const accent = motion.locator(".orbit-accent")
+    await accent.waitFor()
+    await motion.evaluate(() => document.fonts.ready)
+    const transform = () => accent.evaluate(el => getComputedStyle(el).transform)
+    const settle = () => motion.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await settle()
+    assert.ok(await motion.evaluate(() => CSS.supports("animation-timeline", "scroll()")), "Chromium should support scroll timelines")
+    const start = await transform()
+    await motion.waitForTimeout(1800)
+    assert.equal(await transform(), start, "No time-driven animation on initial load")
+    await motion.evaluate(() => window.scrollTo(0, 120))
+    await motion.waitForFunction(initial => getComputedStyle(document.querySelector(".orbit-accent")).transform !== initial, start)
+    const scrolled = await transform()
+    await motion.waitForTimeout(300)
+    assert.equal(await transform(), scrolled, "Motion must stop when scrolling stops")
+    await motion.evaluate(() => window.scrollTo(0, 0))
+    await motion.waitForFunction(initial => getComputedStyle(document.querySelector(".orbit-accent")).transform === initial, start)
+    await motion.emulateMedia({ reducedMotion: "reduce" })
+    await settle()
+    const reduced = await transform()
+    await motion.evaluate(() => window.scrollTo(0, 120))
+    await settle()
+    assert.equal(await transform(), reduced, "Reduced motion must disable scroll animation")
+    motionResults.push({ width, start, scrolled, reduced, passed: true })
+    await context.close()
+  }
+  writeFileSync(out + "/scroll-motion.json", JSON.stringify(motionResults, null, 2))
+  console.log("Scroll-linked SVG animation verified: idle, scroll, pause, reverse and reduced motion")
+
   const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })
   const page = await desktop.newPage()
   page.on("pageerror", error => failures.push("Desktop page error: " + error.message))
