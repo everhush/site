@@ -12,7 +12,7 @@ export type ProjectType = {
 export const siteOwner = "Migknight"
 export const siteName = "Migknight"
 export const siteTitle = "Migknight"
-export const siteDescription = "Building open software and useful automation, while supporting early entrepreneurs, research and artistic work."
+export const siteDescription = "An umbrella organization bringing promising projects and ideas together through open development and collaboration."
 export const siteTagline = "Innovating convenience and royalty free automations."
 export const siteImage = "/logo.svg"
 export const organizationUrl = "https://github.com/migknight"
@@ -31,13 +31,10 @@ export function About() {
       <h1 className="text-3xl font-extrabold sm:text-4xl">{siteName}</h1>
       <p className="text-lg font-medium">{siteTagline}</p>
       <p className="leading-relaxed sm:text-lg">
-        Migknight aims to liberate software and make useful technology more
-        accessible through open development and thoughtful automation.
-        We welcome early entrepreneurs, researchers, developers and artists.
+        Migknight was formed to bring promising projects and ideas that were previously pursued independently, often without the support or attention they deserved, under one umbrella. We aim to create a shared place where people can discover these projects, collaborate and combine their efforts to build on them. We also welcome other promising projects that could benefit from greater visibility and community support.
       </p>
       <p className="leading-relaxed sm:text-lg">
-        If your idea aligns with our direction and we have the expertise and
-        capacity to contribute, we will do our best to help.
+        Our aim is to liberate software and make useful technology more accessible through open development and thoughtful automation. Beyond software, we want to support early-stage entrepreneurs, researchers and artists. If your ideas align with our direction and we have the relevant expertise and capacity, we will do our best to help.
       </p>
     </section>
   )
