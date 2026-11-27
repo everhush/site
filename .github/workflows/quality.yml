@@ -31,3 +31,24 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true; cat /tmp/site.log' EXIT
           npm run test:smoke
+      - name: Install isolated browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/site-ui" --no-save --no-package-lock playwright@1.56.1 axe-core@4.10.3
+          "$RUNNER_TEMP/site-ui/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test browser interactions and accessibility
+        env:
+          BROWSER_TEST_ROOT: ${{ runner.temp }}/site-ui
+        run: |
+          npm start > /tmp/site-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/site-browser.log' EXIT
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ > /dev/null && break; sleep 1; done
+          node scripts/browser-checks.mjs
+      - name: Upload visual and accessibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-visual-checks
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14

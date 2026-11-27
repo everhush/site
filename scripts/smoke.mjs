@@ -1,10 +1,30 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync, existsSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import path from "node:path"
+import matter from "gray-matter"
 
 const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3000"
 const config = readFileSync(new URL("../config.tsx", import.meta.url), "utf8")
 const name = config.match(/export const siteName = "([^"]+)"/)?.[1]
 assert.ok(name, "Organization display name must be set in config")
+try {
+  const duplicated = execFileSync("git", ["grep", "-inF", name, "--", ".", ":(exclude)config.tsx"], { encoding: "utf8" })
+  assert.fail("Display name repeated outside config.tsx:\n" + duplicated)
+} catch (error) {
+  if (error.status !== 1) throw error
+}
+
+function pages(dir) {
+  if (!existsSync(dir)) return []
+  return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const file = path.join(dir, entry.name)
+    if (entry.isDirectory()) return pages(file)
+    if (entry.name !== "page.md") return []
+    const { data } = matter(readFileSync(file, "utf8"))
+    return data.draft ? [] : [file]
+  })
+}
 
 async function get(path, expected = 200) {
   const response = await fetch(new URL(path, origin))
@@ -21,10 +41,18 @@ assert.ok(ready, "Production server did not become ready")
 
 const home = await (await get("/")).text()
 assert.ok(home.includes(name))
-assert.ok(home.includes("Featured Projects"))
+assert.equal(home.includes(">Recent posts<"), pages("content/posts").length > 0, "Recent posts visibility")
 assert.ok(home.includes("Color theme"))
 assert.ok(!home.includes("Source code (AGPL)"))
-for (const path of ["/projects", "/posts", "/ideas", "/ideas/gsoc", "/ideas/gsoc/2027", "/ideas/gsoc/2027/agent-platform", "/ideas/gsoc/2027/collaboration-workspace", "/logo.svg"]) await get(path)
+for (const route of ["/projects", "/posts", "/ideas", "/logo.svg"]) await get(route)
+const ideaRoutes = new Set()
+for (const file of pages("content/ideas")) {
+  const parts = path.relative("content/ideas", path.dirname(file)).split(path.sep)
+  if (parts.length !== 3) continue
+  for (let n = 1; n <= parts.length; n++) ideaRoutes.add("/ideas/" + parts.slice(0, n).join("/"))
+}
+for (const route of ideaRoutes) await get(route)
+for (const file of pages("content/posts")) await get("/posts/" + path.basename(path.dirname(file)))
 await get("/ideas/gsoc/2027/nonexistent-idea", 404)
 const manifest = await (await get("/manifest.webmanifest")).json()
 assert.equal(manifest.name, name)

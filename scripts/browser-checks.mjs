@@ -1,0 +1,105 @@
+import assert from "node:assert/strict"
+import { createRequire } from "node:module"
+import { mkdirSync, writeFileSync } from "node:fs"
+import path from "node:path"
+
+const root = process.env.BROWSER_TEST_ROOT
+assert.ok(root, "Set BROWSER_TEST_ROOT to a directory containing playwright and axe-core")
+const require = createRequire(path.join(root, "package.json"))
+const { chromium } = require("playwright")
+const axe = require.resolve("axe-core/axe.min.js")
+const origin = process.env.TEST_ORIGIN || "http://127.0.0.1:3000"
+const out = "test-results"
+mkdirSync(out, { recursive: true })
+const browser = await chromium.launch({ headless: true })
+const reports = []
+const failures = []
+
+async function audit(page, name) {
+  await page.addScriptTag({ path: axe })
+  const result = await page.evaluate(() => window.axe.run(document, {
+    runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+  }))
+  const violations = result.violations.map(v => ({
+    id: v.id, impact: v.impact, help: v.help,
+    nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })),
+  }))
+  reports.push({ name, violations })
+  for (const violation of violations) failures.push(name + ": " + violation.id)
+}
+
+async function theme(page, label, id) {
+  await page.locator('summary[aria-label^="Theme:"]').click()
+  await page.getByRole("button", { name: label, exact: true }).click()
+  await page.waitForFunction(value => document.documentElement.dataset.theme === value, id)
+}
+
+async function noOverflow(page, name) {
+  const sizes = await page.evaluate(() => ({
+    content: document.documentElement.scrollWidth,
+    viewport: document.documentElement.clientWidth,
+  }))
+  assert.ok(sizes.content <= sizes.viewport + 1, name + " has horizontal overflow: " + JSON.stringify(sizes))
+}
+
+try {
+  const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })
+  const page = await desktop.newPage()
+  page.on("pageerror", error => failures.push("Desktop page error: " + error.message))
+  await page.goto(origin)
+  await page.locator("#organization-name").waitFor()
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "dracula")
+  const brand = await page.locator("#organization-name").boundingBox()
+  const logo = await page.locator(".logo-stage").boundingBox()
+  assert.ok(brand && logo && brand.y >= logo.y + logo.height - 1, "Name should be below logo")
+  const social = await page.getByRole("link", { name: "GitHub", exact: true }).boundingBox()
+  const hero = await page.locator(".hero-panel").boundingBox()
+  assert.ok(social && hero && Math.abs(social.x + social.width / 2 - hero.x - hero.width / 2) < 8, "Single social link should be centered")
+  await noOverflow(page, "Desktop")
+  await page.screenshot({ path: out + "/desktop-dracula.png", fullPage: true, animations: "disabled" })
+  await audit(page, "home-dracula")
+  for (const [label, id] of [["Dim", "dim"], ["Night", "night"], ["Cupcake", "cupcake"], ["Light", "light"]]) {
+    await theme(page, label, id)
+    await noOverflow(page, "Theme " + id)
+    await audit(page, "home-" + id)
+  }
+  await page.reload()
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "light")
+  await page.screenshot({ path: out + "/desktop-light.png", fullPage: true, animations: "disabled" })
+  await theme(page, "Dracula", "dracula")
+  for (const route of ["/projects", "/posts", "/ideas", "/ideas/gsoc/2027"]) {
+    const response = await page.goto(origin + route)
+    assert.equal(response.status(), 200, route)
+    await noOverflow(page, route)
+    await audit(page, route)
+  }
+  await desktop.close()
+
+  for (const width of [390, 320]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" })
+    const mobile = await context.newPage()
+    mobile.on("pageerror", error => failures.push("Mobile page error: " + error.message))
+    await mobile.goto(origin)
+    await mobile.waitForFunction(() => document.documentElement.dataset.theme === "dracula")
+    await noOverflow(mobile, "Mobile " + width)
+    await mobile.screenshot({ path: out + "/mobile-" + width + ".png", fullPage: true, animations: "disabled" })
+    const menu = mobile.getByLabel("Open navigation")
+    await menu.click()
+    assert.ok(await mobile.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Ideas", exact: true }).isVisible())
+    await noOverflow(mobile, "Mobile open menu " + width)
+    if (width === 390) await mobile.screenshot({ path: out + "/mobile-menu.png", animations: "disabled" })
+    await menu.press("Escape")
+    assert.equal(await menu.locator("..").getAttribute("open"), null)
+    await theme(mobile, "Cupcake", "cupcake")
+    await mobile.reload()
+    await mobile.waitForFunction(() => document.documentElement.dataset.theme === "cupcake")
+    await noOverflow(mobile, "Mobile Cupcake " + width)
+    await audit(mobile, "mobile-" + width + "-cupcake")
+    await context.close()
+  }
+} finally {
+  writeFileSync(out + "/accessibility.json", JSON.stringify({ reports, failures }, null, 2))
+  await browser.close()
+}
+assert.deepEqual(failures, [], "Browser and accessibility violations")
+console.log("Desktop/mobile layout, theme persistence, navigation, reduced-motion screenshots and accessibility checks passed")
