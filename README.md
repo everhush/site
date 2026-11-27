@@ -1,4 +1,4 @@
-# Migknight site
+# Midknight site
 
 Organization website baseline. Run `npm ci`, `npm run dev`, `npm run typecheck`, and `npm run build`. The site retains the reusable Next.js, DaisyUI, Markdown, RSS and service-worker foundation. The homepage follows the original portfolio section order: organization hero, recent posts (hidden when empty), featured projects, ideas. Two sample projects and two sample ideas are visibly marked as placeholders; no posts are published. Nightglyph is the organization mark. The broader homepage, ideas and GSoC work is tracked in the organization planning repository.
 
