@@ -2,6 +2,7 @@
 title: Collaboration workspace — sample idea
 description: A temporary example of a versioned collaboration workspace idea.
 placeholder: true
+updated: 2026-11-27
 ---
 
 ## Background

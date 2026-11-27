@@ -2,6 +2,7 @@
 title: Agent platform — sample idea
 description: A temporary example of a human-in-the-loop agent idea.
 placeholder: true
+updated: 2026-11-27
 ---
 
 ## Background

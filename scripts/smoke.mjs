@@ -52,7 +52,12 @@ for (const file of pages("content/ideas")) {
   for (let n = 1; n <= parts.length; n++) ideaRoutes.add("/ideas/" + parts.slice(0, n).join("/"))
 }
 for (const route of ideaRoutes) await get(route)
-for (const file of pages("content/posts")) await get("/posts/" + path.basename(path.dirname(file)))
+const postRoutes = new Set()
+for (const file of pages("content/posts")) {
+  const parts = path.relative("content/posts", path.dirname(file)).split(path.sep)
+  for (let n = 1; n <= parts.length; n++) postRoutes.add("/posts/" + parts.slice(0,n).map(encodeURIComponent).join("/"))
+}
+for (const route of postRoutes) await get(route)
 await get("/ideas/gsoc/2027/nonexistent-idea", 404)
 const manifest = await (await get("/manifest.webmanifest")).json()
 assert.equal(manifest.name, name)

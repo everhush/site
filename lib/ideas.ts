@@ -1,55 +1,29 @@
-import fs from "node:fs"
-import path from "node:path"
-import matter from "gray-matter"
+import { getMarkdownPages } from "@/lib/markdown-content"
+import { compareEntries, contentHref, folderLabel, type ContentEntry } from "@/lib/content-tree"
 
-const root = path.join(process.cwd(), "content", "ideas")
-const validSegment = (value: string) => /^[a-z0-9][a-z0-9-]*$/.test(value)
-
-export type Idea = {
+export type Idea = ContentEntry & {
   program: string
   year: string
   slug: string
-  title: string
-  description: string
   placeholder: boolean
   content: string
 }
-
-function directories(directory: string) {
-  if (!fs.existsSync(directory)) return []
-  return fs.readdirSync(directory, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && validSegment(entry.name))
-    .map(entry => entry.name)
-    .sort()
-}
-
-export function programName(program: string) {
-  return program === "gsoc" ? "Google Summer of Code" : program
-}
-
-export function ideaHref(idea: Idea) {
-  return "/ideas/" + [idea.program, idea.year, idea.slug].join("/")
-}
-
+export const programName = folderLabel
+export function ideaHref(idea: Idea) { return idea.href }
 export function getIdeas(): Idea[] {
-  const ideas: Idea[] = []
-  for (const program of directories(root)) {
-    for (const year of directories(path.join(root, program))) {
-      if (!/^\d{4}$/.test(year)) continue
-      const group = path.join(root, program, year)
-      for (const slug of directories(group)) {
-        const file = path.join(group, slug, "page.md")
-        if (!fs.existsSync(file)) continue
-        const { data, content } = matter(fs.readFileSync(file, "utf8"))
-        if (data.draft || typeof data.title !== "string") continue
-        ideas.push({
-          program, year, slug, title: data.title,
-          description: typeof data.description === "string" ? data.description : "",
-          placeholder: data.placeholder === true,
-          content,
-        })
-      }
-    }
-  }
-  return ideas.sort((a, b) => b.year.localeCompare(a.year) || a.program.localeCompare(b.program) || a.title.localeCompare(b.title))
+  return getMarkdownPages("ideas").flatMap(page => {
+    const [program, year, slug] = page.segments
+    const { metadata, content } = page
+    if (page.segments.length !== 3 || !/^[a-z0-9][a-z0-9-]*$/.test(program) || !/^\d{4}$/.test(year) || !/^[a-z0-9][a-z0-9-]*$/.test(slug) || !metadata.title) return []
+    return [{
+      program, year, slug, segments: page.segments, href: contentHref("ideas", page.segments),
+      title: metadata.title, description: metadata.description ?? "",
+      date: metadata.date, updated: metadata.updated, placeholder: metadata.placeholder === true, content,
+      badges: [programName(program) + " " + year, ...(metadata.placeholder ? ["Placeholder"] : [])],
+    }]
+  }).sort(compareEntries)
+}
+export function ideaEntry(idea: Idea): ContentEntry {
+  const { segments, href, title, description, date, updated, badges } = idea
+  return { segments, href, title, description, date, updated, badges }
 }

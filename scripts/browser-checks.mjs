@@ -108,6 +108,22 @@ try {
     await noOverflow(page, route)
     await audit(page, route)
   }
+  await page.goto(origin + "/ideas")
+  const program = page.locator('details[data-content-group="gsoc"]')
+  const year = page.locator('details[data-content-group="gsoc/2027"]')
+  await program.waitFor()
+  assert.equal(await program.evaluate(el => el.open), true)
+  assert.equal(await year.evaluate(el => el.open), true)
+  await year.locator(":scope > summary").click()
+  assert.equal(await year.evaluate(el => el.open), false)
+  await year.locator(":scope > summary").press("Enter")
+  assert.equal(await year.evaluate(el => el.open), true)
+  await page.getByRole("searchbox", { name: "Search ideas" }).fill("agent platform")
+  await page.getByRole("link", { name: /Agent platform.*sample idea/ }).waitFor()
+  assert.equal(await page.getByRole("link", { name: /Collaboration workspace.*sample idea/ }).count(), 0)
+  await page.getByRole("searchbox", { name: "Search ideas" }).fill("")
+  await page.screenshot({ path: out + "/ideas-hierarchy.png", fullPage: true, animations: "disabled" })
+  console.log("Nested idea disclosures, keyboard and search passed")
   await desktop.close()
 
   for (const width of [390, 320]) {

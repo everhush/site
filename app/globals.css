@@ -45,3 +45,8 @@ html { scroll-padding-bottom: 6rem; }
   .orbit-accent { animation: none; }
   .site-card { transition: none; }
 }
+
+.content-disclosure > summary::-webkit-details-marker { display: none; }
+.content-disclosure > summary > span > .content-chevron { transition: transform 150ms ease; }
+.content-disclosure[open] > summary > span > .content-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .content-disclosure > summary > span > .content-chevron { transition: none; } }
