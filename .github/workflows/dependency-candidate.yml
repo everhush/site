@@ -1,0 +1,43 @@
+name: Dependency update candidate
+
+on:
+  push:
+    branches: [maintenance/dependency-audit]
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Resolve compatible dependency fixes
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact next@15.5.29 @serwist/next@9.6.0
+          npm audit fix --package-lock-only --ignore-scripts || true
+          npm audit --json > /tmp/candidate-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("/tmp/candidate-audit.json","utf8")); console.log("CANDIDATE_AUDIT "+JSON.stringify({summary:a.metadata?.vulnerabilities,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable}))}));'
+          git diff --stat
+          git diff -- package.json
+      - name: Export exact candidate bytes for review
+        run: |
+          for f in package.json package-lock.json; do
+            echo "CANDIDATE_FILE $f $(git hash-object "$f")"
+            base64 -w 3000 "$f" | sed "s/^/CANDIDATE_DATA $f /"
+          done
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Test production routes
+        run: |
+          node node_modules/next/dist/bin/next start > /tmp/site.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/site.log' EXIT
+          npm run test:smoke
