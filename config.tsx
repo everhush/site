@@ -35,7 +35,7 @@ export const routes: routesType[] = [
 
 export function About() {
   return (
-    <section className="space-y-5">
+    <div className="space-y-5">
       <p className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{siteTagline}</p>
       <p className="leading-relaxed text-base-content/85 sm:text-base">
         {siteName} was formed to bring promising projects and ideas that were previously pursued independently, often without the support or attention they deserved, under one umbrella. We aim to create a shared place where people can discover these projects, collaborate and combine their efforts to build on them. We also welcome other promising projects that could benefit from greater visibility and community support.
@@ -43,7 +43,7 @@ export function About() {
       <p className="leading-relaxed text-base-content/85 sm:text-base">
         Our aim is to liberate software and make useful technology more accessible through open development and thoughtful automation. Beyond software, we want to support early-stage entrepreneurs, researchers and artists. If your ideas align with our direction and we have the relevant expertise and capacity, we will do our best to help.
       </p>
-    </section>
+    </div>
   )
 }
 

@@ -7,12 +7,12 @@ export default async function RecentPosts() {
   if (posts.length === 0) return null
 
   return (
-    <section className="pb-24">
-      <h2 className="mb-12 text-3xl font-bold">Recent posts</h2>
+    <section className="mb-16 md:mb-20">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Recent posts</h2>
+        <Link href="/posts" className="btn btn-ghost btn-sm rounded-xl">All posts <span aria-hidden="true">→</span></Link>
+      </div>
       <Posts posts={posts} />
-      <Link href="/posts" className="link btn btn-ghost mt-8 inline-flex gap-2 underline-offset-2">
-        All posts
-      </Link>
     </section>
   )
 }

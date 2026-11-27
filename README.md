@@ -11,3 +11,5 @@ Modified on 2026-11-27. Source is available under the existing GNU AGPL license;
 - Ideas: add `content/ideas/<program>/<year>/<slug>/page.md` with title, description, optional draft and placeholder flags. Program/year/detail pages are discovered from folders; no manual route registration needed. Example: `/ideas/gsoc/2027/agent-platform`.
 
 The display name is defined once in `config.tsx`. Social URLs are configured in the same file; unset mail, X and Discord entries are hidden, and active buttons center automatically. The web manifest is generated from config. Website source remains accessible from /projects.
+
+Production smoke checks: after `npm run build` and `npm start`, run `npm run test:smoke` in another terminal. The checks exercise the home, content routes, idea hierarchy, RSS, manifest, logo and invalid idea paths. Use `TEST_ORIGIN` for a different local origin.

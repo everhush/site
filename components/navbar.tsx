@@ -3,13 +3,20 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import ThemeToggle from "@/components/themeToggle"
 import { routes, siteImage, siteName } from "@/config"
 
 export default function FloatingNavbar() {
   const pathname = usePathname()
   const mobile = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !mobile.current?.contains(event.target)) mobile.current?.removeAttribute("open")
+    }
+    document.addEventListener("pointerdown", dismiss)
+    return () => document.removeEventListener("pointerdown", dismiss)
+  }, [])
   const active = (link: string) => pathname === link || pathname.startsWith(link + "/")
   return (
     <nav aria-label="Main navigation" className="floating-nav fixed z-50 left-1/2 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-base-content/15 bg-base-100/85 backdrop-blur-xl shadow-lg">

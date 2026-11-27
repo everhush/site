@@ -4,11 +4,11 @@ import { useEffect, useRef, useState } from "react"
 import { useTheme } from "next-themes"
 
 const themes = [
-  { id: "dracula", label: "Dracula", colors: ["#282a36", "#ff79c6", "#bd93f9"] },
-  { id: "dim", label: "Dim", colors: ["#2a303c", "#9fe88d", "#ff7d5c"] },
-  { id: "night", label: "Night", colors: ["#0f172a", "#38bdf8", "#818cf8"] },
-  { id: "cupcake", label: "Cupcake", colors: ["#faf7f5", "#65c3c8", "#ef9fbc"] },
-  { id: "light", label: "Light", colors: ["#ffffff", "#422ad5", "#f43098"] },
+  { id: "dracula", label: "Dracula" },
+  { id: "dim", label: "Dim" },
+  { id: "night", label: "Night" },
+  { id: "cupcake", label: "Cupcake" },
+  { id: "light", label: "Light" },
 ]
 
 export default function ThemeToggle() {
@@ -39,7 +39,7 @@ export default function ThemeToggle() {
           <button key={item.id} type="button" aria-pressed={selected.id === item.id} className={"flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-base-200 " + (selected.id === item.id ? "bg-base-200 font-semibold" : "")} onClick={() => {
             setTheme(item.id); menu.current?.removeAttribute("open"); menu.current?.querySelector("summary")?.focus()
           }}>
-            <span className="flex overflow-hidden rounded-md border border-base-content/20" aria-hidden="true">{item.colors.map(color => <span key={color} className="h-5 w-2" style={{ backgroundColor: color }} />)}</span>
+            <span data-theme={item.id} className="flex overflow-hidden rounded-md border border-base-content/20" aria-hidden="true"><span className="h-5 w-2 bg-base-100" /><span className="h-5 w-2 bg-primary" /><span className="h-5 w-2 bg-secondary" /></span>
             <span className="flex-1">{item.label}</span>
             {selected.id === item.id && <span aria-hidden="true">✓</span>}
           </button>

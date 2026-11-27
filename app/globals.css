@@ -12,14 +12,14 @@ html { scroll-padding-bottom: 6rem; }
 .logo-stage {
   background: radial-gradient(circle, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 66%);
 }
-.orbit-accent { transform-origin: 150px 150px; animation: orbit 28s linear infinite; }
-@keyframes orbit { to { transform: rotate(360deg); } }
+.orbit-accent { transform-origin: 150px 150px; animation: orbit-intro 1.6s ease-out both; }
+@keyframes orbit-intro { from { transform: rotate(-18deg); opacity: 0; } to { transform: rotate(0deg); opacity: 1; } }
 .floating-nav { bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 .site-card {
   border: 1px solid color-mix(in oklab, var(--color-base-content) 13%, transparent);
   border-radius: 1rem;
   background: var(--color-base-100);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 .site-card:hover, .site-card:focus-within {
   border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
