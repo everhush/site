@@ -1,0 +1,16 @@
+{
+  "name": "Migknight",
+  "short_name": "Migknight",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#171321",
+  "background_color": "#171321",
+  "start_url": "/",
+  "display": "standalone"
+}
