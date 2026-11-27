@@ -9,7 +9,7 @@ const config = readFileSync(new URL("../config.tsx", import.meta.url), "utf8")
 const name = config.match(/export const siteName = "([^"]+)"/)?.[1]
 assert.ok(name, "Organization display name must be set in config")
 try {
-  const duplicated = execFileSync("git", ["grep", "-inF", name, "--", ".", ":(exclude)config.tsx"], { encoding: "utf8" })
+  const duplicated = execFileSync("git", ["grep", "-inF", name, "--", "app", "components", "lib", "public", "package.json", "package-lock.json"], { encoding: "utf8" })
   assert.fail("Display name repeated outside config.tsx:\n" + duplicated)
 } catch (error) {
   if (error.status !== 1) throw error

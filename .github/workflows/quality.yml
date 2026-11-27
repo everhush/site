@@ -27,14 +27,14 @@ jobs:
         run: |
           mkdir -p test-results
           npm audit --json > test-results/dependency-audit.json || true
-          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("test-results/dependency-audit.json","utf8")); console.log(JSON.stringify({summary:a.metadata?.vulnerabilities,production:a.metadata?.dependencies,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("test-results/dependency-audit.json","utf8")); console.log(JSON.stringify({summary:a.metadata?.vulnerabilities,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable}))},null,2)); if (!a.metadata?.vulnerabilities || a.metadata.vulnerabilities.critical > 0) process.exitCode=1'
       - run: npm run typecheck
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
       - name: Test production routes
         run: |
-          npm start > /tmp/site.log 2>&1 &
+          node node_modules/next/dist/bin/next start > /tmp/site.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; cat /tmp/site.log' EXIT
           npm run test:smoke
@@ -46,7 +46,7 @@ jobs:
         env:
           BROWSER_TEST_ROOT: ${{ runner.temp }}/site-ui
         run: |
-          npm start > /tmp/site-browser.log 2>&1 &
+          node node_modules/next/dist/bin/next start > /tmp/site-browser.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true; cat /tmp/site-browser.log' EXIT
           for i in $(seq 1 40); do curl -fsS http://127.0.0.1:3000/ > /dev/null && break; sleep 1; done
