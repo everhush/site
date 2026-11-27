@@ -1,0 +1,23 @@
+---
+title: Agent platform — sample idea
+description: A temporary example of a human-in-the-loop agent idea.
+placeholder: true
+---
+
+## Background
+
+Placeholder for the project motivation and context.
+
+## Expected outcomes
+
+Placeholder for the deliverables and acceptance criteria.
+
+## Skills and prerequisites
+
+To be decided.
+
+## Mentors, size and difficulty
+
+To be confirmed before the idea is finalized.
+
+This is sample content, not an approved GSoC proposal.
