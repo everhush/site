@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -23,8 +23,15 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - name: Record dependency security audit
+        run: |
+          mkdir -p test-results
+          npm audit --json > test-results/dependency-audit.json || true
+          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("test-results/dependency-audit.json","utf8")); console.log(JSON.stringify({summary:a.metadata?.vulnerabilities,production:a.metadata?.dependencies,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
       - run: npm run typecheck
       - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
       - name: Test production routes
         run: |
           npm start > /tmp/site.log 2>&1 &
