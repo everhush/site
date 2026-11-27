@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
 import FloatingNavbar from "@/components/navbar"
-import { siteDescription, siteName, siteTitle, sourceUrl } from "@/config"
+import { siteDescription, siteName, siteTitle, siteImage } from "@/config"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
-  manifest: "/manifest.json",
+  manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/logo.svg",
+    icon: siteImage,
   },
 }
 
@@ -44,13 +44,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} mx-auto max-w-5xl px-4 py-20 antialiased md:px-6`}
+        className={`${geistSans.variable} ${geistMono.variable} site-shell mx-auto max-w-5xl px-4 pt-12 pb-32 antialiased sm:px-6 md:pt-16`}
       >
-        <ThemeProvider defaultTheme="dracula" enableSystem={false}>
+        <ThemeProvider attribute="data-theme" defaultTheme="dracula" enableSystem={false} themes={["dracula", "dim", "night", "cupcake", "light"]}>
           {children}
-          <footer className="mt-12 mb-24 text-center text-sm opacity-80">
-            <a className="link" href={sourceUrl}>Source code (AGPL)</a>
-          </footer>
           <FloatingNavbar />
         </ThemeProvider>
       </body>

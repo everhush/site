@@ -1,4 +1,4 @@
-import { projects } from "@/config"
+import { projects, sourceUrl } from "@/config"
 import ProjectGrid from "./projectGrid"
 
 export default function Projects() {
@@ -8,6 +8,7 @@ export default function Projects() {
         <h1 className="from-primary bg-gradient-to-r to-gray-400 bg-clip-text pb-[2px] leading-tight font-bold text-transparent text-5xl">Projects</h1>
       </div>
       <ProjectGrid projects={projects} />
+      <p className="mt-8 text-sm"><a href={sourceUrl} className="link">Website source</a></p>
     </section>
   )
 }

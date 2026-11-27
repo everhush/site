@@ -16,9 +16,7 @@ export default function PostCard({
 
   return (
     <Link
-      className={`card bg-base-100 rounded-2xl border shadow-md transition ${
-        hover ? "border-primary shadow-lg" : "border-transparent"
-      }`}
+      className="card site-card h-full"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       href={`/posts/${slug}`}
