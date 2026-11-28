@@ -41,6 +41,11 @@ assert.ok(ready, "Production server did not become ready")
 
 const home = await (await get("/")).text()
 assert.ok(home.includes(name))
+const organizationUrl = config.match(/export const organizationUrl = "([^"]+)"/)?.[1]
+const sourceUrl = config.match(/export const sourceUrl = "([^"]+)"/)?.[1]
+assert.ok(organizationUrl && sourceUrl, "Organization and source URLs must be configured")
+assert.ok(home.includes(`href="${organizationUrl}"`), "Homepage GitHub organization link")
+assert.ok((await (await get("/projects")).text()).includes(`href="${sourceUrl}"`), "Projects website source link")
 assert.equal(home.includes(">Recent posts<"), pages("content/posts").length > 0, "Recent posts visibility")
 assert.ok(home.includes("Color theme"))
 assert.ok(!home.includes("Source code (AGPL)"))

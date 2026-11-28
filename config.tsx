@@ -15,8 +15,9 @@ export const siteTitle = siteName
 export const siteDescription = "An umbrella organization bringing promising projects and ideas together through open development and collaboration."
 export const siteTagline = "Innovating convenience and royalty free automations."
 export const siteImage = "/logo.svg"
-export const organizationUrl = "https://github.com/midknight-org"
-export const sourceUrl = organizationUrl + "/site"
+export const organizationUrl = "https://github.com/everhush"
+// The website repository remains under its current owner until migration.
+export const sourceUrl = "https://github.com/midknight-org/site"
 
 // Set a URL (or mailto: address) to show the corresponding social button.
 export const socials: { id: "github" | "mail" | "twitter" | "discord"; label: string; href: string | null }[] = [
