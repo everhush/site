@@ -9,7 +9,7 @@ const config = readFileSync(new URL("../config.tsx", import.meta.url), "utf8")
 const name = config.match(/export const siteName = "([^"]+)"/)?.[1]
 assert.ok(name, "Organization display name must be set in config")
 try {
-  const duplicated = execFileSync("git", ["grep", "-inF", name, "--", "app", "components", "lib", "public", "package.json", "package-lock.json"], { encoding: "utf8" })
+  const duplicated = execFileSync("git", ["grep", "-inF", name, "--", "app", "components", "lib", "public", "package.json", "package-lock.json", ":(exclude)public/logo.svg"], { encoding: "utf8" })
   assert.fail("Display name repeated outside config.tsx:\n" + duplicated)
 } catch (error) {
   if (error.status !== 1) throw error
@@ -67,6 +67,17 @@ await get("/ideas/gsoc/2027/nonexistent-idea", 404)
 const manifest = await (await get("/manifest.webmanifest")).json()
 assert.equal(manifest.name, name)
 assert.equal(manifest.short_name, name)
+const logoPath = config.match(/export const siteImage = "([^"]+)"/)?.[1]
+const tagline = config.match(/export const siteTagline = "([^"]+)"/)?.[1]
+assert.ok(logoPath && tagline)
+assert.ok(home.includes(tagline), "Homepage tagline")
+assert.ok(home.includes(`href="${logoPath}"`), "Favicon uses the approved logo")
+assert.ok(manifest.icons.some(icon => icon.src === logoPath && icon.type === "image/svg+xml"), "Manifest uses approved logo")
+const logoResponse = await get(logoPath)
+assert.match(logoResponse.headers.get("content-type") ?? "", /image\/svg\+xml/)
+assert.equal(await logoResponse.text(), readFileSync(path.join("public", logoPath), "utf8"), "Served SVG matches committed source")
+assert.match(readFileSync(path.join("public", logoPath), "utf8"), /<title[^>]*>Everhush Aeon/)
+
 const rss = await get("/rss.xml")
 assert.match(rss.headers.get("content-type") ?? "", /application\/rss\+xml/)
 assert.ok((await rss.text()).includes("<rss"))

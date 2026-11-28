@@ -9,11 +9,11 @@ export type ProjectType = {
   techstack: string[]
 }
 
-export const siteName = "Midknight"
+export const siteName = "Everhush"
 export const siteOwner = siteName
 export const siteTitle = siteName
 export const siteDescription = "An umbrella organization bringing promising projects and ideas together through open development and collaboration."
-export const siteTagline = "Innovating convenience and royalty free automations."
+export const siteTagline = "Evolving in silence"
 export const siteImage = "/logo.svg"
 export const organizationUrl = "https://github.com/everhush"
 // The website repository remains under its current owner until migration.
