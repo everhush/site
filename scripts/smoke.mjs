@@ -45,6 +45,9 @@ const organizationUrl = config.match(/export const organizationUrl = "([^"]+)"/)
 const sourceUrl = config.match(/export const sourceUrl = "([^"]+)"/)?.[1]
 assert.ok(organizationUrl && sourceUrl, "Organization and source URLs must be configured")
 assert.ok(home.includes(`href="${organizationUrl}"`), "Homepage GitHub organization link")
+const discordUrl = config.match(/id: "discord", label: "Discord", href: "([^"]+)"/)?.[1]
+assert.ok(discordUrl, "Discord invite configured")
+assert.ok(home.includes(`href="${discordUrl}"`), "Homepage Discord community link")
 assert.ok((await (await get("/projects")).text()).includes(`href="${sourceUrl}"`), "Projects website source link")
 assert.equal(home.includes(">Recent posts<"), pages("content/posts").length > 0, "Recent posts visibility")
 assert.ok(home.includes("Color theme"))

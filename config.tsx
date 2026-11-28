@@ -22,9 +22,9 @@ export const sourceUrl = "https://github.com/midknight-org/site"
 // Set a URL (or mailto: address) to show the corresponding social button.
 export const socials: { id: "github" | "mail" | "twitter" | "discord"; label: string; href: string | null }[] = [
   { id: "github", label: "GitHub", href: organizationUrl },
+  { id: "discord", label: "Discord", href: "https://discord.gg/5HkAwUjNR" },
   { id: "mail", label: "Email", href: null },
   { id: "twitter", label: "X / Twitter", href: null },
-  { id: "discord", label: "Discord", href: null },
 ]
 
 export const routes: routesType[] = [
