@@ -44,3 +44,5 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 ## Pre-evaluation
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680686453268640) for the complete assessment and submission instructions. Use the project's separate discussion post to contact mentors, ask questions and share submissions. Read the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) first.
+
+**MVP submission destination:** [nixship MVP directory](https://github.com/everhush/nixship/tree/mvp-gsoc-2027/MVP) and [nixship-android MVP directory](https://github.com/everhush/nixship-android/tree/mvp-gsoc-2027/MVP). Submit a PR to `mvp-gsoc-2027` under `MVP/<GitHub username>/`, following the official rules. Use the Android repository for Android-specific work and link coordinated submissions.

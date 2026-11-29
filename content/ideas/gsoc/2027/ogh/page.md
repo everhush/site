@@ -41,3 +41,5 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 ## Pre-evaluation
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595632062337115) for the complete assessment and submission instructions. Use the project's separate discussion post to contact mentors, ask questions and share submissions. Read the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) first.
+
+**MVP submission destination:** The reference repository is outside Everhush. Confirm the authorized repository and `mvp-gsoc-2027` destination with mentors.
