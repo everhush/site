@@ -1,5 +1,6 @@
 ---
 title: "Nix Ship: Agentic Self-hosting and Application Management Platform"
+description: "An agentic self-hosting and application management platform for Nix flake workloads. Extend its operational capabilities, intuitive workflows and natural-language interaction with smaller models."
 updated: 2026-11-29
 draft: false
 placeholder: false

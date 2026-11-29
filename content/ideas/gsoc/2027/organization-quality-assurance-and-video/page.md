@@ -1,5 +1,6 @@
 ---
 title: "Organization-wide Quality Assurance and Product Video Creation"
+description: "Act as an independent end user of the organization's projects. Developers who know their implementation deeply can overlook confusing experiences; a dedicated tester/video creator can reveal real usability barriers and communicate capabilities more clearly. Combine repeatable quality engineering with accessible educational and promotional videos."
 updated: 2026-11-29
 draft: false
 placeholder: false

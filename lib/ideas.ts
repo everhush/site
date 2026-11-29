@@ -17,13 +17,13 @@ export function getIdeas(): Idea[] {
     if (page.segments.length !== 3 || !/^[a-z0-9][a-z0-9-]*$/.test(program) || !/^\d{4}$/.test(year) || !/^[a-z0-9][a-z0-9-]*$/.test(slug) || !metadata.title) return []
     return [{
       program, year, slug, segments: page.segments, href: contentHref("ideas", page.segments),
-      title: metadata.title,
+      title: metadata.title, description: metadata.description ?? "",
       date: metadata.date, updated: metadata.updated, placeholder: metadata.placeholder === true, content,
       badges: [programName(program) + " " + year, ...(metadata.placeholder ? ["Placeholder"] : [])],
     }]
   }).sort(compareEntries)
 }
 export function ideaEntry(idea: Idea): ContentEntry {
-  const { segments, href, title, date, updated, badges } = idea
-  return { segments, href, title, date, updated, badges }
+  const { segments, href, title, description, date, updated, badges } = idea
+  return { segments, href, title, description, date, updated, badges }
 }

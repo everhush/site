@@ -1,5 +1,6 @@
 ---
 title: "Configure organization-wide GitHub bots, code review, issue triage and security scanning"
+description: "Evaluate and configure organization-wide GitHub bots, apps and native security/maintenance helpers for existing and future repositories. Prioritize free/open-source or free-for-public-repository offerings, useful automated feedback and minimal maintenance overhead."
 updated: 2026-11-29
 draft: true
 placeholder: false

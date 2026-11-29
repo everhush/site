@@ -1,5 +1,6 @@
 ---
 title: "Continuous context-aware PR review and merge-readiness notifications"
+description: "Set up an organization-wide agent that continuously reviews open pull requests against the entire project context, determines whether each is genuinely ready to merge, marks readiness on GitHub and notifies the owner when a PR becomes ready. Human maintainers retain the final merge decision."
 updated: 2026-11-29
 draft: true
 placeholder: false

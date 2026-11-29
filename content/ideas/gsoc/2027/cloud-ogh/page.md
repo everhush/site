@@ -1,5 +1,6 @@
 ---
 title: "Cloud-OGH: Independent Cloud Service for Streaming Applications"
+description: "Build an independent cloud service for compatible local-first streaming applications. Research which features benefit from hosted infrastructure, select a justified provider architecture and implement a real, independently deployable reference service."
 updated: 2026-11-29
 draft: false
 placeholder: false
