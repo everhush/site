@@ -111,7 +111,8 @@ assert.match(robots, /Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/)
 for (const route of ["/", "/projects", "/posts", "/ideas", ...ideaRoutes, ...postRoutes]) {
   assert.ok(sitemap.includes(route + "</loc>"), "Sitemap route missing " + route)
 }
-assert.ok(!sitemap.includes("organization-devops-"), "Draft ideas must not be indexed")
+assert.ok(!sitemap.includes("organization-devops"), "Draft DevOps ideas must not be indexed")
+for (const slug of ["organization-devops", "organization-devops-github", "organization-devops-integrations", "organization-devops-pr-review"]) await get("/ideas/gsoc/2027/" + slug, 404)
 assert.ok(!sitemap.includes("/~offline"), "Offline route must not be indexed")
 const program = await (await get("/ideas/gsoc/2027")).text()
 assert.ok(program.includes("1576086775686893620") && !program.includes("exactly 12-slide") && !program.includes("one-page résumé"), "Proposal guidance must refer to the rules instead of duplicating them")
