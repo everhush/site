@@ -8,6 +8,8 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
 ## Description
 
 [DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language and native compiler. Its existing implementation supports demand-driven incremental computation, parallel CPU execution, automatic placement of supported GPU work, native system interfaces and self-hosting compilation to native executables. The frozen Rust oracle, self-reproducing native compiler, collector-free/reference-counting-free lifetime design, 2D/3D demonstrations and bounded physical-GPU benchmarks are existing qualified foundations; portable runtime algorithms still need to be converted from handwritten C to DOC. The goal is a simpler, faster and more capable production language with verifiable semantics.
@@ -33,7 +35,8 @@ Work in the canonical runtime-doc implementation. Do not recreate the existing c
 
 ## Mentors
 
-Rituraj — contact through the official Discord server.
+Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+
 
 ## Pre-evaluation
 

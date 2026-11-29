@@ -8,6 +8,8 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
 ## Description
 
 [Harbur](https://github.com/everhush/harbur) is a snapshot-based code collaboration platform that avoids Git's branch/rebase workflow. Build a separate FOSS implementation based on Harbur that retains its simple collaboration model, stateless application and user-controlled storage while extending its collaboration and CI/CD capabilities.
@@ -34,7 +36,8 @@ Preserve the stateless client-driven architecture and user-owned storage. A sepa
 
 ## Mentors
 
-To be confirmed before publication.
+Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+
 
 ## Pre-evaluation
 

@@ -8,6 +8,8 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
 ## Description
 
 Build an independent cloud service for compatible local-first streaming applications. Research which features benefit from hosted infrastructure, select a justified provider architecture and implement a real, independently deployable reference service.
@@ -35,7 +37,8 @@ No primary media relay, transcoding, cloud fan-out, hosted recording archives or
 
 ## Mentors
 
-To be confirmed before publication.
+Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+
 
 ## Pre-evaluation
 

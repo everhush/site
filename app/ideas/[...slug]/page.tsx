@@ -1,4 +1,4 @@
-import Link from "next/link"
+import BackLink from "@/components/backLink"
 import { notFound } from "next/navigation"
 import ContentArticle from "@/components/contentArticle"
 import ContentSearch from "@/components/contentSearch"
@@ -25,7 +25,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
   }
   return (
     <main className="space-y-8 py-10">
-      <Link href="/ideas" className="link">← All ideas</Link>
+      <BackLink href="/ideas">All ideas</BackLink>
       <h1 className="text-4xl font-bold">{programName(program)} {year}</h1>
       {program === "gsoc" && <p>Preparing to apply as a mentoring organization. Participation is not confirmed.</p>}
       <ContentSearch entries={ideas.map(ideaEntry)} prefix={slug} label="ideas" />

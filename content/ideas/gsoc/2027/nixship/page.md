@@ -1,6 +1,6 @@
 ---
-title: "Nix Ship: Agentic Self-hosted Deployment"
-description: "Nix Ship is an agentic self-hosted deployment platform for trusted Nix flake applications on Nix-capable devices, including Android. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports z…"
+title: "Nix Ship: Agentic Self-hosting and Application Management Platform"
+description: "An agentic self-hosting and application management platform for Nix flake workloads. Extend its operational capabilities, intuitive workflows and natural-language interaction with smaller models."
 updated: 2026-11-29
 draft: false
 placeholder: false
@@ -8,9 +8,11 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
 ## Description
 
-[Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosted deployment platform for trusted Nix flake applications on Nix-capable devices, including Android. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports zero-downtime promotion, streams logs, manages LAN/Cloudflare routes and stores encrypted secrets. Its natural-language assistant discovers typed capabilities, reads live state and proposes approval-gated plans for applications, deployments, sources, domains, settings and AI providers; deterministic code executes approved operations.
+[Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform for trusted Nix flake applications on Nix-capable devices, including Android. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports zero-downtime promotion, streams logs, manages LAN/Cloudflare routes and stores encrypted secrets. Its natural-language assistant discovers typed capabilities, reads live state and proposes approval-gated plans for applications, deployments, sources, domains, settings and AI providers. Deterministic code executes approved operations. The platform covers the full application lifecycle, not only deployment.
 
 ## Expected outcomes and deliverables
 
@@ -34,7 +36,8 @@ Use trusted flakes. Retain role-scoped capabilities, immutable plan approval, re
 
 ## Mentors
 
-To be confirmed before publication.
+Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+
 
 ## Pre-evaluation
 

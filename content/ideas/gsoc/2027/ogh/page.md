@@ -8,6 +8,8 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
 ## Description
 
 [OGH](https://github.com/AOSSIE-Org/Ogh) is a local-first Android streaming application. Extend it to a practical mobile and desktop live-production tool with native capture, composition, recording and direct multistreaming. The Android app already captures camera/screen and audio, encodes once and streams to multiple RTMP destinations, including YouTube and Twitch.
@@ -33,7 +35,8 @@ All recordings and archives remain local. Local capture, composition, recording 
 
 ## Mentors
 
-To be confirmed before publication.
+Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+
 
 ## Pre-evaluation
 

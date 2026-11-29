@@ -45,7 +45,7 @@ const error = (where, message) => failures.push(where + ": " + message)
 
 try {
   for (const width of [1440, 390, 320]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce", serviceWorkers: "block" })
+    const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: "reduce" })
     const page = await context.newPage()
     let current = ""
     page.on("pageerror", e => error(current, e.message))
@@ -54,9 +54,18 @@ try {
     })
     for (const route of routes) {
       current = width + "px " + route
-      const response = await page.goto(origin + route, { waitUntil: "domcontentloaded" })
+      const response = await page.goto(origin + route, { waitUntil: "load" })
       if (response?.status() !== 200) { error(current, "HTTP " + response?.status()); continue }
       await page.evaluate(() => document.fonts.ready)
+      const sourceDoc = docs.get(route)
+      if (sourceDoc && /^(?:~~~|```)mermaid\s*$/m.test(sourceDoc.content)) {
+        try { await page.locator('[data-mermaid-state="ready"] svg').first().waitFor({ timeout: 15000 }) }
+        catch { error(current, "Mermaid diagram did not render") }
+      }
+      if (route.startsWith("/ideas/") || route.startsWith("/posts/")) {
+        const back = page.locator("main .back-navigation a")
+        if (await back.count() !== 1) error(current, "Expected one shared back-navigation link")
+      }
       const info = await page.evaluate(() => {
         const ids = Array.from(document.querySelectorAll("[id]"), el => el.id)
         const references = []

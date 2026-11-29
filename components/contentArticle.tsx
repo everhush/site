@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import BackLink from "./backLink"
 import MDXContent from "./mdx-content"
 import { formatDate } from "@/lib/utils"
 
@@ -9,7 +9,7 @@ export default function ContentArticle({ title, description, date, readtime, ima
 }) {
   return (
     <main className="mx-auto max-w-3xl space-y-6 py-10">
-      <Link href={backHref} className="link">← {backLabel}</Link>
+      <BackLink href={backHref}>{backLabel}</BackLink>
       {image && <div className="relative aspect-video overflow-hidden rounded-xl"><Image src={image} alt="" fill className="object-contain" sizes="(max-width: 768px) 100vw, 768px" /></div>}
       <header className="space-y-3">
         <h1 className="text-4xl font-bold tracking-tight break-words">{title}</h1>

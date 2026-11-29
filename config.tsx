@@ -79,7 +79,7 @@ export const projects: ProjectType[] = [
   {
     title: "Nix Ship",
     featured: true,
-    description: "An agentic self-hosted deployment platform for trusted Nix flake applications, with release management, routing and approval-gated natural language operations.",
+    description: "An agentic self-hosting and application management platform for trusted Nix flake applications, with release management, routing, diagnostics and approval-gated natural language operations.",
     source: "https://github.com/everhush/nixship",
     techstack: [],
   },

@@ -55,3 +55,9 @@ html { scroll-padding-bottom: 6rem; }
 .prose { overflow-wrap: anywhere; }
 .prose :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 1.5rem; }
 .prose pre { overflow-x: auto; overflow-wrap: normal; }
+
+/* Shared back navigation and scrollable architecture diagrams. */
+.back-navigation { margin-bottom: 2rem; }
+.mermaid-diagram { overflow-x: auto; max-width: 100%; }
+.mermaid-diagram:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+.mermaid-graphic > svg { display: block; width: 100%; min-width: 56rem; max-width: none !important; height: auto; }

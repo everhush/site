@@ -1,4 +1,4 @@
-import Link from "next/link"
+import BackLink from "@/components/backLink"
 import { notFound } from "next/navigation"
 import ContentArticle from "@/components/contentArticle"
 import ContentSearch from "@/components/contentSearch"
@@ -32,7 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   )
   return (
     <main className="space-y-8 py-10">
-      <Link className="link" href={parent.length ? contentHref("posts", parent) : "/posts"}>← {parent.length ? folderLabel(parent.at(-1)!) : "All posts"}</Link>
+      <BackLink href={parent.length ? contentHref("posts", parent) : "/posts"}>{parent.length ? folderLabel(parent.at(-1)!) : "All posts"}</BackLink>
       <h1 className="text-4xl font-bold">{folderLabel(slug.at(-1) ?? "")}</h1>
       <ContentSearch entries={related.map(postEntry)} prefix={slug} label="posts" columns={1} />
     </main>

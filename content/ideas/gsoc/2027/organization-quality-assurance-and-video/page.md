@@ -8,6 +8,8 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
 ## Description
 
 Act as an independent end user of the organization's projects. Developers who know their implementation deeply can overlook confusing experiences; a dedicated tester/video creator can reveal real usability barriers and communicate capabilities more clearly. Combine repeatable quality engineering with accessible educational and promotional videos.
@@ -31,7 +33,8 @@ QA targets authorized test instances, not unauthorized attacks or disruption. Fo
 
 ## Mentors
 
-To be confirmed before publication.
+Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+
 
 ## Pre-evaluation
 
