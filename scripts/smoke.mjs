@@ -114,5 +114,7 @@ for (const route of ["/", "/projects", "/posts", "/ideas", ...ideaRoutes, ...pos
 assert.ok(!sitemap.includes("organization-devops-"), "Draft ideas must not be indexed")
 assert.ok(!sitemap.includes("/~offline"), "Offline route must not be indexed")
 const program = await (await get("/ideas/gsoc/2027")).text()
-assert.ok(program.includes("one-page résumé") && program.includes("exactly 12-slide"), "Shared proposal guidance missing")
+assert.ok(program.includes("1576086775686893620") && !program.includes("exactly 12-slide") && !program.includes("one-page résumé"), "Proposal guidance must refer to the rules instead of duplicating them")
+await get("/ideas/gsoc/2027/organization-quality-assurance-and-video", 404)
+assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdrawn idea must not be indexed")
 console.log("Production route and metadata smoke checks passed")
