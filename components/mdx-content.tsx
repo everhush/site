@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import "katex/dist/katex.min.css"
 import type { ComponentProps } from "react"
+import { markdownAnchors } from "@/lib/markdown-anchors"
 
 export function Code({
   className,
@@ -39,7 +40,7 @@ export default function Markdown({ source }: { source: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
-      rehypePlugins={[rehypeKatex]}
+      rehypePlugins={[markdownAnchors, rehypeKatex]}
       components={{ code: Code }}
     >
       {source}

@@ -50,3 +50,8 @@ html { scroll-padding-bottom: 6rem; }
 .content-disclosure > summary > span > .content-chevron { transition: transform 150ms ease; }
 .content-disclosure[open] > summary > span > .content-chevron { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .content-disclosure > summary > span > .content-chevron { transition: none; } }
+
+/* Preserve readable article layouts and direct heading-fragment navigation. */
+.prose { overflow-wrap: anywhere; }
+.prose :is(h1, h2, h3, h4, h5, h6)[id] { scroll-margin-top: 1.5rem; }
+.prose pre { overflow-x: auto; overflow-wrap: normal; }

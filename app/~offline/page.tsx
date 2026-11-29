@@ -6,9 +6,10 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <h1>This is offline fallback page</h1>
-      <h2>When offline, any page route will fallback to this page</h2>
-    </>
+    <main className="space-y-4 py-10">
+      <h1 className="text-4xl font-bold">You are offline</h1>
+      <p>This page is not available offline. Reconnect to the internet and try again.</p>
+      <a href="/" className="link">Home</a>
+    </main>
   )
 }
