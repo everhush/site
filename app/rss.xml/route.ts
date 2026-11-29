@@ -1,7 +1,7 @@
 import { getRSS } from "@/lib/rss"
+import { siteOrigin } from "@/lib/site-origin"
 export const dynamic = "force-dynamic"
-export async function GET(request: Request) {
-  const configured = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : undefined)
-  const origin = new URL(configured || request.url).origin
+export async function GET() {
+  const origin = siteOrigin()
   return new Response(await getRSS(origin), { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } })
 }

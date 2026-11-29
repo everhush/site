@@ -1,3 +1,6 @@
+import type { Metadata } from "next"
+import { siteName } from "@/config"
+import { siteOrigin } from "@/lib/site-origin"
 import BackLink from "@/components/backLink"
 import { notFound } from "next/navigation"
 import ContentArticle from "@/components/contentArticle"
@@ -16,6 +19,27 @@ export async function generateStaticParams() {
   }
   return Array.from(paths.values(), slug => ({ slug }))
 }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
+  const { slug } = await params
+  const href = contentHref("posts", slug)
+  const post = getPostBySlug(slug.join("/"))
+  const title = post?.metadata.title ?? folderLabel(slug.at(-1) ?? "Posts")
+  const description = post?.metadata.description
+  if (!post && !(await getPosts()).some(item => item.slug.startsWith(slug.join("/") + "/"))) {
+    return { title: "Not found", robots: { index: false, follow: false } }
+  }
+  const url = new URL(href, siteOrigin()).href
+  return {
+    title, description, alternates: { canonical: url },
+    openGraph: {
+      type: post ? "article" : "website", title, description, url, siteName,
+      ...(post?.metadata.date ? { publishedTime: post.metadata.date } : {}),
+      ...(post?.metadata.updated ? { modifiedTime: post.metadata.updated } : {}),
+      ...(post?.metadata.image ? { images: [new URL(post.metadata.image, siteOrigin()).href] } : {}),
+    },
+  }
+}
+
 export default async function PostPage({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params
   const joined = slug.join("/")

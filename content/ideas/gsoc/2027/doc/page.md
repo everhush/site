@@ -40,7 +40,7 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 ## Pre-evaluation
 
-Applicants must hold a master's degree, be pursuing master's-level study, or have research experience in at least one relevant area: theory of computation, parallel computation, GPU computing/GPGPU, GPU kernel programming or shader-based GPU computation (e.g. WebGL). Practical understanding is assessed separately.
+**Mandatory academic or research qualification:** Applicants must hold a master's degree in a relevant field, be pursuing master's-level or doctoral study in a relevant field, or have conducted or be actively participating in relevant research in at least one area: theory of computation, parallel computation, GPU computing/GPGPU, GPU kernel programming or shader-based GPU computation (e.g. WebGL). Practical understanding is assessed separately. The pre-evaluation task does not waive this qualification.
 
 Contact mentors in the [official Discord server](https://discord.gg/5HkAwUjNR) for the pre-evaluation assessment or assigned task. Follow the [MVP submission rules](https://discord.com/channels/1576086775686893618/1576086775686893620/1576202533351727235) and [proposal requirements](https://discord.com/channels/1576086775686893618/1576086775686893620/1576211760606617771). [MVP submission directory](https://github.com/everhush/DOC/tree/prototype-submission/MVP).
 

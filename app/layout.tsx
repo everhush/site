@@ -1,5 +1,6 @@
 import "@/app/globals.css"
 import type { Metadata } from "next"
+import { siteOrigin } from "@/lib/site-origin"
 import { Geist, Geist_Mono } from "next/font/google"
 import { ThemeProvider } from "next-themes"
 import FloatingNavbar from "@/components/navbar"
@@ -16,6 +17,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin()),
   applicationName: siteName,
   title: {
     default: siteTitle,

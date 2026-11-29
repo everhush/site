@@ -61,3 +61,26 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 14
+
+  post-metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SITE_URL: https://example.invalid
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Create isolated test-only blog fixtures
+        run: node scripts/post-metadata-check.mjs prepare
+      - run: npm run build
+      - name: Verify published and draft post metadata
+        run: |
+          node node_modules/next/dist/bin/next start > /tmp/post-metadata.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/post-metadata.log' EXIT
+          node scripts/post-metadata-check.mjs verify

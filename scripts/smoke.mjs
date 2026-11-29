@@ -105,4 +105,14 @@ assert.match(readFileSync(path.join("public", logoPath), "utf8"), /<title[^>]*>E
 const rss = await get("/rss.xml")
 assert.match(rss.headers.get("content-type") ?? "", /application\/rss\+xml/)
 assert.ok((await rss.text()).includes("<rss"))
+const sitemap = await (await get("/sitemap.xml")).text()
+const robots = await (await get("/robots.txt")).text()
+assert.match(robots, /Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/)
+for (const route of ["/", "/projects", "/posts", "/ideas", ...ideaRoutes, ...postRoutes]) {
+  assert.ok(sitemap.includes(route + "</loc>"), "Sitemap route missing " + route)
+}
+assert.ok(!sitemap.includes("organization-devops-"), "Draft ideas must not be indexed")
+assert.ok(!sitemap.includes("/~offline"), "Offline route must not be indexed")
+const program = await (await get("/ideas/gsoc/2027")).text()
+assert.ok(program.includes("one-page résumé") && program.includes("exactly 12-slide"), "Shared proposal guidance missing")
 console.log("Production route and metadata smoke checks passed")
