@@ -4,16 +4,16 @@ import { formatDate } from "@/lib/utils"
 
 export default function ContentCard({ entry }: { entry: ContentEntry }) {
   return (
-    <Link className="card site-card h-full" href={entry.href}>
-      <div className="card-body gap-3">
-        <h3 className="card-title text-lg">{entry.title}</h3>
+    <Link className="card site-card h-full min-w-0" href={entry.href}>
+      <div className="card-body min-w-0 gap-3">
+        <h3 className="card-title text-lg break-words">{entry.title}</h3>
         {!!entry.badges?.length && <div className="flex flex-wrap gap-2">
           {entry.badges.map(badge => <span className="badge badge-outline" key={badge}>{badge}</span>)}
         </div>}
         {(entry.date || entry.readtime !== undefined) && <p className="text-sm text-base-content/70">
           {[entry.date && formatDate(entry.date), entry.readtime !== undefined && entry.readtime + " min read"].filter(Boolean).join(" · ")}
         </p>}
-        {entry.description && <p className="leading-relaxed text-base-content/80">{entry.description}</p>}
+        {entry.description && <p data-content-description="" className="whitespace-normal break-words leading-relaxed text-base-content/80">{entry.description}</p>}
       </div>
     </Link>
   )

@@ -1,6 +1,6 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
-description: "VM Interface is an API-based virtualization service for creating, configuring and operating persistent virtual computers. Humans use a dashboard and authorized scripts or agents use the same APIs, making hands-free computer operation possible without a separate agent platform. The existing Kubernetes-native KubeVirt backend has hosted-qualified lifecycle, declarative configuration, account-scoped API keys and basic quotas, durable operations, persistent disks, CDI import, BIOS/UEFI boot, cold CPU/RAM changes, authenticated RFB console and input ownership, screenshots, recordings, bounded file exchange, private TCP tunneling, restart recovery and a working Linux application showcase. Extend that foundation into a reliable, production-ready service."
+description: "Extend the Kubernetes-native virtualization service with a management dashboard, advanced VM capabilities and unified APIs for humans and agents, including native Windows and Android demonstrations."
 updated: 2026-11-29
 draft: false
 placeholder: false

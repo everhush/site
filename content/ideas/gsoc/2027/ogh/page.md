@@ -1,6 +1,6 @@
 ---
 title: "OGH: Local-first Live Streaming for Mobile and Desktop"
-description: "OGH is a local-first Android streaming application. Extend it to a practical mobile and desktop live-production tool with native capture, composition, recording and direct multistreaming. The Android app already captures camera/screen and audio, encodes once and streams to multiple RTMP destinations, including YouTube and Twitch."
+description: "Extend the existing Android streaming application to Windows and Linux with native capture, scene composition, multistreaming, local recordings and cloud capability integration."
 updated: 2026-11-29
 draft: false
 placeholder: false

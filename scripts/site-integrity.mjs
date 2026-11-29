@@ -29,7 +29,7 @@ function walk(section, dir) {
       assert.equal(segments.length, 3, "Invalid idea path: " + file)
       assert.ok(!data.placeholder, "Public placeholder: " + file)
     }
-    docs.set(route, { title: data.title, content })
+    docs.set(route, { title: data.title, description: data.description, content })
     for (let n = 1; n <= segments.length; n++) routes.add("/" + section + "/" + segments.slice(0, n).map(encodeURIComponent).join("/"))
   }
 }
@@ -94,8 +94,28 @@ try {
       if (info.headings.filter(h => h.tag === "H1").length !== 1) error(current, "Expected one H1")
       if (info.scrollWidth > info.viewport + 1) error(current, "Horizontal overflow " + info.scrollWidth + "/" + info.viewport)
       for (const img of info.images) if (!img.ok && !img.lazy) error(current, "Image failed " + img.src)
+      // Verify the full card description on every index, including the home page.
+      if (route === "/" || route === "/ideas" || route === "/ideas/gsoc" || route === "/ideas/gsoc/2027") {
+        for (const [href, idea] of docs) {
+          if (!href.startsWith("/ideas/") || !idea.description) continue
+          const card = page.locator('main a[href="' + href + '"]')
+          const description = card.locator("[data-content-description]")
+          if (await description.count() !== 1) { error(current, "Missing card description: " + href); continue }
+          if ((await description.textContent()) !== idea.description) error(current, "Truncated card description: " + href)
+          const clipped = await description.evaluate(el => {
+            const style = getComputedStyle(el)
+            return el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 ||
+              (style.webkitLineClamp !== "none" && style.webkitLineClamp !== "") || style.textOverflow === "ellipsis"
+          })
+          if (clipped) error(current, "Clipped card description: " + href)
+        }
+      }
       const doc = docs.get(route)
       if (doc) {
+        if (route.startsWith("/ideas/") && doc.description) {
+          const repeated = await page.locator("main > header").textContent()
+          if (repeated?.includes(doc.description)) error(current, "Idea metadata duplicated in article header")
+        }
         if (doc.title && !info.headings.some(h => h.tag === "H1" && h.text === doc.title)) error(current, "Incorrect Markdown title")
         for (const h of info.headings.filter(h => h.tag !== "H1")) if (!h.id || !ids.has(h.id)) error(current, "Missing Markdown heading ID: " + h.text)
         const expectedLinks = [...doc.content.matchAll(/\[[^\]\n]+\]\((https?:\/\/[^\s)]+|#[^\s)]+|\/[^\s)]+)\)/g)].map(m => new URL(m[1], origin + route).href)
