@@ -29,7 +29,7 @@ Kdenlive or Shotcut (free video editors for Windows and Linux), Windows, Linux, 
 
 ## Scope and constraints
 
-Prioritize independently produced, high-quality videos and genuine user testing. No paid editing software or equipment is required. Test only authorized environments. Use properly licensed assets and obtain consent where required. For GSoC, agree on substantive open-source coding deliverables with mentors under the applicable program rules. A purely video-production role is not a GSoC coding project and can be pursued separately. GSoC 2027 participation and eligibility are not confirmed.
+Prioritize independently produced, high-quality videos and genuine user testing. No paid editing software or equipment is required. Test only authorized environments. Use properly licensed assets and obtain consent where required. For GSoC, agree on substantive open-source coding deliverables with mentors under the applicable program rules. A purely video-production role is not a GSoC coding project and can be pursued separately.
 
 ## Mentors
 
