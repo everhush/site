@@ -1,6 +1,5 @@
 ---
 title: "Configure GitHub organization, repository teams and access management"
-description: "Configure and organize the existing GitHub organization; it has already been created. Make repository access team-based, consistent, secure and easy to maintain without granting repository settings/administrative access to ordinary collaborat…"
 updated: 2026-11-29
 draft: true
 placeholder: false

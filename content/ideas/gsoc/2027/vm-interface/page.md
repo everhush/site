@@ -1,6 +1,5 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
-description: "VM Interface is an API-based virtualization service for creating, configuring and operating persistent virtual computers. Humans use a dashboard and authorized scripts or agents use the same APIs, making hands-free computer operation possible…"
 updated: 2026-11-29
 draft: false
 placeholder: false

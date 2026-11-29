@@ -21,17 +21,21 @@ function MermaidDiagram({ source }: { source: string }) {
     let active = true
     const renderId = "mermaid-" + id + "-" + ++attempt.current
     mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: palette, flowchart: { htmlLabels: false } })
-    mermaid.render(renderId, source).then(({ svg }) => {
+    mermaid.render(renderId, source.trim()).then(({ svg }) => {
       if (!active) return
-      const doc = new DOMParser().parseFromString(svg, "image/svg+xml")
-      const image = doc.documentElement
-      if (image.localName !== "svg") throw new Error("Invalid Mermaid SVG")
+      const template = document.createElement("template")
+      template.innerHTML = svg
+      const image = template.content.querySelector("svg")
+      if (!image) throw new Error("Mermaid did not return an SVG")
       if (!image.hasAttribute("aria-label") && !image.hasAttribute("aria-labelledby")) {
         image.setAttribute("aria-label", "Architecture flowchart")
       }
       setResult({ svg: image.outerHTML, failed: false })
-    }).catch(() => {
-      if (active) setResult({ svg: "", failed: true })
+    }).catch((error: unknown) => {
+      if (active) {
+        console.error("Mermaid rendering failed", error)
+        setResult({ svg: "", failed: true })
+      }
     })
     return () => { active = false }
   }, [id, palette, source])

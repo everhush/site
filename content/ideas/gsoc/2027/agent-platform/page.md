@@ -1,6 +1,5 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
-description: "Agent Platform enables organizations and individuals to create configurable logical bots for communities, customer support, booking and other workflows. It uses a shared multi-tenant application and agent runtime, with persistent bot-owned co…"
 updated: 2026-11-29
 draft: false
 placeholder: false

@@ -1,6 +1,5 @@
 ---
 title: "Harbur: Production-Grade Collaboration and Self-Hosted CI/CD"
-description: "Harbur is a snapshot-based code collaboration platform that avoids Git's branch/rebase workflow. Build a separate FOSS implementation based on Harbur that retains its simple collaboration model, stateless application and user-controlled stora…"
 updated: 2026-11-29
 draft: false
 placeholder: false

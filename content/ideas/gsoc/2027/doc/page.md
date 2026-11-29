@@ -1,6 +1,5 @@
 ---
 title: "DOC: General-purpose Dependency-Oriented Computation"
-description: "DOC is a typed, general-purpose dependency-oriented programming language and native compiler. Its existing implementation supports demand-driven incremental computation, parallel CPU execution, automatic placement of supported GPU work, nativ…"
 updated: 2026-11-29
 draft: false
 placeholder: false

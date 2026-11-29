@@ -1,6 +1,5 @@
 ---
 title: "Nix Ship: Agentic Self-hosting and Application Management Platform"
-description: "An agentic self-hosting and application management platform for Nix flake workloads. Extend its operational capabilities, intuitive workflows and natural-language interaction with smaller models."
 updated: 2026-11-29
 draft: false
 placeholder: false
@@ -14,6 +13,8 @@ placeholder: false
 
 [Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform for trusted Nix flake applications on Nix-capable devices, including Android. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports zero-downtime promotion, streams logs, manages LAN/Cloudflare routes and stores encrypted secrets. Its natural-language assistant discovers typed capabilities, reads live state and proposes approval-gated plans for applications, deployments, sources, domains, settings and AI providers. Deterministic code executes approved operations. The platform covers the full application lifecycle, not only deployment.
 
+[Nix Ship Android](https://github.com/everhush/nixship-android) packages the existing control plane and Nix-on-Droid into a self-contained ARM64 Android application. It runs the control plane locally in a foreground service and provides its management interface through an embedded WebView, without a separate hosted server. Improvements to the shared platform must account for this mobile deployment and management environment.
+
 ## Expected outcomes and deliverables
 
 - **Capability comparison:** Compare Vercel, Fly.io and other serverless/deployment platforms against existing Nix Ship capabilities (repository imports, build/release lifecycle, previews, domains, logs, rollback, recovery and resource controls). Document concrete gaps and implement a justified subset suitable for self-hosted Nix workloads; do not recreate already-working deployment features.
@@ -21,13 +22,13 @@ placeholder: false
 - **Small-model natural language:** Improve role-scoped capability discovery, concise schemas, relevant live state, resource resolution and clarification for smaller models. Reduce prompt overhead and brittle hard-coded instructions; evaluate capability selection and generalization on previously unseen natural-language requests rather than keyword scripts.
 - **Agentic control plane:** Extend useful read and action capabilities and test multistep plans for deployment, configuration and troubleshooting; preserve strict typed proposals, immutable approval hashes, authorization, reauthentication, secret references and deterministic execution outside the model.
 - **Model evaluation:** Compare smaller local/OpenAI-compatible models on representative tasks; measure valid-plan and task success, clarification quality, latency, memory, failure and compatibility. Retain answer-only behavior for nonconforming models; do not weaken approval or safety checks to improve scores.
-- **Mobile inference:** Explore quantized on-device Android models, memory, latency and battery; integrate a feasible local inference path and demonstrate actual phone-side execution where supported.
+- **Nix Ship Android and mobile inference:** Preserve the existing self-contained Android distribution and qualify the improved shared control plane on real ARM64 Android hardware. Explore quantized on-device models, memory, latency and battery, integrate a feasible local inference path and demonstrate actual phone-side execution where supported.
 - **Regression and showcase:** Extend existing deployment, recovery, security and browser tests for changed capabilities. Publish reproducible platform/model comparisons, measured UX improvements and a real demonstration.
-- **Demonstration and user tutorials:** Publish demonstration and user tutorial videos for deploying a supported Nix flake workload, configuring domains and releases, and using the natural-language agent for approved deployment and troubleshooting operations. Explain setup, model requirements and actual plan/approval/execution outcomes. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
+- **Demonstration and user tutorials:** Publish demonstration and user tutorial videos for deploying a supported Nix flake workload, configuring domains and releases, and using the natural-language agent for approved deployment and troubleshooting operations. Include installation and use of Nix Ship Android on a compatible device. Explain setup, model requirements and actual plan/approval/execution outcomes. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
 ## Willing to learn the following tech stack
 
-Nix, TypeScript, Next.js, SQLite, AI SDK, Ollama, Kotlin/Android, Playwright.
+Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
 
 
 ## Scope and constraints

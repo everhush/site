@@ -21,7 +21,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
   if (name) {
     const idea = ideas.find(item => item.slug === name)
     if (!idea) notFound()
-    return <ContentArticle title={idea.title} description={idea.description} placeholder={idea.placeholder} content={idea.content} backHref={"/ideas/" + program + "/" + year} backLabel={programName(program) + " " + year} />
+    return <ContentArticle title={idea.title} placeholder={idea.placeholder} content={idea.content} backHref={"/ideas/" + program + "/" + year} backLabel={programName(program) + " " + year} />
   }
   return (
     <main className="space-y-8 py-10">
