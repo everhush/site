@@ -1,0 +1,74 @@
+name: One-time GSoC 2027 production verification
+on:
+  push:
+    branches: ['verify/gsoc-2027-live']
+    paths: ['.github/workflows/verify-gsoc-production.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read deployed public routes and verify GSoC content
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.error
+          from html.parser import HTMLParser
+
+          origin = "https://everhush.vercel.app"
+          prefix = "/ideas/gsoc/2027"
+          slugs = ("agent-platform", "cloud-ogh", "doc", "harbur", "nixship", "ogh", "vm-interface")
+          withdrawn = prefix + "/organization-quality-assurance-and-video"
+          rules = "https://discord.com/channels/1576086775686893618/1576086775686893620"
+
+          def get(path, expected=200):
+              request = urllib.request.Request(origin + path, headers={"User-Agent": "Everhush production verification", "Cache-Control": "no-cache"})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as r:
+                      status, body = r.status, r.read().decode("utf-8")
+              except urllib.error.HTTPError as e:
+                  status, body = e.code, e.read().decode("utf-8")
+              assert status == expected, (path, status, expected)
+              print(status, path, flush=True)
+              return body
+
+          class Visible(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links, self.parts, self.skip = [], [], 0
+              def handle_starttag(self, tag, attrs):
+                  if tag in ("script", "style"): self.skip += 1
+                  if tag == "a": self.links.append(dict(attrs).get("href"))
+              def handle_endtag(self, tag):
+                  if tag in ("script", "style"): self.skip = max(0, self.skip-1)
+              def handle_data(self, data):
+                  if not self.skip: self.parts.append(data)
+              @property
+              def text(self): return " ".join(" ".join(self.parts).split())
+
+          def parse(body):
+              parser = Visible()
+              parser.feed(body)
+              return parser
+
+          for path in ("/", "/ideas", prefix):
+              page = parse(get(path))
+              actual = {href for href in page.links if href and href.startswith(prefix + "/")}
+              assert actual == {prefix + "/" + s for s in slugs}, (path, sorted(actual))
+              if path == prefix:
+                  assert rules in page.links
+                  assert "one-page résumé" not in page.text and "exactly 12-slide" not in page.text
+          for slug in slugs:
+              page = parse(get(prefix + "/" + slug))
+              assert rules in page.links, slug
+              if slug == "doc":
+                  assert "Mandatory academic or research qualification" in page.text
+                  assert "master's degree" in page.text and "relevant research" in page.text
+          get(withdrawn, 404)
+          sitemap = get("/sitemap.xml")
+          assert withdrawn not in sitemap
+          for slug in slugs:
+              assert prefix + "/" + slug + "</loc>" in sitemap, slug
+          print("PASS: seven published ideas, QA withdrawal, centralized rules, DOC qualification, sitemap")
+          PY
