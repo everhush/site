@@ -17,7 +17,7 @@ export function markdownAnchors() {
     function assign(node: Root | RootContent) {
       if (node.type === "element" && /^h[1-6]$/.test(node.tagName) && !node.properties.id) {
         const base = plainText(node).normalize("NFKC").toLowerCase()
-          .replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "").trim().replace(/\s+/g, "-") || "section"
+          .replace(new RegExp("[^\\p{L}\\p{N}\\p{M}\\s_-]", "gu"), "").trim().replace(/\s+/g, "-") || "section"
         let id = base
         for (let n = 1; used.has(id); n++) id = base + "-" + n
         used.add(id)
