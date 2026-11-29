@@ -48,7 +48,18 @@ assert.ok(home.includes(`href="${organizationUrl}"`), "Homepage GitHub organizat
 const discordUrl = config.match(/id: "discord", label: "Discord", href: "([^"]+)"/)?.[1]
 assert.ok(discordUrl, "Discord invite configured")
 assert.ok(home.includes(`href="${discordUrl}"`), "Homepage Discord community link")
-assert.ok((await (await get("/projects")).text()).includes(`href="${sourceUrl}"`), "Projects website source link")
+const projectsPage = await (await get("/projects")).text()
+assert.ok(projectsPage.includes(`href="${sourceUrl}"`), "Projects website source link")
+const projectSources = Array.from(config.matchAll(/^\s+source: "(https:\/\/github\.com\/(?:everhush|AOSSIE-Org)\/[^"]+)",$/gm), match => match[1])
+assert.ok(projectSources.length > 0, "Public project catalog must not be empty")
+assert.equal(new Set(projectSources).size, projectSources.length, "Project links must be distinct")
+for (const source of projectSources) assert.ok(projectsPage.includes(`href="${source}"`), "Missing project GitHub link: " + source)
+assert.ok(!projectsPage.includes(">Placeholder<"), "Project placeholders must not appear")
+const featuredSources = Array.from(config.matchAll(/title: "[^"]+",\s+featured: true,[\s\S]*?source: "(https:\/\/github\.com\/[^"]+)"/g), match => match[1])
+assert.equal(featuredSources.length, 4, "Four featured projects configured")
+assert.ok(home.includes(">Featured Projects<"), "Featured projects section is visible")
+for (const source of featuredSources) assert.ok(home.includes(`href="${source}"`), "Featured project missing: " + source)
+for (const source of projectSources.filter(source => !featuredSources.includes(source))) assert.ok(!home.includes(`href="${source}"`), "Nonfeatured project appears on homepage: " + source)
 assert.equal(home.includes(">Recent posts<"), pages("content/posts").length > 0, "Recent posts visibility")
 assert.ok(home.includes("Color theme"))
 assert.ok(!home.includes("Source code (AGPL)"))
@@ -59,7 +70,16 @@ for (const file of pages("content/ideas")) {
   if (parts.length !== 3) continue
   for (let n = 1; n <= parts.length; n++) ideaRoutes.add("/ideas/" + parts.slice(0, n).join("/"))
 }
-for (const route of ideaRoutes) await get(route)
+assert.ok(ideaRoutes.size > 0, "Public ideas must not be empty")
+assert.ok(home.includes(">Ideas<"), "Homepage ideas section is visible")
+const ideasPage = await (await get("/ideas")).text()
+for (const route of ideaRoutes) {
+  await get(route)
+  if (route.split("/").length === 5) {
+    assert.ok(home.includes(`href="${route}"`), "Homepage idea missing: " + route)
+    assert.ok(ideasPage.includes(`href="${route}"`), "Ideas index missing: " + route)
+  }
+}
 const postRoutes = new Set()
 for (const file of pages("content/posts")) {
   const parts = path.relative("content/posts", path.dirname(file)).split(path.sep)
@@ -67,6 +87,7 @@ for (const file of pages("content/posts")) {
 }
 for (const route of postRoutes) await get(route)
 await get("/ideas/gsoc/2027/nonexistent-idea", 404)
+await get("/ideas/gsoc/2027/collaboration-workspace", 404)
 const manifest = await (await get("/manifest.webmanifest")).json()
 assert.equal(manifest.name, name)
 assert.equal(manifest.short_name, name)

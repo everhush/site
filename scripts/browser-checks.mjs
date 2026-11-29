@@ -1,7 +1,8 @@
 import assert from "node:assert/strict"
 import { createRequire } from "node:module"
-import { mkdirSync, writeFileSync } from "node:fs"
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from "node:fs"
 import path from "node:path"
+import matter from "gray-matter"
 
 const root = process.env.BROWSER_TEST_ROOT
 assert.ok(root, "Set BROWSER_TEST_ROOT to a directory containing playwright and axe-core")
@@ -112,28 +113,78 @@ try {
   await page.waitForFunction(() => document.documentElement.dataset.theme === "light")
   await page.screenshot({ path: out + "/desktop-light.png", fullPage: true, animations: "disabled" })
   await theme(page, "Dracula", "dracula")
-  for (const route of ["/projects", "/posts", "/ideas", "/ideas/gsoc/2027"]) {
+  for (const route of ["/projects", "/posts", "/ideas"]) {
     const response = await page.goto(origin + route)
     assert.equal(response.status(), 200, route)
     await noOverflow(page, route)
     await audit(page, route)
   }
   await page.goto(origin + "/ideas")
-  const program = page.locator('details[data-content-group="gsoc"]')
-  const year = page.locator('details[data-content-group="gsoc/2027"]')
-  await program.waitFor()
-  assert.equal(await program.evaluate(el => el.open), true)
-  assert.equal(await year.evaluate(el => el.open), true)
-  await year.locator(":scope > summary").click()
-  assert.equal(await year.evaluate(el => el.open), false)
-  await year.locator(":scope > summary").press("Enter")
-  assert.equal(await year.evaluate(el => el.open), true)
-  await page.getByRole("searchbox", { name: "Search ideas" }).fill("agent platform")
-  await page.getByRole("link", { name: /Agent platform.*sample idea/ }).waitFor()
-  assert.equal(await page.getByRole("link", { name: /Collaboration workspace.*sample idea/ }).count(), 0)
-  await page.getByRole("searchbox", { name: "Search ideas" }).fill("")
+  // Derive expected public cards from the committed Markdown, not temporary sample titles.
+  // Check draft exclusion on both the list and direct production routes.
+  const ideasRoot = "content/ideas"
+  function ideaFiles(dir) {
+    if (!existsSync(dir)) return []
+    return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+      const file = path.join(dir, entry.name)
+      if (entry.isDirectory()) return ideaFiles(file)
+      if (entry.name !== "page.md") return []
+      const segments = path.relative(ideasRoot, path.dirname(file)).split(path.sep)
+      const { data } = matter(readFileSync(file, "utf8"))
+      if (segments.length !== 3 || !/^[a-z0-9][a-z0-9-]*$/.test(segments[0]) ||
+          !/^\d{4}$/.test(segments[1]) || !/^[a-z0-9][a-z0-9-]*$/.test(segments[2]) ||
+          typeof data.title !== "string" || !data.title) return []
+      return [{ segments, title: data.title, draft: data.draft === true,
+        href: "/ideas/" + segments.map(encodeURIComponent).join("/") }]
+    })
+  }
+  const ideas = ideaFiles(ideasRoot)
+  const published = ideas.filter(idea => !idea.draft)
+  const drafts = ideas.filter(idea => idea.draft)
+  const search = page.getByRole("searchbox", { name: "Search ideas" })
+  const card = idea => page.locator("main").locator('a[href="' + idea.href + '"]')
+  for (const idea of published) assert.equal(await card(idea).count(), 1, "Missing/duplicate public idea " + idea.href)
+  for (const draft of drafts) {
+    assert.equal(await card(draft).count(), 0, "Draft listed publicly: " + draft.href)
+    const response = await page.request.get(origin + draft.href)
+    assert.equal(response.status(), 404, "Draft route must not be publicly accessible: " + draft.href)
+  }
+  if (published.length) {
+    const yearPath = "/ideas/" + published[0].segments.slice(0, 2).join("/")
+    const yearResponse = await page.goto(origin + yearPath)
+    assert.equal(yearResponse.status(), 200, yearPath)
+    await noOverflow(page, yearPath)
+    await audit(page, yearPath)
+    await page.goto(origin + "/ideas")
+    const program = page.locator("main details[data-content-group]").first()
+    const year = program.locator("details[data-content-group]").first()
+    await program.waitFor()
+    assert.equal(await program.evaluate(el => el.open), true)
+    assert.equal(await year.evaluate(el => el.open), true)
+    await year.locator(":scope > summary").click()
+    assert.equal(await year.evaluate(el => el.open), false)
+    await year.locator(":scope > summary").press("Enter")
+    assert.equal(await year.evaluate(el => el.open), true)
+    // Search the title of a real public entry, even when all former samples are replaced.
+    const target = published[0]
+    await search.fill(target.title)
+    await card(target).waitFor({ state: "attached" })
+    const filteredProgram = page.locator('details[data-content-group="' + target.segments[0] + '"]')
+    const filteredYear = page.locator('details[data-content-group="' + target.segments.slice(0, 2).join("/") + '"]')
+    if (!(await filteredProgram.evaluate(el => el.open))) await filteredProgram.locator(":scope > summary").click()
+    if (!(await filteredYear.evaluate(el => el.open))) await filteredYear.locator(":scope > summary").click()
+    await card(target).waitFor({ state: "visible" })
+    await search.fill("zz-no-matching-idea-9ef3d872")
+    await page.getByText("No matching ideas.", { exact: true }).waitFor()
+    for (const idea of published) assert.equal(await card(idea).count(), 0, "Search did not filter " + idea.href)
+    await search.fill("")
+    await card(target).waitFor({ state: "attached" })
+    for (const idea of published) assert.equal(await card(idea).count(), 1, "Clearing search did not restore " + idea.href)
+  } else {
+    await page.getByText("No ideas published yet.", { exact: true }).waitFor()
+  }
   await page.screenshot({ path: out + "/ideas-hierarchy.png", fullPage: true, animations: "disabled" })
-  console.log("Nested idea disclosures, keyboard and search passed")
+  console.log("Idea listing, draft privacy, nested disclosures, keyboard and search passed")
   await desktop.close()
 
   for (const width of [390, 320]) {

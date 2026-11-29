@@ -16,8 +16,7 @@ export const siteDescription = "An umbrella organization bringing promising proj
 export const siteTagline = "Evolving in silence"
 export const siteImage = "/logo.svg"
 export const organizationUrl = "https://github.com/everhush"
-// The website repository remains under its current owner until migration.
-export const sourceUrl = "https://github.com/midknight-org/site"
+export const sourceUrl = "https://github.com/everhush/site"
 
 // Set a URL (or mailto: address) to show the corresponding social button.
 export const socials: { id: "github" | "mail" | "twitter" | "discord"; label: string; href: string | null }[] = [
@@ -48,20 +47,70 @@ export function About() {
   )
 }
 
-// Temporary project data. Replace with verified organization projects.
+// Public projects, including explicitly selected projects hosted by other organizations.
 export const projects: ProjectType[] = [
   {
-    title: "Agent platform",
-    description: "Sample project entry for a reusable human-in-the-loop agent platform. Repository and scope to be confirmed.",
-    techstack: ["TypeScript", "AI"],
+    title: "Agent Platform",
     featured: true,
-    placeholder: true,
+    description: "A multi-tenant platform under development for configuring and running reusable chat agents across browser and messaging interfaces.",
+    source: "https://github.com/everhush/AgentPlatform",
+    techstack: [],
   },
   {
-    title: "Collaboration workspace",
-    description: "Sample project entry for a lightweight collaborative workspace with version history. Repository and scope to be confirmed.",
-    techstack: ["TypeScript", "Serverless"],
+    title: "DOC",
     featured: true,
-    placeholder: true,
+    description: "A typed programming language and native compiler for dependency-oriented computation, with demand-driven incremental evaluation and parallel CPU and GPU execution on supported workloads.",
+    source: "https://github.com/everhush/DOC",
+    techstack: [],
+  },
+  {
+    title: "Harbur",
+    featured: true,
+    description: "A serverless code collaboration workspace for publishing snapshots, tracking issues, reviewing pull requests and controlling access through user-owned Google Drive storage.",
+    source: "https://github.com/everhush/harbur",
+    techstack: [],
+  },
+  {
+    title: "Kitsy",
+    description: "An offline-capable browser toolbox for files, images, PDFs, media, recording and tasks that processes files locally and offers optional Google Drive integration.",
+    source: "https://github.com/everhush/kitsy",
+    techstack: [],
+  },
+  {
+    title: "Nix Ship",
+    featured: true,
+    description: "An agentic self-hosted deployment platform for trusted Nix flake applications, with release management, routing and approval-gated natural language operations.",
+    source: "https://github.com/everhush/nixship",
+    techstack: [],
+  },
+  {
+    title: "Nix Ship Android",
+    description: "An Android application that bundles the Nix Ship control plane and Nix-on-Droid to run and manage self-hosted applications directly on an ARM64 device.",
+    source: "https://github.com/everhush/nixship-android",
+    techstack: [],
+  },
+  {
+    title: "VM Interface",
+    description: "An API-first virtualization platform for provisioning and operating persistent virtual machines on Kubernetes, with authorized console access, storage, file transfer and networking.",
+    source: "https://github.com/everhush/vm_interface",
+    techstack: [],
+  },
+  {
+    title: "Aunix",
+    description: "A lightweight and flexible Linux distribution installer designed to install systems from an existing Linux environment without a separate installation ISO.",
+    source: "https://github.com/everhush/aunix",
+    techstack: [],
+  },
+  {
+    title: "Ogh",
+    description: "A local-first Android broadcasting app for camera and screen capture with audio and simultaneous RTMP or RTMPS streams, including YouTube and Twitch integration.",
+    source: "https://github.com/AOSSIE-Org/Ogh",
+    techstack: [],
+  },
+  {
+    title: "Rein",
+    description: "A cross-platform remote desktop tool that lets users view and control a host computer over a local network through a browser, with touch input, keyboard, gamepad, clipboard and file sharing.",
+    source: "https://github.com/AOSSIE-Org/Rein",
+    techstack: [],
   },
 ]
