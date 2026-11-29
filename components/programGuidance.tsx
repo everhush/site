@@ -4,13 +4,7 @@ export default function ProgramGuidance() {
     <section aria-labelledby="program-guidance" className="space-y-4 rounded-xl border border-base-content/15 p-5 sm:p-6">
       <h2 id="program-guidance" className="text-2xl font-semibold">Application and contribution guidance</h2>
       <p><strong>Important:</strong> Read every message in the <a className="link" href={rules}>official rules channel</a> before beginning an assessment or contacting mentors. <a className="link" href="https://discord.gg/5HkAwUjNR">Join the Discord server</a> to participate.</p>
-      <ul className="list-disc space-y-3 pl-5">
-        <li><strong>Learning and evaluation:</strong> Prior familiarity with the listed technologies is not mandatory. Demonstrate understanding, learning ability, responsible AI use and actual results. DOC has a separate mandatory academic or research qualification.</li>
-        <li><strong>Proposal:</strong> Begin the proposal document with a one-page résumé, followed by your own proposal structure. Do not duplicate institution, region, degree or graduation year as separate fields. Use a consistent chosen name across platforms and begin the proposal title with the target repository name.</li>
-        <li><strong>Pitch and research:</strong> Include an exactly 12-slide pitch deck, counting all slides. Research existing alternatives and contact representative target users. Genuine replies are very strongly preferred, not mandatory. Original applicant ideas are welcome, with a working prototype strongly preferred.</li>
-        <li><strong>Pre-evaluation:</strong> Read the pinned evaluation post in your project's Discord forum for the complete assessment, video and submission requirements. Use the separate discussion post for questions and submissions. Follow the rules channel.</li>
-        <li><strong>During the project:</strong> Clear technical videos and blog posts are encouraged. Publish a final report and submit the official work product. Relevant hackathons are recommended where permitted. See the rules for details.</li>
-      </ul>
+      <p>For proposal preparation, pre-evaluation, submission and accepted-contributor requirements, refer to the <a className="link" href={rules}>official rules channel</a>. Read the pinned evaluation post in your chosen project's forum for its specific assessment and qualifications.</p>
       <p>These are organization-specific requirements. Follow the <a className="link" href="https://summerofcode.withgoogle.com/">official program guidance</a> as well.</p>
     </section>
   )
