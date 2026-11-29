@@ -37,11 +37,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 ## Pre-evaluation
 
-**Required video submission:** Choose any two existing public projects that best demonstrate your skills. Run and explore their current implementations and create one professionally edited demonstration or tutorial video for each. You do not need to implement new project features or cover every repository for this assessment.
-
-- Show real installation, setup or usage and meaningful working features. Explain the value and workflow clearly, with a human voiceover strongly preferred for the assessment.
-- Independently test the selected projects. Identify genuine issues or UX improvements where found, provide reproducible evidence and coordinate with maintainers and contributors. Do not invent defects.
-- Submit the two playable video links, tested project versions/platforms, findings and a brief account of the time taken and production process in the [QA and video evaluation post](https://discord.com/channels/1576086775686893618/1576677056887132180) on the [official Discord server](https://discord.gg/5HkAwUjNR). Demonstrate both quality and efficient turnaround. Contact relevant users for feedback in accordance with the [outreach rules](https://discord.com/channels/1576086775686893618/1576086775686893620/1576201611833901077). Genuine replies are very strongly preferred, not mandatory.
-- A software MVP is optional for this assessment. If you choose to provide one, demonstrate useful QA or video tooling and follow the [MVP submission rules](https://discord.com/channels/1576086775686893618/1576086775686893620/1576202533351727235). Videos remain required regardless of whether an MVP is submitted.
-
-Follow the [proposal requirements](https://discord.com/channels/1576086775686893618/1576086775686893620/1576211760606617771). Confirm the final coding scope, publishing permissions and milestones with mentors.
+Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576677056887132180) for the complete assessment and submission instructions. Use the project's separate discussion post to contact mentors, ask questions and share submissions. Read the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) first.
