@@ -42,6 +42,6 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 ## Pre-evaluation
 
-Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595629273251901) for the complete assessment and submission instructions. Use the project's separate discussion post to contact mentors, ask questions and share submissions. Read the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) first.
+Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595629273251901) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**MVP submission destination:** [harbur MVP directory](https://github.com/everhush/harbur/tree/mvp-gsoc-2027/MVP). Submit a PR to `mvp-gsoc-2027` under `MVP/<GitHub username>/`, following the official rules. Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase.
+**MVP submission destination:** [harbur MVP directory](https://github.com/everhush/harbur/tree/mvp-gsoc-2027/MVP). Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase.
