@@ -8,72 +8,17 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-> **Important: Read all rules first.** Before contacting mentors, beginning an MVP or preparing a proposal, read every message in the [official rules channel](https://discord.com/channels/1576086775686893618/1576086775686893620) and follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning an MVP or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
 [Agent Platform](https://github.com/everhush/AgentPlatform) enables organizations and individuals to create configurable logical bots for communities, customer support, booking and other workflows. It uses a shared multi-tenant application and agent runtime, with persistent bot-owned context, conversations, instructions and replaceable provider-owned connections. The qualified K3s/GitOps foundation, PostgreSQL schema and scoped conversation repositories, Better Auth sessions, tenant registration/basic roles, basic bot settings/dashboard, encrypted vault CRUD, durable task records/leases/fencing and basic database/Secret restoration already exist. An isolated EVE/Chat SDK probe is qualified; integration into the main application is not. Complete the application and validate genuine real-world interactions.
 
-**Living technical specification:** [Agent platform architecture and acceptance requirements](https://github.com/imxade/idea-proposals/blob/master/ideas/chatbot.md). Use the specification for the shared runtime, deployment and integration contracts; the approved Everhush idea and pinned evaluation define the GSoC scope.
+## Technical specification
 
-## Architecture overview
+[Agent Platform — living specification and architecture](https://github.com/everhush/AgentPlatform/blob/main/ideas/chatbot.md)
 
-The diagram shows the proposed shared platform architecture and the integration boundaries. Browser and external messaging adapters enter through the same EVE Chat SDK channel. The logical bots retain their own scoped state and authorization. This is the target architecture, not a claim that every component is already implemented.
-
-~~~mermaid
-flowchart TB
-  subgraph Providers["Provider-owned platform identities (connected per logical bot)"]
-    IdentityA["Bot A provider-owned application identity"]
-    IdentityB["Bot B provider-owned application identity"]
-    IdentityN["Additional bot connections"]
-  end
-  subgraph Platform["Shared multi-tenant chatbot platform"]
-    Dashboard["Provider dashboard<br/>bot and connection management"]
-    Auth["Tenant authentication and authorization"]
-    Bots["Tenant-scoped logical bots<br/>configuration and optional system prompt"]
-    Registry["Bot-scoped platform connections<br/>credentials, capabilities and provider destinations"]
-    EveChatSDK["EVE Chat SDK channel<br/>platform adapters, per-connection auth"]
-    Gateway["Unified gateway<br/>backend identity, authorization and routing"]
-    Conversation["Canonical conversation history<br/>isolated per conversation"]
-    Knowledge["Persistent shared bot context<br/>general knowledge from provider destinations only"]
-    Runtime["Shared EVE runtime pool<br/>conversation-aware agent sessions"]
-    Scheduler["Durable scheduler and task workers"]
-    Outbox["Authorized outbound dispatcher / outbox"]
-    Tools["Common agent tools"]
-    Vault["Encrypted bot secret vault<br/>all conversations or selected provider destinations"]
-    Executor["Trusted API request executor<br/>conversation scope and approved API destination checks"]
-    DB[("Shared PostgreSQL<br/>tenant-scoped records and retained files")]
-    Auth --> Dashboard
-    Dashboard --> Bots
-    Bots --> Registry
-    Registry --> EveChatSDK
-    EveChatSDK <--> Gateway
-    Gateway --> Conversation
-    Conversation <-->|"authorized messages and opaque reply references"| Runtime
-    Runtime <-->|"authorized reads and provider-only updates"| Knowledge
-    Runtime <--> Tools
-    Dashboard --> Vault
-    Runtime -->|"authorized API requests with secret references"| Executor
-    Vault -->|"server-side credential resolution"| Executor
-    Runtime --> Outbox
-    Scheduler <--> Runtime
-    Dashboard <--> DB
-    Bots <--> DB
-    Gateway <--> DB
-    Conversation <--> DB
-    Knowledge <--> DB
-    Runtime <-->|"scoped execution state"| DB
-    Scheduler <--> DB
-    Outbox <--> DB
-    Outbox --> Gateway
-  end
-  External["Tenant and third-party APIs<br/>external business records and capabilities"]
-  Executor <-->|"authorized credential-bearing requests"| External
-  Runtime <-->|"permitted ordinary API requests"| External
-  IdentityA <-->|"adapter-managed events and delivery"| EveChatSDK
-  IdentityB <-->|"adapter-managed events and delivery"| EveChatSDK
-  IdentityN <-->|"adapter-managed events and delivery"| EveChatSDK
-~~~
+Read the specification before implementation and revisit it as it evolves. It defines the shared runtime, Kubernetes deployment, architecture diagrams, integration contracts and acceptance requirements. The approved idea and pinned evaluation define the GSoC scope.
 
 ## Expected outcomes and deliverables
 

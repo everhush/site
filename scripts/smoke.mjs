@@ -89,6 +89,11 @@ for (const route of ideaRoutes) {
   if (route.split("/").length === 5) {
     assert.ok(home.includes(`href="${route}"`), "Homepage idea missing: " + route)
     assert.ok(ideasPage.includes(`href="${route}"`), "Ideas index missing: " + route)
+    if (route.startsWith("/ideas/gsoc/2027/")) {
+      const article = await (await get(route)).text()
+      assert.match(article, /<strong><a href="https://discord\.com/channels/1576086775686893618/1576086775686893620">Important: Read every message in the official rules channel/, "Prominent linked rules notice: " + route)
+      assert.doesNotMatch(article, /<blockquote>\s*<p>\s*<strong>Important: Read all rules first/, "No quoted rules notice: " + route)
+    }
   }
 }
 const postRoutes = new Set()
@@ -130,3 +135,9 @@ assert.ok(program.includes("1576086775686893620") && !program.includes("exactly 
 await get("/ideas/gsoc/2027/organization-quality-assurance-and-video", 404)
 assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdrawn idea must not be indexed")
 console.log("Production route and metadata smoke checks passed")
+
+const agentIdea = await (await get("/ideas/gsoc/2027/agent-platform")).text()
+assert.ok(agentIdea.includes('href="https://github.com/everhush/AgentPlatform/blob/main/ideas/chatbot.md"'), "Agent idea links to repository-local spec")
+assert.ok(agentIdea.includes("Technical specification"), "Dedicated specification section")
+assert.ok(!agentIdea.includes("imxade/idea-proposals/blob/master/ideas/chatbot.md"), "No stale external specification link")
+assert.ok(!agentIdea.includes('data-mermaid-state='), "Architecture diagram belongs in specification, not idea page")

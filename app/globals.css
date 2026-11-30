@@ -74,3 +74,18 @@ html { scroll-padding-bottom: 6rem; }
   overflow-wrap: anywhere;
   text-align: center;
 }
+
+/* Opening idea-page rules notice: an upright, readable callout, not a quote. */
+.prose p:has(> strong:first-child > a[href="https://discord.com/channels/1576086775686893618/1576086775686893620"]:only-child) {
+  padding: 0.875rem 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  border-inline-start: 3px solid var(--color-primary);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-primary) 5%, var(--color-base-100));
+  font-style: normal;
+  line-height: 1.65;
+}
+.prose p:has(> strong:first-child > a[href="https://discord.com/channels/1576086775686893618/1576086775686893620"]:only-child) > strong > a {
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
