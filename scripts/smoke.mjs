@@ -91,7 +91,7 @@ for (const route of ideaRoutes) {
     assert.ok(ideasPage.includes(`href="${route}"`), "Ideas index missing: " + route)
     if (route.startsWith("/ideas/gsoc/2027/")) {
       const article = await (await get(route)).text()
-      assert.match(article, /<strong><a href="https://discord\.com/channels/1576086775686893618/1576086775686893620">Important: Read every message in the official rules channel/, "Prominent linked rules notice: " + route)
+      assert.ok(article.includes('<strong><a href="https://discord.com/channels/1576086775686893618/1576086775686893620">Important: Read every message in the official rules channel'), "Prominent linked rules notice: " + route)
       assert.doesNotMatch(article, /<blockquote>\s*<p>\s*<strong>Important: Read all rules first/, "No quoted rules notice: " + route)
     }
   }
@@ -132,6 +132,7 @@ for (const slug of ["organization-devops", "organization-devops-github", "organi
 assert.ok(!sitemap.includes("/~offline"), "Offline route must not be indexed")
 const program = await (await get("/ideas/gsoc/2027")).text()
 assert.ok(program.includes("1576086775686893620") && !program.includes("exactly 12-slide") && !program.includes("one-page résumé"), "Proposal guidance must refer to the rules instead of duplicating them")
+assert.ok(program.includes('href="https://discord.com/channels/1576086775686893618/1577000795696799784"') && program.includes('href="https://discord.com/channels/1576086775686893618/1577000797361803398"'), "Program guidance links instructions and guidelines")
 await get("/ideas/gsoc/2027/organization-quality-assurance-and-video", 404)
 assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdrawn idea must not be indexed")
 console.log("Production route and metadata smoke checks passed")
