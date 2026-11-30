@@ -137,7 +137,7 @@ assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdr
 console.log("Production route and metadata smoke checks passed")
 
 const agentIdea = await (await get("/ideas/gsoc/2027/agent-platform")).text()
-assert.ok(agentIdea.includes('href="https://github.com/everhush/AgentPlatform/blob/main/ideas/chatbot.md"'), "Agent idea links to repository-local spec")
+assert.ok(agentIdea.includes('href="https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md"'), "Agent idea links to repository-local spec")
 assert.ok(agentIdea.includes("Technical specification"), "Dedicated specification section")
 assert.ok(!agentIdea.includes("imxade/idea-proposals/blob/master/ideas/chatbot.md"), "No stale external specification link")
 assert.ok(!agentIdea.includes('data-mermaid-state='), "Architecture diagram belongs in specification, not idea page")

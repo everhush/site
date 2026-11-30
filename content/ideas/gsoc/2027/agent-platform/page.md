@@ -16,7 +16,7 @@ placeholder: false
 
 ## Technical specification
 
-[Agent Platform — living specification and architecture](https://github.com/everhush/AgentPlatform/blob/main/ideas/chatbot.md)
+[Agent Platform — living specification and architecture](https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md)
 
 Read the specification before implementation and revisit it as it evolves. It defines the shared runtime, Kubernetes deployment, architecture diagrams, integration contracts and acceptance requirements. The approved idea and pinned evaluation define the GSoC scope.
 
