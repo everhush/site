@@ -62,6 +62,11 @@ for (const source of featuredSources) assert.ok(home.includes(`href="${source}"`
 for (const source of projectSources.filter(source => !featuredSources.includes(source))) assert.ok(!home.includes(`href="${source}"`), "Nonfeatured project appears on homepage: " + source)
 assert.equal(home.includes(">Recent posts<"), pages("content/posts").length > 0, "Recent posts visibility")
 assert.ok(home.includes("Color theme"))
+assert.ok(home.includes('data-theme="coffee"') && home.includes(">Coffee<"), "Coffee theme option is rendered")
+const cssLinks = [...new Set(Array.from(home.matchAll(/href="([^"]+\.css(?:\?[^"]*)?)"/g), m => m[1]))]
+assert.ok(cssLinks.length > 0, "Production CSS is linked")
+const themeCss = (await Promise.all(cssLinks.map(async url => (await get(url)).text()))).join("\n")
+assert.match(themeCss, /\[data-theme\s*=\s*["\']?coffee["\']?\]/, "Coffee theme is compiled into production CSS")
 assert.ok(!home.includes("Source code (AGPL)"))
 for (const route of ["/projects", "/posts", "/ideas", "/logo.svg"]) await get(route)
 const ideaRoutes = new Set()

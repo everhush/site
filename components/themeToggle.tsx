@@ -7,6 +7,7 @@ const themes = [
   { id: "dracula", label: "Dracula" },
   { id: "dim", label: "Dim" },
   { id: "night", label: "Night" },
+  { id: "coffee", label: "Coffee" },
   { id: "cupcake", label: "Cupcake" },
   { id: "light", label: "Light" },
 ]

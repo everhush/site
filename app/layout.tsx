@@ -48,7 +48,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} site-shell mx-auto max-w-5xl px-4 pt-12 pb-32 antialiased sm:px-6 md:pt-16`}
       >
-        <ThemeProvider attribute="data-theme" defaultTheme="dracula" enableSystem={false} themes={["dracula", "dim", "night", "cupcake", "light"]}>
+        <ThemeProvider attribute="data-theme" defaultTheme="dracula" enableSystem={false} themes={["dracula", "dim", "night", "coffee", "cupcake", "light"]}>
           {children}
           <FloatingNavbar />
         </ThemeProvider>

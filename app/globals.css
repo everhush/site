@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
-  themes: dracula --default --prefersdark, dim, night, cupcake, light;
+  themes: dracula --default --prefersdark, dim, night, coffee, cupcake, light;
 }
 
 html { scroll-padding-bottom: 6rem; }
