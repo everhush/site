@@ -19,7 +19,7 @@ export default function FloatingNavbar() {
   }, [])
   const active = (link: string) => pathname === link || pathname.startsWith(link + "/")
   return (
-    <nav aria-label="Main navigation" className="floating-nav fixed z-50 left-1/2 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-base-content/15 bg-base-100/82 backdrop-blur-xl shadow-lg">
+    <nav aria-label="Main navigation" className="floating-nav fixed z-50 left-1/2 w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-base-content/15 bg-base-100/75 backdrop-blur-xl shadow-lg">
       <div className="flex min-h-14 items-center gap-2 px-3 sm:gap-4 sm:px-4">
         <Link href="/" aria-label={siteName + " home"} aria-current={pathname === "/" ? "page" : undefined} className="flex flex-1 items-center gap-2 rounded-lg py-2 font-semibold">
           <Image src={siteImage} alt="" width={32} height={32} />
