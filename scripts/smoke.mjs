@@ -78,6 +78,12 @@ for (const file of pages("content/ideas")) {
 assert.ok(ideaRoutes.size > 0, "Public ideas must not be empty")
 assert.ok(home.includes(">Ideas<"), "Homepage ideas section is visible")
 const ideasPage = await (await get("/ideas")).text()
+for (const html of [home, ideasPage]) {
+  assert.match(html, /<span class="badge badge-outline content-badge">GSoC<\/span>/, "Short program tag")
+  assert.match(html, /<span class="badge badge-outline content-badge">2027<\/span>/, "Separate year tag")
+  assert.doesNotMatch(html, /<span class="[^"]*badge[^"]*">Google Summer of Code \(GSoC\) 2027<\/span>/, "No long combined program badge")
+}
+assert.match(themeCss, /\.content-badge\s*\{/, "Responsive badge styling is compiled")
 for (const route of ideaRoutes) {
   await get(route)
   if (route.split("/").length === 5) {

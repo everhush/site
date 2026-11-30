@@ -61,3 +61,16 @@ html { scroll-padding-bottom: 6rem; }
 .mermaid-diagram { overflow-x: auto; max-width: 100%; }
 .mermaid-diagram:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .mermaid-graphic > svg { display: block; width: 100%; min-width: 56rem; max-width: none !important; height: auto; }
+
+/* Tags may wrap onto another row; their borders must enclose the entire label. */
+.content-badge {
+  height: auto;
+  min-height: 1.5rem;
+  max-width: 100%;
+  padding-block: 0.125rem;
+  padding-inline: 0.625rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}

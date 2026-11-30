@@ -19,7 +19,7 @@ export function getIdeas(): Idea[] {
       program, year, slug, segments: page.segments, href: contentHref("ideas", page.segments),
       title: metadata.title, description: metadata.description ?? "",
       date: metadata.date, updated: metadata.updated, placeholder: metadata.placeholder === true, content,
-      badges: [programName(program) + " " + year, ...(metadata.placeholder ? ["Placeholder"] : [])],
+      badges: [program === "gsoc" ? "GSoC" : programName(program), year, ...(metadata.placeholder ? ["Placeholder"] : [])],
     }]
   }).sort(compareEntries)
 }

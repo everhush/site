@@ -55,5 +55,5 @@ export function groupContent(entries: ContentEntry[], prefix: string[] = []): Co
 }
 export function matchesContent(entry: ContentEntry, query: string): boolean {
   const needle = query.trim().toLowerCase()
-  return !needle || [entry.title, entry.description, entry.date, entry.updated, ...entry.segments, ...(entry.badges ?? [])].some(value => value?.toLowerCase().includes(needle))
+  return !needle || [entry.title, entry.description, entry.date, entry.updated, ...entry.segments, ...entry.segments.map(folderLabel), ...(entry.badges ?? []), entry.badges?.join(" "), entry.segments.slice(0, -1).map(folderLabel).join(" ")].some(value => value?.toLowerCase().includes(needle))
 }
