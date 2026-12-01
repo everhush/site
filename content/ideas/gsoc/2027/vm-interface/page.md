@@ -38,7 +38,7 @@ The same documented REST/OpenAPI and authorized console interfaces must serve bo
 7. **Hosted guest application:** Expose an approved guest port through a scoped, expiring gateway, verify access and revoke it without exposing console or cluster management.
 8. **Parallel isolated computers:** Exercise two accounts creating VMs and exchanging files concurrently; verify neither can enumerate or modify the other's VMs, keys, disks or console sessions.
 
-The Windows and native Android demonstrations are real end-to-end guest showcases, using documented APIs against a deployed instance, with independent acceptance evidence as specified above. The Linux showcase is already implemented. The other scenarios illustrate the remaining extensions and applicable conformance checks; conditional hardware features must be validated before advertising them.
+The Windows and native Android demonstrations are implementation targets, not claims of existing support. Investigate and implement the missing guest, lifecycle, API and recording capabilities needed for real end-to-end showcases using documented APIs against a deployed instance, with independent acceptance evidence as specified above. The Linux showcase is already implemented. The other scenarios illustrate the remaining extensions and applicable conformance checks; conditional hardware features must be validated before advertising them.
 
 ## Willing to learn the following tech stack
 
