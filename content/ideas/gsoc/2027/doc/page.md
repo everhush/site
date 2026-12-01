@@ -1,7 +1,7 @@
 ---
 title: "DOC: General-purpose Dependency-Oriented Computation"
-description: "Extend a general-purpose dependency-oriented language and self-hosting compiler with DOC-authored runtime algorithms, efficient incremental CPU and GPU execution, and stronger correctness guarantees."
-updated: 2026-11-29
+description: "Extend DOC with a more natural programming frontend, typed dependency-graph lowering, DOC-authored runtime algorithms, efficient CPU/GPU execution and stronger correctness guarantees."
+updated: 2026-12-01
 draft: false
 placeholder: false
 ---
@@ -12,12 +12,15 @@ placeholder: false
 
 ## Description
 
-[DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language and native compiler. Its existing implementation supports demand-driven incremental computation, parallel CPU execution, automatic placement of supported GPU work, native system interfaces and self-hosting compilation to native executables. The frozen Rust oracle, self-reproducing native compiler, collector-free/reference-counting-free lifetime design, 2D/3D demonstrations and bounded physical-GPU benchmarks are existing qualified foundations; portable runtime algorithms still need to be converted from handwritten C to DOC. The goal is a simpler, faster and more capable production language with verifiable semantics.
+[DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language, computational model and native compiler. A single dependency graph governs implicit parallelism, reactive incremental computation, demand-driven evaluation and persistent result reuse with equality cutoff. Independent work can be scheduled autonomously without explicit threads or synchronization; GPU-enabled builds can automatically distribute eligible work across CPU and GPU resources. The model provides schedule-independent stable results under its stated assumptions, runtime-sized computational families, versioned recurrence, validated graph replacement, automatic value lifetime management and atomic publication.
+
+The existing native implementation compiles standalone executables, generates WGSL kernels for supported operations and has self-hosting, 2D/3D application and bounded physical-GPU evidence. Programs currently declare their dependencies explicitly. The goal is a more natural programming interface over the same computational core, a simpler DOC-authored runtime, improved scaling efficiency and stronger correctness guarantees. General dependency inference, unrestricted dynamic graph generation and production distributed execution remain research and engineering directions.
 
 ## Expected outcomes and deliverables
 
 - **Pure DOC runtime:** Convert portable value/region lifetime, reactive epoch, recurrence, cancellation, placement and GPU retirement algorithms in `runtime-doc/` into DOC. Keep C/WGSL as generated targets and retain only justified native ABI/OS/driver primitives; preserve the frozen Rust oracle.
-- **Scheduling and performance:** Optimize existing demand-driven incremental recomputation and automatic CPU/GPU placement. Measure latency, throughput, scaling efficiency, memory and scheduler overhead against the accepted baseline and appropriate comparisons; simplify only with evidence.
+- **Frontend and graph representation:** Explore natural DOC syntax with sound automatic dependency inference from expressions, functions, conditions and collections. Consolidate existing typed graph and expression representations into a canonical, hardware-independent graph intermediate representation (IR) before native lowering. Represent runtime-sized families, recurrence, stable identities, validated graph-version transitions and effect boundaries without unnecessarily materializing graphs. Demonstrate equivalent explicit and inferred programs; prefer extending DOC itself over a separate language, interpreter or runtime. See [issue #35](https://github.com/everhush/DOC/issues/35).
+- **Scheduling and performance:** Improve automatic CPU/GPU placement and useful parallelism while reducing scheduling, synchronization, allocation, transfer and dispatch overhead. Measure end-to-end latency, throughput, scaling efficiency and memory against comparable baselines. Retain only changes with measured benefits that justify their complexity. See [issue #34](https://github.com/everhush/DOC/issues/34).
 - **Language and model extensions:** Close remaining general-purpose and native-system gaps. Define admitted cyclic/fixed-point semantics, strengthen semantic-key/equality-cutoff evidence and mechanize finite stabilization and extension proofs.
 - **Resource and effect guarantees:** Specify/enforce retention and resource bounds, cancellation and recovery from external-effect crash ambiguity. Preserve dependency-informed reclamation without tracing GC or reference counting.
 - **Broader execution evidence:** Extend tests to many-core CPUs and additional accelerators; qualify distributed authority, consensus and partition recovery only within sound admitted profiles. Do not imply existing bounded TCP evidence proves general distributed execution.
@@ -31,7 +34,7 @@ DOC, Rust (reference implementation), C and WGSL (compilation targets), WebGPU.
 
 ## Scope and constraints
 
-Work in the canonical runtime-doc implementation. Do not recreate the existing compiler, reference runtime or previously qualified features; do not claim unrestricted GPU or distributed support. Extend and validate within a feasible scope. No parallel runtime.
+Work in the canonical `runtime-doc/` implementation. Reuse the existing compiler, typed IR and runtime infrastructure; preserve the frozen reference and qualified behavior. Select feasible, mentor-agreed deliverables within the 350-hour project, with research extensions scoped to demonstrable results. Do not introduce a parallel runtime, redundant IR or speculative optimization framework, or claim unrestricted GPU or distributed support.
 
 ## Mentors
 
