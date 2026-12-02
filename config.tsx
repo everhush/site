@@ -114,4 +114,3 @@ export const projects: ProjectType[] = [
     techstack: [],
   },
 ]
-export const productionSiteUrl = "https://everhush.vercel.app"
