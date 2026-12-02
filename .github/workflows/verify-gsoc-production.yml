@@ -11,12 +11,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Read deployed public routes and verify GSoC content
+        if: vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           python3 - <<'PY'
-          import urllib.request, urllib.error
+          import os, urllib.request, urllib.error
           from html.parser import HTMLParser
 
-          origin = "https://everhush.vercel.app"
+          origin = os.environ["SITE_URL"].rstrip("/")
           prefix = "/ideas/gsoc/2027"
           slugs = ("agent-platform", "cloud-ogh", "doc", "harbur", "nixship", "ogh", "vm-interface")
           withdrawn = prefix + "/organization-quality-assurance-and-video"
