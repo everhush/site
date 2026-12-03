@@ -58,4 +58,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595626890760263) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**MVP submission destination:** [AgentPlatform MVP directory](https://github.com/everhush/AgentPlatform/tree/mvp-gsoc-2027/MVP).
+**MVP submission destination:** [AgentPlatform MVP directory](https://github.com/everhush/AgentPlatform/tree/mvp-gsoc-2027/MVP). Submit one consolidated MVP covering the project scope; start its PR title with `[MVP]`.
