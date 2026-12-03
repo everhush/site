@@ -8,7 +8,7 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning an MVP or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
@@ -45,4 +45,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680686453268640) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**MVP submission destination:** [nixship MVP directory](https://github.com/everhush/nixship/tree/mvp-gsoc-2027/MVP) and [nixship-android MVP directory](https://github.com/everhush/nixship-android/tree/mvp-gsoc-2027/MVP). Use the Android repository for Android-specific work and link coordinated submissions. Submit one consolidated MVP covering the project scope; start its PR title with `[MVP]`.
+**prototype submission destination:** [nixship prototype directory](https://github.com/everhush/nixship/tree/prototype-gsoc-2027/PROTOTYPE) and [nixship-android prototype directory](https://github.com/everhush/nixship-android/tree/prototype-gsoc-2027/PROTOTYPE). Use the Android repository for Android-specific work and link coordinated submissions. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

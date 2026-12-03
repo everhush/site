@@ -8,7 +8,7 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning an MVP or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
@@ -44,4 +44,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595629273251901) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**MVP submission destination:** [harbur MVP directory](https://github.com/everhush/harbur/tree/mvp-gsoc-2027/MVP). Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase. Submit one consolidated MVP covering the project scope; start its PR title with `[MVP]`.
+**prototype submission destination:** [harbur prototype directory](https://github.com/everhush/harbur/tree/prototype-gsoc-2027/PROTOTYPE). Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

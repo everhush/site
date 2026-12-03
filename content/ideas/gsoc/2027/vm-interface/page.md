@@ -8,7 +8,7 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning an MVP or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
@@ -47,7 +47,7 @@ TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL
 
 ## Scope and constraints
 
-KubeVirt is the sole full-VM lifecycle owner. All deployments are Kubernetes-native; the technical design targets AWS EKS for production qualification, while the MVP may use a suitable authorized Kubernetes/KVM cluster. Follow the free-resource policy in the official rules. Keep raw hypervisor/cluster access private and respect guest isolation, authorization, human takeover and operator-controlled resources. Do not duplicate already-qualified core APIs or claim support for untested hardware.
+KubeVirt is the sole full-VM lifecycle owner. All deployments are Kubernetes-native; the technical design targets AWS EKS for production qualification, while the prototype may use a suitable authorized Kubernetes/KVM cluster. Follow the free-resource policy in the official rules. Keep raw hypervisor/cluster access private and respect guest isolation, authorization, human takeover and operator-controlled resources. Do not duplicate already-qualified core APIs or claim support for untested hardware.
 
 ## Mentors
 
@@ -58,4 +58,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595608565850123) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**MVP submission destination:** [vm_interface MVP directory](https://github.com/everhush/vm_interface/tree/mvp-gsoc-2027/MVP). Submit one consolidated MVP covering the project scope; start its PR title with `[MVP]`.
+**prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

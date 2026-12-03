@@ -36,4 +36,4 @@ To be confirmed before publication.
 
 ## Pre-evaluation
 
-Contact mentors in the [official Discord server](https://discord.gg/5HkAwUjNR) for the project-specific pre-evaluation assessment or assigned task. Follow the [MVP submission rules](https://discord.com/channels/1576086775686893618/1576086775686893620/1576202533351727235) and [proposal requirements](https://discord.com/channels/1576086775686893618/1576086775686893620/1576211760606617771).
+Contact mentors in the [official Discord server](https://discord.gg/5HkAwUjNR) for the project-specific pre-evaluation assessment or assigned task. Follow the [prototype submission rules](https://discord.com/channels/1576086775686893618/1576086775686893620/1576202533351727235) and [proposal requirements](https://discord.com/channels/1576086775686893618/1576086775686893620/1576211760606617771).
