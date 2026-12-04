@@ -8,6 +8,10 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced. Web services, API integration and authentication experience are useful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
+
 **Difficulty:** Advanced.
 
 **Preferred skills:** Web application and API development, authentication and networking fundamentals. Experience with streaming services is helpful.
@@ -16,11 +20,17 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
+## Vision
+
+Help streamers use optional cloud features while keeping their recordings and core streaming experience on their own devices.
+
 ## Description
 
 Build an independent cloud service for compatible local-first streaming applications. Research which features benefit from hosted infrastructure, select a justified provider architecture and implement a real, independently deployable reference service.
 
 ## Expected outcomes and deliverables
+
+Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
 
 - **Hosted-platform research:** Investigate YouTube, Twitch, Kick, TikTok LIVE, Instagram Live, Facebook Live and other relevant platforms, including cloud-relevant API capabilities, permissions, account requirements, webhooks, chat, policies and hosted-infrastructure requirements. Reuse OGH's research on direct on-device capabilities; non-cloud research belongs to OGH.
 - **Provider model:** evaluate feature-based providers that implement operations behind CSI, resource-based providers that supply user-funded compute/storage for OGH-managed workloads, and hybrid approaches. Compare cost, deployability, privacy, security, interoperability, maintainability and low-end device performance. Document a justified decision rather than preselecting an architecture.

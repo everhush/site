@@ -8,6 +8,10 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced. Web development, TypeScript and integration testing experience are useful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
+
 **Difficulty:** Advanced.
 
 **Preferred skills:** Web application development, HTTP APIs and version control or CI/CD fundamentals. Experience with storage integrations is helpful.
@@ -16,11 +20,17 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
+## Vision
+
+Make code and project collaboration accessible to people who prefer downloading, editing and uploading files rather than using complex Git workflows.
+
 ## Description
 
 [Harbur](https://github.com/everhush/harbur) is a snapshot-based code collaboration platform that avoids Git's branch/rebase workflow. Build a separate FOSS implementation based on Harbur that retains its simple collaboration model, stateless application and user-controlled storage while extending its collaboration and CI/CD capabilities.
 
 ## Expected outcomes and deliverables
+
+Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
 
 - Provide documented general-purpose APIs for the same authorized operations as the UI: identity/workspaces, repositories and immutable snapshots, file transfer, issues/discussions, PR diff/review/merge, team settings, CI/CD, artifacts, deployments and releases. Preserve the snapshot-based current-base diff and merge model. Use scoped auth, permissions, auditable sensitive changes and meaningful errors.
 - Integrate existing CI/CD systems through supported APIs and dispatch contracts from Harbur's side. Evaluate self-hosted runners such as Forgejo Runner or Gitea Runner and hosted services such as Buddy or Buildkite with suitable free-tier or open-source eligibility. Verify actual integration compatibility, execution quotas and costs. Implement at least one working integration without modifying runner software, adding a resident CI engine to the stateless app, or assuming arbitrary systems understand Harbur events. Prefer an instance-wide connection and outbound-only runner connectivity where supported.

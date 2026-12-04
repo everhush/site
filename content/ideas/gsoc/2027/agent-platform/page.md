@@ -8,6 +8,10 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced. TypeScript, web development and API integration experience are useful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
+
 **Difficulty:** Advanced.
 
 **Preferred skills:** TypeScript, web application development and API fundamentals. Experience with databases, messaging APIs or Kubernetes is helpful.
@@ -15,6 +19,10 @@ placeholder: false
 **Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+
+## Vision
+
+Build configurable chatbots that help communities and organizations answer questions, coordinate with staff and manage everyday workflows across messaging platforms.
 
 ## Description
 
@@ -27,6 +35,8 @@ placeholder: false
 Read the specification before implementation and revisit it as it evolves. It defines the shared runtime, Kubernetes deployment, architecture diagrams, integration contracts and acceptance requirements. The approved idea and pinned evaluation define the GSoC scope.
 
 ## Expected outcomes and deliverables
+
+Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
 
 - **Tenant and bot management:** Complete missing membership/role lifecycle, capability revocation, per-bot AI endpoint/model/key configuration and registered adapter connection setup, rotation, revocation and destination linking. Reuse the existing dashboard, sessions and encrypted vault; preserve bot context/history when external identities change.
 - **Unified agent and messaging interface:** Integrate the qualified EVE probe into the shared Kubernetes application. Register Discord, WhatsApp Business and the authenticated `@chat-adapter/web` through EVE's `chatSdkChannel`; connect canonical conversation repositories to real agent turns, scoped history search and provider-only shared knowledge. Use EVE-native tools/delegation, not parallel message or agent APIs. Keep user interaction portable through ordinary text, without requiring platform-specific buttons or slash commands.

@@ -8,6 +8,10 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced research-oriented project. See the academic or research qualification in Pre-evaluation.
+
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
+
 **Difficulty:** Advanced.
 
 **Preferred skills:** Programming language or compiler fundamentals, algorithms and parallel computation. The separate research qualification below also applies.
@@ -16,6 +20,10 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
+## Vision
+
+Make programs easier to write and faster to update by letting the language track dependencies and schedule independent computations automatically.
+
 ## Description
 
 [DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language, computational model and native compiler. A single dependency graph governs implicit parallelism, reactive incremental computation, demand-driven evaluation and persistent result reuse with equality cutoff. Independent work can be scheduled autonomously without explicit threads or synchronization. GPU-enabled builds can automatically distribute eligible work across CPU and GPU resources. The model provides schedule-independent stable results under its stated assumptions, runtime-sized computational families, versioned recurrence, validated graph replacement, automatic value lifetime management and atomic publication.
@@ -23,6 +31,8 @@ placeholder: false
 The existing native implementation compiles standalone executables, generates WGSL kernels for supported operations and has self-hosting, 2D/3D application and bounded physical-GPU evidence. Programs currently declare their dependencies explicitly. The goal is a more natural programming interface over the same computational core, a simpler DOC-authored runtime, improved scaling efficiency and stronger correctness guarantees. General dependency inference, unrestricted dynamic graph generation and production distributed execution remain research and engineering directions.
 
 ## Expected outcomes and deliverables
+
+Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
 
 - **Pure DOC runtime:** Convert portable value/region lifetime, reactive epoch, recurrence, cancellation, placement and GPU retirement algorithms in `runtime-doc/` into DOC. Keep C/WGSL as generated targets and retain only justified native ABI/OS/driver primitives; preserve the frozen Rust oracle.
 - **Frontend and graph representation:** Explore natural DOC syntax with sound automatic dependency inference from expressions, functions, conditions and collections. Consolidate existing typed graph and expression representations into a canonical, hardware-independent graph intermediate representation (IR) before native lowering. Represent runtime-sized families, recurrence, stable identities, validated graph-version transitions and effect boundaries without unnecessarily materializing graphs. Demonstrate equivalent explicit and inferred programs; prefer extending DOC itself over a separate language, interpreter or runtime. See [issue #35](https://github.com/everhush/DOC/issues/35).
