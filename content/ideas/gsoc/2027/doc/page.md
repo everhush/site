@@ -1,18 +1,24 @@
 ---
 title: "DOC: General-purpose Dependency-Oriented Computation"
 description: "Extend DOC with a more natural programming frontend, typed dependency-graph lowering, DOC-authored runtime algorithms, efficient CPU/GPU execution and stronger correctness guarantees."
-updated: 2026-12-01
+updated: 2026-12-04
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced.
+
+**Preferred skills:** Programming language or compiler fundamentals, algorithms and parallel computation. The separate research qualification below also applies.
+
+**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
+
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
-[DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language, computational model and native compiler. A single dependency graph governs implicit parallelism, reactive incremental computation, demand-driven evaluation and persistent result reuse with equality cutoff. Independent work can be scheduled autonomously without explicit threads or synchronization; GPU-enabled builds can automatically distribute eligible work across CPU and GPU resources. The model provides schedule-independent stable results under its stated assumptions, runtime-sized computational families, versioned recurrence, validated graph replacement, automatic value lifetime management and atomic publication.
+[DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language, computational model and native compiler. A single dependency graph governs implicit parallelism, reactive incremental computation, demand-driven evaluation and persistent result reuse with equality cutoff. Independent work can be scheduled autonomously without explicit threads or synchronization. GPU-enabled builds can automatically distribute eligible work across CPU and GPU resources. The model provides schedule-independent stable results under its stated assumptions, runtime-sized computational families, versioned recurrence, validated graph replacement, automatic value lifetime management and atomic publication.
 
 The existing native implementation compiles standalone executables, generates WGSL kernels for supported operations and has self-hosting, 2D/3D application and bounded physical-GPU evidence. Programs currently declare their dependencies explicitly. The goal is a more natural programming interface over the same computational core, a simpler DOC-authored runtime, improved scaling efficiency and stronger correctness guarantees. General dependency inference, unrestricted dynamic graph generation and production distributed execution remain research and engineering directions.
 
@@ -47,4 +53,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680700529348618) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**prototype submission destination:** [DOC prototype directory](https://github.com/everhush/DOC/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [DOC prototype directory](https://github.com/everhush/DOC/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

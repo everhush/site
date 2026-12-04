@@ -1,12 +1,18 @@
 ---
 title: "Cloud-OGH: Independent Cloud Service for Streaming Applications"
 description: "Research and build an independently deployable cloud service for local-first streaming applications, with secure authorization, capability discovery and live feature integrations."
-updated: 2026-11-29
+updated: 2026-12-04
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
+
+**Difficulty:** Advanced.
+
+**Preferred skills:** Web application and API development, authentication and networking fundamentals. Experience with streaming services is helpful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -44,4 +50,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595623619203233) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**prototype submission destination:** Confirm the independent provider repository with mentors, then follow the submission instructions. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** Confirm the independent provider repository with mentors, then follow the submission instructions. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

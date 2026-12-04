@@ -1,12 +1,18 @@
 ---
 title: "Harbur: Production-Grade Collaboration and CI/CD"
 description: "Extend snapshot-based code collaboration with user-owned storage, stateless architecture, hosted or self-hosted CI/CD integration, workflow logs, artifacts and releases."
-updated: 2026-11-30
+updated: 2026-12-04
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
+
+**Difficulty:** Advanced.
+
+**Preferred skills:** Web application development, HTTP APIs and version control or CI/CD fundamentals. Experience with storage integrations is helpful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -33,7 +39,7 @@ TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 
 ## Scope and constraints
 
-Preserve the stateless client-driven architecture and user-owned storage. A separate FOSS implementation and submission repository require confirmation. Do not recreate Git, modify runners, add a resident CI engine or claim unverified integration approval. Hosted and self-hosted CI/CD are both acceptable. No paid service is required for evaluation.
+Preserve the stateless client-driven architecture and user-owned storage. Confirm the eventual independent FOSS implementation repository with mentors. The prototype submission destination is the Harbur branch linked below. Do not recreate Git, modify runners, add a resident CI engine or claim unverified integration approval. Hosted and self-hosted CI/CD are both acceptable. No paid service is required for evaluation.
 
 ## Mentors
 
@@ -44,4 +50,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595629273251901) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**prototype submission destination:** [harbur prototype directory](https://github.com/everhush/harbur/tree/prototype-gsoc-2027/PROTOTYPE). Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [harbur prototype directory](https://github.com/everhush/harbur/tree/prototype-gsoc-2027/PROTOTYPE). Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

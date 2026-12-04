@@ -1,12 +1,18 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
 description: "Extend the Kubernetes-native virtualization service with a management dashboard, advanced VM capabilities and unified APIs for humans and agents, including native Windows and Android demonstrations."
-updated: 2026-11-29
+updated: 2026-12-04
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
+
+**Difficulty:** Advanced.
+
+**Preferred skills:** Linux, networking and systems programming or API development. Familiarity with virtualization and Kubernetes is helpful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -22,7 +28,7 @@ placeholder: false
 - **Storage:** Extend existing persistent disks and exchange volumes to guest boot-disk/partition/filesystem growth, whole-VM cloning, pause/resume, CSI snapshots, backup, restore and retention. Qualify consistency and recovery; do not repeat already-tested cold disk operations.
 - **Transfers, networking and operations:** Extend bounded exchange to large/resumable and supported guest-native transfers, configurable networking/DNS/egress and authorized public guest application exposure. Add operation progress, safe cancellation/retry, diagnostics, privacy and artifact lifecycle controls.
 - **Guest qualification:** Use the same authenticated APIs to boot real Windows x86-64 and native Android ARM64 guests, upload/install/launch software or APKs, verify operation, exchange files and retrieve playable recordings. Reuse the completed Linux showcase; qualify all three with the outstanding independent native-device acceptance (three consecutive comprehensive reviewed passes).
-- **Production deployment:** Qualify the existing Kubernetes-native architecture on an operator-authorized KVM cluster, including real node/storage failure recovery, security, observability, resource pressure and upgrades. Evaluate AWS EKS as the production target described in the technical design, with verified eligible KVM node pools; K3s qualification does not prove EKS compatibility. Extend existing tests, REST/OpenAPI documentation, versioned ComputerSpec/capability schemas, capability matrix and reproducible demonstration.
+- **Production deployment:** Qualify the existing Kubernetes-native architecture on an operator-authorized KVM cluster, including real node/storage failure recovery, security, observability, resource pressure and upgrades. Evaluate AWS EKS as the production target described in the technical design, with verified eligible KVM node pools. K3s qualification does not prove EKS compatibility. Extend existing tests, REST/OpenAPI documentation, versioned ComputerSpec/capability schemas, capability matrix and reproducible demonstration.
 - **Demonstration and user tutorials:** Publish a comprehensive product demonstration and practical tutorials for creating, configuring and operating a persistent VM through the dashboard and documented APIs, including authorized console access, file exchange and recording retrieval. Include the actual Windows and native ARM64 Android showcases; the tutorial video is separate from the guest-recording artifacts. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
 ### Illustrative use cases and required demonstrations
@@ -58,4 +64,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595608565850123) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

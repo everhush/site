@@ -1,12 +1,18 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
 description: "Complete a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
-updated: 2026-11-30
+updated: 2026-12-04
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
+
+**Difficulty:** Advanced.
+
+**Preferred skills:** TypeScript, web application development and API fundamentals. Experience with databases, messaging APIs or Kubernetes is helpful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -16,7 +22,7 @@ placeholder: false
 
 ## Technical specification
 
-[Agent Platform — living specification and architecture](https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md)
+[Agent Platform: living specification and architecture](https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md)
 
 Read the specification before implementation and revisit it as it evolves. It defines the shared runtime, Kubernetes deployment, architecture diagrams, integration contracts and acceptance requirements. The approved idea and pinned evaluation define the GSoC scope.
 
@@ -58,4 +64,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595626890760263) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**prototype submission destination:** [AgentPlatform prototype directory](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [AgentPlatform prototype directory](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

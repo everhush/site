@@ -1,12 +1,18 @@
 ---
 title: "OGH: Local-first Live Streaming for Mobile and Desktop"
 description: "Extend the existing Android streaming application to Windows and Linux with native capture, scene composition, multistreaming, local recordings and cloud capability integration."
-updated: 2026-11-30
+updated: 2026-12-04
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
+
+**Difficulty:** Advanced.
+
+**Preferred skills:** Application development and operating-system fundamentals. Experience with Kotlin, audio/video or native APIs is helpful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -31,7 +37,7 @@ Kotlin, Compose Multiplatform, Android, native media capture and encoding, RTMP/
 
 ## Scope and constraints
 
-All recordings and archives remain local. Local capture, composition, recording and direct streaming work without a cloud provider. Cloud research, contract design and provider implementation are outside this idea. Confirm the target submission repository before publication.
+All recordings and archives remain local. Local capture, composition, recording and direct streaming work without a cloud provider. Cloud research, contract design and provider implementation are outside this idea. The native client submission destination is the OGH prototype branch linked below.
 
 ## Mentors
 
@@ -42,4 +48,4 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595632062337115) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**prototype submission destination:** [OGH prototype directory](https://github.com/AOSSIE-Org/Ogh/tree/prototype-gsoc-2027/PROTOTYPE). Submit native client work here and coordinate integration evidence with Cloud-OGH. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [OGH prototype directory](https://github.com/AOSSIE-Org/Ogh/tree/prototype-gsoc-2027/PROTOTYPE). Submit native client work here and coordinate integration evidence with Cloud-OGH. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
