@@ -108,6 +108,13 @@ export const projects: ProjectType[] = [
     techstack: [],
   },
   {
+    title: "WebIDE",
+    description: "A browser IDE that runs a real Linux environment on your device, with a familiar Code-OSS editor, terminal and application previews. It is designed for configurable Nix environments without a remote execution server.",
+    source: "https://github.com/everhush/WebIDE",
+    href: "https://webide-linux.vercel.app",
+    techstack: [],
+  },
+  {
     title: "Rein",
     description: "A cross-platform remote desktop tool that lets users view and control a host computer over a local network through a browser, with touch input, keyboard, gamepad, clipboard and file sharing.",
     source: "https://github.com/AOSSIE-Org/Rein",
