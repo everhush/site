@@ -8,6 +8,10 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced. Linux, virtualization, TypeScript and infrastructure experience are useful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
+
 **Difficulty:** Advanced.
 
 **Preferred skills:** Linux, networking and systems programming or API development. Familiarity with virtualization and Kubernetes is helpful.
@@ -16,11 +20,17 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
+## Vision
+
+Make real virtual computers easier to create, operate and test through a dashboard and common APIs for people and automation.
+
 ## Description
 
 [VM Interface](https://github.com/everhush/vm_interface) is an API-based virtualization service for creating, configuring and operating persistent virtual computers. Humans use a dashboard and authorized scripts or agents use the same APIs, making hands-free computer operation possible without a separate agent platform. The existing Kubernetes-native KubeVirt backend has hosted-qualified lifecycle, declarative configuration, account-scoped API keys and basic quotas, durable operations, persistent disks, CDI import, BIOS/UEFI boot, cold CPU/RAM changes, authenticated RFB console and input ownership, screenshots, recordings, bounded file exchange, private TCP tunneling, restart recovery and a working Linux application showcase. Extend that foundation into a reliable, production-ready service.
 
 ## Expected outcomes and deliverables
+
+Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
 
 - **Production accounts and dashboard:** Implement OIDC/OAuth, durable workspace membership, human-account authorization and a responsive dashboard for creation, lifecycle, quotas, media, desired/effective configuration and advanced schema-driven editing.
 - **Browser console:** Use the existing authenticated RFB/WSS gateway, leases and human-priority takeover in a noVNC viewer with reconnect, screenshot and recording controls; extend display metadata, resize/orientation and supported input modes.

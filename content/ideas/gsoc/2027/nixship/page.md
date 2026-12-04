@@ -8,6 +8,10 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty:** Advanced. TypeScript, Linux and deployment experience are useful.
+
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
+
 **Difficulty:** Advanced.
 
 **Preferred skills:** Linux, application deployment and web development fundamentals. Familiarity with Nix or language-model integration is helpful.
@@ -16,6 +20,10 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
+## Vision
+
+Help people deploy and manage applications on their own devices, including Android, through a friendly dashboard and an approval-based assistant.
+
 ## Description
 
 [Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform for trusted Nix flake applications on Nix-capable devices, including Android. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports zero-downtime promotion, streams logs, manages LAN/Cloudflare routes and stores encrypted secrets. Its natural-language assistant discovers typed capabilities, reads live state and proposes approval-gated plans for applications, deployments, sources, domains, settings and AI providers. Deterministic code executes approved operations. The platform covers the full application lifecycle, not only deployment.
@@ -23,6 +31,8 @@ placeholder: false
 [Nix Ship Android](https://github.com/everhush/nixship-android) packages the existing control plane and Nix-on-Droid into a self-contained ARM64 Android application. It runs the control plane locally in a foreground service and provides its management interface through an embedded WebView, without a separate hosted server. Improvements to the shared platform must account for this mobile deployment and management environment.
 
 ## Expected outcomes and deliverables
+
+Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
 
 - **Capability comparison:** Compare Vercel, Fly.io and other serverless/deployment platforms against existing Nix Ship capabilities (repository imports, build/release lifecycle, previews, domains, logs, rollback, recovery and resource controls). Document concrete gaps and implement a justified subset suitable for self-hosted Nix workloads; do not recreate already-working deployment features.
 - **Intuitive workflows:** Improve source import, flake/output discovery, environment setup, release promotion, domain routing, diagnostics and recovery. Compare before/after task completion, clarity, errors and accessibility across desktop and mobile.
