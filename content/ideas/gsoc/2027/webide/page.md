@@ -8,7 +8,7 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**Difficulty:** Advanced. Experience with TypeScript and Linux command-line workflows is helpful. Familiarity with Nix, WebAssembly or browser testing is preferred, not a requirement to know every technology in advance.
+**Difficulty:** Advanced.
 
 **Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes are evidence of ability, not official evaluation work. Agree on a meaningful, feasible remaining coding scope with mentors.
 
