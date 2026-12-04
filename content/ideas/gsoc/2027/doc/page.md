@@ -8,15 +8,11 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**Difficulty:** Advanced research-oriented project. See the academic or research qualification in Pre-evaluation.
-
-**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
-
 **Difficulty:** Advanced.
 
 **Preferred skills:** Programming language or compiler fundamentals, algorithms and parallel computation. The separate research qualification below also applies.
 
-**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance, contributor eligibility and official program rules. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -59,7 +55,7 @@ Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the desi
 
 ## Pre-evaluation
 
-**Academic or research qualification:** Applicants hold a master's degree in a relevant field, be pursuing master's-level or doctoral study in a relevant field, or have conducted or be actively participating in relevant research in at least one area: theory of computation, parallel computation, GPU computing/GPGPU, GPU kernel programming or shader-based GPU computation (e.g. WebGL). Practical understanding and this qualification are assessed separately.
+**Academic or research qualification:** Applicants must hold a master's degree in a relevant field, be pursuing master's-level or doctoral study in a relevant field, or have conducted or be actively participating in relevant research in at least one area: theory of computation, parallel computation, GPU computing/GPGPU, GPU kernel programming or shader-based GPU computation (e.g. WebGL). Practical understanding and this qualification are assessed separately.
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680700529348618) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 

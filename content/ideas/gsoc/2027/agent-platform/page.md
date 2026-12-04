@@ -8,15 +8,11 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**Difficulty:** Advanced. TypeScript, web development and API integration experience are useful.
-
-**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes demonstrate ability and do not replace work during the approved coding period.
-
 **Difficulty:** Advanced.
 
 **Preferred skills:** TypeScript, web application development and API fundamentals. Experience with databases, messaging APIs or Kubernetes is helpful.
 
-**Program status:** Prospective GSoC 2027 idea, subject to official acceptance and eligibility. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
+**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance, contributor eligibility and official program rules. Application prototypes are evidence of ability, not official GSoC evaluation work. Agree on a feasible remaining coding scope and prioritized deliverables with mentors within the approved project size. The broader outcomes describe the project vision.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
