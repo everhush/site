@@ -68,6 +68,7 @@ export const projects: ProjectType[] = [
     featured: true,
     description: "A serverless code collaboration workspace for publishing snapshots, tracking issues, reviewing pull requests and controlling access through user-owned Google Drive storage.",
     source: "https://github.com/everhush/harbur",
+    href: "https://harbur.vercel.app/repo/rb/harbur",
     techstack: [],
   },
   {
