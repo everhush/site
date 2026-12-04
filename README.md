@@ -12,7 +12,7 @@ Visit the project catalog to find software that interests you. The ideas section
 
 Run `npm ci`, `npm run dev`, `npm run typecheck`, and `npm run build`. The site retains the reusable Next.js, DaisyUI, Markdown, RSS and service-worker foundation. The homepage follows the original portfolio section order: organization hero, recent posts (hidden when empty), featured projects, ideas. The project catalog and selected idea pages use real project content. No sample entries are published. The approved Aeon gradient SVG is the organization mark. Its unchanged flat and monochrome source variants are retained under `branding/aeon/`. The primary mark is static, with the existing scroll-linked outer orbit. The broader homepage, ideas and GSoC work is tracked in the organization planning repository.
 
-Modified on 2026-11-28. Source is available under the existing GNU AGPL license. See LICENSE for terms and copyright notice. Configure `SITE_URL` with the official HTTPS origin in deployment settings. The hosting environment can supply its production origin, and local development defaults to localhost. Keep public hosting-provider hostnames out of tracked sources. Canonical links, sitemap, Open Graph and RSS share this origin.
+Source is available under the existing GNU AGPL license. See LICENSE for terms and copyright notice. Configure `SITE_URL` with the official HTTPS origin in deployment settings. The hosting environment can supply its production origin, and local development defaults to localhost. Keep public hosting-provider hostnames out of tracked sources. Canonical links, sitemap, Open Graph and RSS share this origin.
 
 ## Content
 
