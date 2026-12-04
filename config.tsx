@@ -103,12 +103,14 @@ export const projects: ProjectType[] = [
   },
   {
     title: "Ogh",
+    featured: true,
     description: "A local-first Android broadcasting app for camera and screen capture with audio and simultaneous RTMP or RTMPS streams, including YouTube and Twitch integration.",
     source: "https://github.com/AOSSIE-Org/Ogh",
     techstack: [],
   },
   {
     title: "WebIDE",
+    featured: true,
     description: "A browser IDE that runs a real Linux environment on your device, with a familiar Code-OSS editor, terminal and application previews. It is designed for configurable Nix environments without a remote execution server.",
     source: "https://github.com/everhush/WebIDE",
     href: "https://webide-linux.vercel.app",
