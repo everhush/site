@@ -48,8 +48,12 @@ Work in the canonical `runtime-doc/` implementation. Reuse the existing compiler
 
 ## Mentors
 
-Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+| Discord server name | GitHub ID |
+| --- | --- |
+| Rituraj | [imxade](https://github.com/imxade) |
+| TODO | TODO |
 
+Contact mentors only in the designated official Discord channels.
 
 ## Pre-evaluation
 

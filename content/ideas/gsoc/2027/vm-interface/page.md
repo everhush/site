@@ -61,8 +61,12 @@ KubeVirt is the sole full-VM lifecycle owner. All deployments are Kubernetes-nat
 
 ## Mentors
 
-Rituraj ([@imxade](https://github.com/imxade)). Contact mentors only in the designated official Discord channels.
+| Discord server name | GitHub ID |
+| --- | --- |
+| Rituraj | [imxade](https://github.com/imxade) |
+| TODO | TODO |
 
+Contact mentors only in the designated official Discord channels.
 
 ## Pre-evaluation
 

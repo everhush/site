@@ -44,7 +44,12 @@ Reuse the existing SDK, editor and Linux runtime. Keep engine and editor assets 
 
 ## Mentors
 
-Rituraj ([@imxade](https://github.com/imxade)), prospective mentor. Contact mentors in the designated official Discord channels.
+| Discord server name | GitHub ID |
+| --- | --- |
+| Rituraj | [imxade](https://github.com/imxade) |
+| TODO | TODO |
+
+Rituraj is a prospective mentor. Contact mentors in the designated official Discord channels.
 
 ## Pre-evaluation
 

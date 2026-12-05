@@ -32,7 +32,12 @@ Archived internal concept, not an approved public GSoC idea. Routine administrat
 
 ## Mentors
 
-To be confirmed before publication.
+| Discord server name | GitHub ID |
+| --- | --- |
+| Rituraj | [imxade](https://github.com/imxade) |
+| TODO | TODO |
+
+Mentor assignments to be confirmed before publication.
 
 ## Pre-evaluation
 
