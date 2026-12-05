@@ -10,7 +10,7 @@ placeholder: false
 
 ## Description
 
-Set up an organization-wide agent that continuously reviews open pull requests against the entire project context, determines whether each is genuinely ready to merge, marks readiness on GitHub and notifies the owner when a PR becomes ready. Human maintainers retain the final merge decision.
+Help maintainers avoid repeatedly reviewing open pull requests whose readiness has not changed. The organization-wide agent should continuously assess each PR against current project context, mark readiness on GitHub and notify the owner when a PR becomes ready. Human maintainers retain the final merge decision.
 
 ## Expected outcomes and deliverables
 
@@ -24,7 +24,6 @@ Set up an organization-wide agent that continuously reviews open pull requests a
 ## Willing to learn the following tech stack
 
 TypeScript, AI agent frameworks, GitHub Actions, Kubernetes.
-
 
 ## Scope and constraints
 

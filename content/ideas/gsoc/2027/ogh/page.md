@@ -10,17 +10,13 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
-## Vision
-
-Help creators stream from mobile and desktop devices with local recording, flexible scenes and direct connections to streaming platforms.
-
 ## Description
 
-[OGH](https://github.com/AOSSIE-Org/Ogh) is a local-first Android streaming application. Extend it to a practical mobile and desktop live-production tool with native capture, composition, recording and direct multistreaming. The Android app already captures camera/screen and audio, encodes once and streams to multiple RTMP destinations, including YouTube and Twitch.
+[OGH](https://github.com/AOSSIE-Org/Ogh) is a local-first Android streaming application. Extend it to a practical mobile and desktop live-production tool with native capture, flexible scenes, composition, local recording and direct multistreaming. The Android app already captures camera/screen and audio, encodes once and streams to multiple RTMP destinations, including YouTube and Twitch.
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
+Agree on feasible milestones and scope changes with mentors.
 
 - Extend the existing shared Kotlin/Compose UI with a [shared desktop foundation](https://github.com/AOSSIE-Org/Ogh/issues/17) and working [Windows](https://github.com/AOSSIE-Org/Ogh/issues/20) and [Linux Wayland](https://github.com/AOSSIE-Org/Ogh/issues/21) capture/streaming clients alongside Android, with native permissions and real encoded audio/video output; reuse the existing Android capture and single-encode multistream pipeline. Produce Android APK and Windows/Linux executables as reproducible GitHub Actions artifacts.
 - Implement [scenes](https://github.com/AOSSIE-Org/Ogh/issues/18), [visual editing](https://github.com/AOSSIE-Org/Ogh/issues/23), [transitions](https://github.com/AOSSIE-Org/Ogh/issues/24), [multi-source composition](https://github.com/AOSSIE-Org/Ogh/issues/22), [audio mixing](https://github.com/AOSSIE-Org/Ogh/issues/27), [local recording](https://github.com/AOSSIE-Org/Ogh/issues/19) and [low-end-device performance](https://github.com/AOSSIE-Org/Ogh/issues/28).
@@ -34,10 +30,9 @@ Agree on feasible milestones with mentors within the stated project hours. The b
 
 Kotlin, Compose Multiplatform, Android, native media capture and encoding, RTMP/RTMPS.
 
-
 ## Scope and constraints
 
-All recordings and archives remain local. Local capture, composition, recording and direct streaming work without a cloud provider. Cloud research, contract design and provider implementation are outside this idea. The native client submission destination is the OGH prototype branch linked below.
+All recordings and archives remain local. Local capture, composition, recording and direct streaming work without a cloud provider. Cloud research, contract design and provider implementation are outside this idea.
 
 ## Mentors
 

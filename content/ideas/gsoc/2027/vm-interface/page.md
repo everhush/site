@@ -10,17 +10,13 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
-## Vision
-
-Make real virtual computers easier to create, operate and test through a dashboard and common APIs for people and automation.
-
 ## Description
 
 [VM Interface](https://github.com/everhush/vm_interface) is an API-based virtualization service for creating, configuring and operating persistent virtual computers. Humans use a dashboard and authorized scripts or agents use the same APIs, making hands-free computer operation possible without a separate agent platform. The existing Kubernetes-native KubeVirt backend has hosted-qualified lifecycle, declarative configuration, account-scoped API keys and basic quotas, durable operations, persistent disks, CDI import, BIOS/UEFI boot, cold CPU/RAM changes, authenticated RFB console and input ownership, screenshots, recordings, bounded file exchange, private TCP tunneling, restart recovery and a working Linux application showcase. Extend that foundation into a reliable, production-ready service.
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
+Agree on feasible milestones and scope changes with mentors.
 
 - **Production accounts and dashboard:** Implement OIDC/OAuth, durable workspace membership, human-account authorization and a responsive dashboard for creation, lifecycle, quotas, media, desired/effective configuration and advanced schema-driven editing.
 - **Browser console:** Use the existing authenticated RFB/WSS gateway, leases and human-priority takeover in a noVNC viewer with reconnect, screenshot and recording controls; extend display metadata, resize/orientation and supported input modes.
@@ -44,12 +40,11 @@ The same documented REST/OpenAPI and authorized console interfaces must serve bo
 7. **Hosted guest application:** Expose an approved guest port through a scoped, expiring gateway, verify access and revoke it without exposing console or cluster management.
 8. **Parallel isolated computers:** Exercise two accounts creating VMs and exchanging files concurrently; verify neither can enumerate or modify the other's VMs, keys, disks or console sessions.
 
-The Windows and native Android demonstrations are implementation targets, not claims of existing support. Investigate and implement the missing guest, lifecycle, API and recording capabilities needed for real end-to-end showcases using documented APIs against a deployed instance, with independent acceptance evidence as specified above. The Linux showcase is already implemented. The other scenarios illustrate the remaining extensions and applicable conformance checks; conditional hardware features must be validated before advertising them.
+The Windows and native Android demonstrations require implementation and independent acceptance evidence, not claims of existing support. Demonstrate the missing guest, lifecycle, API and recording capabilities end to end against a deployed instance; the other scenarios illustrate remaining extensions and applicable conformance checks.
 
 ## Willing to learn the following tech stack
 
 TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL, noVNC, Playwright.
-
 
 ## Scope and constraints
 

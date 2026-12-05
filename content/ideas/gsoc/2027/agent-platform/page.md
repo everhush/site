@@ -10,13 +10,9 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
-## Vision
-
-Build configurable chatbots that help communities and organizations answer questions, coordinate with staff and manage everyday workflows across messaging platforms.
-
 ## Description
 
-[Agent Platform](https://github.com/everhush/AgentPlatform) enables organizations and individuals to create configurable logical bots for communities, customer support, booking and other workflows. It uses a shared multi-tenant application and agent runtime, with persistent bot-owned context, conversations, instructions and replaceable provider-owned connections. The qualified K3s/GitOps foundation, PostgreSQL schema and scoped conversation repositories, Better Auth sessions, tenant registration/basic roles, basic bot settings/dashboard, encrypted vault CRUD, durable task records/leases/fencing and basic database/Secret restoration already exist. An isolated EVE/Chat SDK probe is qualified; integration into the main application is not. Complete the application and validate genuine real-world interactions.
+[Agent Platform](https://github.com/everhush/AgentPlatform) enables organizations and individuals to create configurable logical bots for communities, customer support, booking and other workflows, helping users answer questions and coordinate with staff. It uses a shared multi-tenant application and agent runtime, with persistent bot-owned context, conversations, instructions and replaceable provider-owned connections. The qualified K3s/GitOps foundation, PostgreSQL schema and scoped conversation repositories, Better Auth sessions, tenant registration/basic roles, basic bot settings/dashboard, encrypted vault CRUD, durable task records/leases/fencing and basic database/Secret restoration already exist. An isolated EVE/Chat SDK probe is qualified; integration into the main application is not. Complete the application and validate genuine real-world interactions.
 
 ## Technical specification
 
@@ -26,7 +22,7 @@ Read the specification before implementation and revisit it as it evolves. It de
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
+Agree on feasible milestones and scope changes with mentors.
 
 - **Tenant and bot management:** Complete missing membership/role lifecycle, capability revocation, per-bot AI endpoint/model/key configuration and registered adapter connection setup, rotation, revocation and destination linking. Reuse the existing dashboard, sessions and encrypted vault; preserve bot context/history when external identities change.
 - **Unified agent and messaging interface:** Integrate the qualified EVE probe into the shared Kubernetes application. Register Discord, WhatsApp Business and the authenticated `@chat-adapter/web` through EVE's `chatSdkChannel`; connect canonical conversation repositories to real agent turns, scoped history search and provider-only shared knowledge. Use EVE-native tools/delegation, not parallel message or agent APIs. Keep user interaction portable through ordinary text, without requiring platform-specific buttons or slash commands.
@@ -49,7 +45,6 @@ An additional illustration is an **organizational or SME assistant**: maintainer
 ## Willing to learn the following tech stack
 
 TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNativePG, Argo CD), Playwright.
-
 
 ## Scope and constraints
 

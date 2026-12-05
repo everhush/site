@@ -10,13 +10,9 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
-## Vision
-
-Make real Linux development accessible from a browser, without a remote development machine or desktop installation. A learner should be able to open a configured workspace, edit code, run real Linux programs and preview a web application. Developers should also be able to embed the same environment in their own tools.
-
 ## Description
 
-[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS, the open source foundation of Visual Studio Code, with TryNix and QEMU compiled to WebAssembly. It runs a real x86-64 Linux guest locally in the browser. The existing [showcase](https://webide-linux.vercel.app) demonstrates Python, guest file editing, shell commands and HTTP previews. The reusable TypeScript SDK already provides a workspace interface. Broader toolchain compatibility, faster startup and reliable environment switching remain engineering goals.
+[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS, the open source foundation of Visual Studio Code, with TryNix and QEMU compiled to WebAssembly. It lets learners and developers edit code and run real x86-64 Linux programs locally in the browser without a remote development machine or desktop installation. The existing [showcase](https://webide-linux.vercel.app) demonstrates Python, guest file editing, shell commands and HTTP previews. The reusable TypeScript SDK provides a workspace interface that developers can embed in their own tools. Broader toolchain compatibility, faster startup and reliable environment switching remain engineering goals.
 
 Rather than hardcode a list of languages, the IDE should boot from a host-selected Nix environment artifact. Package selection, versions, dependencies, environment variables and workspace inputs come from that configuration. A new compatible environment should not need a change to the IDE or SDK.
 
@@ -49,7 +45,7 @@ Rituraj is a prospective mentor. Contact mentors in the designated official Disc
 
 ## Pre-evaluation
 
-Choose any meaningful working prototype within the WebIDE vision and issues. You do not need to complete every issue before applying. Complete as much meaningful work as feasible. If selected, agree on eligible remaining work within the approved program scope and hours. Early completion does not guarantee selection. Follow the [repository contribution and evidence requirements](https://github.com/everhush/WebIDE/blob/master/CONTRIBUTING.md), [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784). Join the [official Discord server](https://discord.gg/5HkAwUjNR) for project discussion.
+Choose any meaningful working prototype within the WebIDE project scope. Complete as much meaningful work as feasible. If selected, agree on eligible remaining work within the approved program scope and hours. Early completion does not guarantee selection. Follow the [repository contribution and evidence requirements](https://github.com/everhush/WebIDE/blob/master/CONTRIBUTING.md), [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784). Join the [official Discord server](https://discord.gg/5HkAwUjNR) for project discussion.
 
 Submit source, exact environment configuration, reproducible setup and tests, a video demonstrating the entire working prototype and a live deployed URL for independent testing. The deployment must be your submitted build, not the existing showcase. Show real environment boot, commands, the chosen issue outcomes and genuine errors for invalid configuration. Clearly identify any demo data and do not use it as a fallback. Keep the deployed build tied to the submitted revision and provide safe test access. Each implementation PR needs its issue-required showcase or before/after video. Use eligible free resources and discuss accessible alternatives if needed.
 

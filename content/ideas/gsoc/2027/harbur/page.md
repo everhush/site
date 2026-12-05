@@ -10,17 +10,13 @@ placeholder: false
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
-## Vision
-
-Make code and project collaboration accessible to people who prefer downloading, editing and uploading files rather than using complex Git workflows.
-
 ## Description
 
-[Harbur](https://github.com/everhush/harbur) is a snapshot-based code collaboration platform that avoids Git's branch/rebase workflow. Build a separate FOSS implementation based on Harbur that retains its simple collaboration model, stateless application and user-controlled storage while extending its collaboration and CI/CD capabilities.
+[Harbur](https://github.com/everhush/harbur) is a snapshot-based code collaboration platform for downloading, editing and uploading files without Git's branch/rebase workflow. Build a separate FOSS implementation based on Harbur that retains its simple collaboration model, stateless application and user-controlled storage while extending its collaboration and CI/CD capabilities.
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones with mentors within the stated project hours. The broader vision guides the work. Follow the applicable assessment and discuss scope changes with mentors.
+Agree on feasible milestones and scope changes with mentors.
 
 - Provide documented general-purpose APIs for the same authorized operations as the UI: identity/workspaces, repositories and immutable snapshots, file transfer, issues/discussions, PR diff/review/merge, team settings, CI/CD, artifacts, deployments and releases. Preserve the snapshot-based current-base diff and merge model. Use scoped auth, permissions, auditable sensitive changes and meaningful errors.
 - Integrate existing CI/CD systems through supported APIs and dispatch contracts from Harbur's side. Evaluate self-hosted runners such as Forgejo Runner or Gitea Runner and hosted services such as Buddy or Buildkite with suitable free-tier or open-source eligibility. Verify actual integration compatibility, execution quotas and costs. Implement at least one working integration without modifying runner software, adding a resident CI engine to the stateless app, or assuming arbitrary systems understand Harbur events. Prefer an instance-wide connection and outbound-only runner connectivity where supported.
@@ -36,10 +32,9 @@ Agree on feasible milestones with mentors within the stated project hours. The b
 
 TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 
-
 ## Scope and constraints
 
-Preserve the stateless client-driven architecture and user-owned storage. Confirm the eventual independent FOSS implementation repository with mentors. The prototype submission destination is the Harbur branch linked below. Do not recreate Git, modify runners, add a resident CI engine or claim unverified integration approval. Hosted and self-hosted CI/CD are both acceptable. No paid service is required for evaluation.
+Preserve the stateless client-driven architecture and user-owned storage. Do not recreate Git, modify runners, add a resident CI engine or claim unverified integration approval. Hosted and self-hosted CI/CD are both acceptable. No paid service is required for evaluation.
 
 ## Mentors
 
@@ -54,4 +49,4 @@ Contact mentors only in the designated official Discord channels.
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595629273251901) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**Prototype submission destination:** [harbur prototype directory](https://github.com/everhush/harbur/tree/prototype-gsoc-2027/PROTOTYPE). Keep the separate FOSS implementation requirement; this branch is the submission destination, not the production codebase. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [harbur prototype directory](https://github.com/everhush/harbur/tree/prototype-gsoc-2027/PROTOTYPE). Confirm the eventual independent FOSS implementation repository with mentors; the linked branch is for submissions, not production code. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
