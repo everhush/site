@@ -8,10 +8,6 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**Difficulty:** Advanced.
-
-**Program status:** Prospective GSoC 2027 idea, subject to organization acceptance and official program rules. Application prototypes are evidence of ability, not official evaluation work. Agree on a meaningful, feasible remaining coding scope with mentors.
-
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Vision
