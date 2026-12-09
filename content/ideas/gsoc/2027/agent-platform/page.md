@@ -1,7 +1,7 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
 description: "Complete a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
-updated: 2026-12-04
+updated: 2026-12-09
 draft: false
 placeholder: false
 ---
@@ -62,5 +62,7 @@ Contact mentors only in the designated official Discord channels.
 ## Pre-evaluation
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595626890760263) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
+
+**MVP hosting:** Use your own eligible free-tier OCI account for OKE (or the approved alternative) and a free subdomain or provider-issued URL. Follow the shared deployment instructions; do not assume organization or mentor accounts or paid resources.
 
 **Prototype submission destination:** [AgentPlatform prototype directory](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
