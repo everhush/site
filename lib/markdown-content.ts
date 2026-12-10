@@ -38,7 +38,7 @@ export function readMarkdownPage(section: "posts" | "ideas", segments: string[])
         image: stringValue(data.image),
         draft: data.draft === true,
         placeholder: data.placeholder === true,
-        tags: Array.isArray(data.tags) ? [...new Set(data.tags.filter((tag: unknown): tag is string => typeof tag === "string" && tag.trim().length > 0).map((tag: string) => tag.trim()))] as string[] : undefined,
+        tags: Array.isArray(data.tags) ? Array.from(new Set<string>(data.tags.filter((tag: unknown): tag is string => typeof tag === "string" && tag.trim().length > 0).map((tag: string) => tag.trim()))) : undefined,
         readtime: calculateReadTime(content),
       },
       content,
