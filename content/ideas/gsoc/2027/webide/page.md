@@ -38,10 +38,9 @@ Reuse the existing SDK, editor and Linux runtime. Keep engine and editor assets 
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
 
-Rituraj is a prospective mentor. Contact mentors in the designated official Discord channels.
+Contact mentors in the designated official Discord channels.
 
 ## Pre-evaluation
 

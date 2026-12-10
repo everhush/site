@@ -4,6 +4,7 @@ description: "Extend DOC with a more natural programming frontend, typed depende
 updated: 2026-12-04
 draft: false
 placeholder: false
+tags: [Research]
 ---
 
 **Project length:** 350 hours (large)
@@ -41,7 +42,6 @@ Work in the canonical `runtime-doc/` implementation. Reuse the existing compiler
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
 
 Contact mentors only in the designated official Discord channels.

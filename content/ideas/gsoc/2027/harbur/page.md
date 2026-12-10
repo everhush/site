@@ -40,7 +40,6 @@ Preserve the stateless client-driven architecture and user-owned storage. Do not
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
 
 Contact mentors only in the designated official Discord channels.

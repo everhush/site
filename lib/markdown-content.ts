@@ -11,6 +11,7 @@ export type MarkdownMetadata = {
   image?: string
   draft?: boolean
   placeholder?: boolean
+  tags?: string[]
   readtime: number
 }
 export type MarkdownPage = { segments: string[]; metadata: MarkdownMetadata; content: string }
@@ -37,6 +38,7 @@ export function readMarkdownPage(section: "posts" | "ideas", segments: string[])
         image: stringValue(data.image),
         draft: data.draft === true,
         placeholder: data.placeholder === true,
+        tags: Array.isArray(data.tags) ? [...new Set(data.tags.filter((tag: unknown): tag is string => typeof tag === "string" && tag.trim().length > 0).map((tag: string) => tag.trim()))] as string[] : undefined,
         readtime: calculateReadTime(content),
       },
       content,
