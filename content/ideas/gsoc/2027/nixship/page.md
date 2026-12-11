@@ -41,7 +41,6 @@ Use trusted flakes. Retain role-scoped capabilities, immutable plan approval, re
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
 
 Contact mentors only in the designated official Discord channels.

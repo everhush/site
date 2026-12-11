@@ -145,6 +145,20 @@ await get("/ideas/gsoc/2027/organization-quality-assurance-and-video", 404)
 assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdrawn idea must not be indexed")
 console.log("Production route and metadata smoke checks passed")
 
+const docIdea = await (await get("/ideas/gsoc/2027/doc")).text()
+for (const html of [home, ideasPage, program, docIdea]) {
+  assert.match(html, /<span class="badge badge-outline content-badge">Research<\/span>/, "DOC research tag is rendered")
+}
+const mentorExceptions = new Set(["vm-interface", "agent-platform", "ogh"])
+const ideaDir = "content/ideas/gsoc/2027"
+for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue
+  const file = path.join(ideaDir, entry.name, "page.md")
+  if (!existsSync(file)) continue
+  const source = matter(readFileSync(file, "utf8")).content
+  const mentorSection = source.split("## Mentors")[1]?.split("\n## ")[0] ?? ""
+  assert.equal(/\|\s*Rituraj\s*\|/.test(mentorSection), mentorExceptions.has(entry.name), "Rituraj mentor assignment: " + entry.name)
+}
 const agentIdea = await (await get("/ideas/gsoc/2027/agent-platform")).text()
 assert.ok(agentIdea.includes('href="https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md"'), "Agent idea links to repository-local spec")
 assert.ok(agentIdea.includes("Technical specification"), "Dedicated specification section")

@@ -33,7 +33,6 @@ Archived internal concept, not an approved public GSoC idea. Routine administrat
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
 
 Mentor assignments to be confirmed before publication.

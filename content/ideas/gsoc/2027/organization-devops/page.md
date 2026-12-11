@@ -42,7 +42,6 @@ The primary deliverable is reusable, tested open-source software, not routine ad
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
 
 Mentor assignments to be confirmed before publication.

@@ -6,6 +6,7 @@ export type Idea = ContentEntry & {
   year: string
   slug: string
   placeholder: boolean
+  tags: string[]
   content: string
 }
 export const programName = folderLabel
@@ -18,8 +19,8 @@ export function getIdeas(): Idea[] {
     return [{
       program, year, slug, segments: page.segments, href: contentHref("ideas", page.segments),
       title: metadata.title, description: metadata.description ?? "",
-      date: metadata.date, updated: metadata.updated, placeholder: metadata.placeholder === true, content,
-      badges: [program === "gsoc" ? "GSoC" : programName(program), year, ...(metadata.placeholder ? ["Placeholder"] : [])],
+      date: metadata.date, updated: metadata.updated, placeholder: metadata.placeholder === true, tags: metadata.tags ?? [], content,
+      badges: [program === "gsoc" ? "GSoC" : programName(program), year, ...(metadata.placeholder ? ["Placeholder"] : []), ...(metadata.tags ?? [])],
     }]
   }).sort(compareEntries)
 }
