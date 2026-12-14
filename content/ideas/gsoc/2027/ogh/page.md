@@ -26,7 +26,7 @@ Agree on feasible milestones and scope changes with mentors.
 - Demonstrate real video/audio multistreaming to multiple destinations and working builds on Android, Windows and Linux, with a technical showcase explaining actual client behavior. Verify native permissions, encoded output, device behavior, errors, security and cleanup using [RTMP tests](https://github.com/AOSSIE-Org/Ogh/issues/16) and [cross-platform QA](https://github.com/AOSSIE-Org/Ogh/issues/29). Validate the client interface against Cloud-OGH's contract and, when available, its compatible reference service; reuse joint integration evidence rather than requiring a second cloud deployment or feature demonstration. Publish reproducible builds, tests and documentation.
 - **Demonstration and user tutorials:** Publish user tutorials showing how to install and use the Android, Windows and Linux clients, configure capture, compose scenes, multistream and access local recordings. Include the native cloud connection controls where implemented; reuse shared integration footage instead of duplicating the cloud service tutorial. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 Kotlin, Compose Multiplatform, Android, native media capture and encoding, RTMP/RTMPS.
 

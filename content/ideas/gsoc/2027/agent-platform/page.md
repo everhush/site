@@ -42,7 +42,7 @@ Agree on feasible milestones and scope changes with mentors.
 
 An additional illustration is an **organizational or SME assistant**: maintainers or staff contribute general knowledge through designated provider destinations; contributors and employees ask questions, retrieve authorized project/company records and arrange meetings with durable confirmations and reminders. An SME may also use its configured agent to identify relevant government tenders and grants, assist with application preparation and track deadlines. Domain records, access rules, meeting availability and business decisions remain tenant-owned. This illustrates the same reusable capabilities as an example use case.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNativePG, Argo CD), Playwright.
 

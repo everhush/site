@@ -28,7 +28,7 @@ Agree on feasible milestones and scope changes with mentors.
 - **Testing and documentation:** cover independent accounts, consent failures, invalid identities/versions, capability changes/expiry, duplicate/lost events, denied features, provider outages and notification preferences (promotions require explicit opt-in). Publish the feature/platform feasibility matrix, provider-model decision, versioned CSI contract, chosen features, security/privacy and cost trade-offs, reproducible deployment, contract/CI and hosted end-to-end test results, and honest limitations.
 - **Demonstration and user tutorials:** Publish a tutorial covering reference-service deployment, account setup, secure authorization from the OGH client, capability discovery and use of the implemented cloud features during a real broadcast. Reuse the existing end-to-end showcase where it teaches reproducible setup and usage. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 TypeScript, Vinext, PostgreSQL, Kubernetes.
 

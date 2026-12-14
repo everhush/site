@@ -30,7 +30,7 @@ Agree on feasible milestones and scope changes with mentors.
 - **Release qualification:** Re-run existing self-reproduction, differential, failure, real application and physical-GPU suites against the converted exact revision; add new-capability tests, reproducible benchmarks and release documentation. Do not recreate completed compiler, games or reference runtime.
 - **Demonstration and user tutorials:** Publish technical demonstrations and tutorials showing how another developer builds or obtains the qualified DOC toolchain, runs example programs using the delivered language/runtime features, and reproduces relevant correctness and performance checks. Clearly explain supported execution profiles. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 DOC, Rust (reference implementation), C and WGSL (compilation targets), WebGPU.
 

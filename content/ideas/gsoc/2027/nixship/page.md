@@ -29,7 +29,7 @@ Agree on feasible milestones and scope changes with mentors.
 - **Regression and showcase:** Extend existing deployment, recovery, security and browser tests for changed capabilities. Publish reproducible platform/model comparisons, measured UX improvements and a real demonstration.
 - **Demonstration and user tutorials:** Publish demonstration and user tutorial videos for deploying a supported Nix flake workload, configuring domains and releases, and using the natural-language agent for approved deployment and troubleshooting operations. Include installation and use of Nix Ship Android on a compatible device. Explain setup, model requirements and actual plan/approval/execution outcomes. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
 

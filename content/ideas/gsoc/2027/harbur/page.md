@@ -28,7 +28,7 @@ Agree on feasible milestones and scope changes with mentors.
 - Deliver reproducible API and behavioral Playwright tests, dedicated Google/Drive test environment checks, authorization/failure/recovery tests, operational and integration documentation and a real showcase video showing CI/CD connection, success/failure and artifact download. Report costs, tested compatibility and limitations.
 - **Demonstration and user tutorials:** Publish user-facing tutorial videos showing how to configure Harbur, connect the supported CI/CD service or runner, trigger a workflow from a snapshot, inspect logs/failures and retrieve an artifact or release. The existing real showcase may also serve as a tutorial if it explains reproducible usage. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 

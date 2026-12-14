@@ -21,7 +21,7 @@ Help maintainers avoid repeatedly reviewing open pull requests whose readiness h
 - Measure and reduce resource usage across services: identify actual CPU, memory, storage, network and idle costs; simplify or redesign inefficient architecture where evidence supports it. Compare before/after measurements and preserve functionality, performance and reliability. Avoid over-engineering and unnecessary complexity. Coordinate cost attribution and pricing with the separate cloud-cost idea.
 - Deliver bounded reusable software and validated migrations, not routine administration. Use isolated environments and least privilege; no production credentials needed for pre-evaluation.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 TypeScript, AI agent frameworks, GitHub Actions, Kubernetes.
 

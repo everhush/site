@@ -26,7 +26,7 @@ Choose a coherent set of milestones with mentors within 350 hours. The following
 - **Additional platforms:** Assess desktop and mobile feasibility with the same workspace protocol, using real execution and honest device constraints. See [#14](https://github.com/everhush/WebIDE/issues/14).
 - **Evidence and documentation:** Publish reproducible configurations, exact versions, test reports, real-browser recordings and user tutorials for the agreed deliverables. Document unsupported cases and trade-offs.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 TypeScript, Code-OSS, WebAssembly, QEMU, TryNix, Nix and Playwright.
 

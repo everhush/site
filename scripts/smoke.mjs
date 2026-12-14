@@ -156,6 +156,8 @@ for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
   const file = path.join(ideaDir, entry.name, "page.md")
   if (!existsSync(file)) continue
   const source = matter(readFileSync(file, "utf8")).content
+  assert.equal(source.split("\n").filter(line => line === "## Willing to work with the following tech stack").length, 1, "Tech-stack heading: " + entry.name)
+  assert.ok(!source.includes("## Willing to learn the following tech stack"), "Old tech-stack heading: " + entry.name)
   const mentorSection = source.split("## Mentors")[1]?.split("\n## ")[0] ?? ""
   assert.equal(/\|\s*Rituraj\s*\|/.test(mentorSection), mentorExceptions.has(entry.name), "Rituraj mentor assignment: " + entry.name)
 }

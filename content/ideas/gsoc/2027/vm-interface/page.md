@@ -42,7 +42,7 @@ The same documented REST/OpenAPI and authorized console interfaces must serve bo
 
 The Windows and native Android demonstrations require implementation and independent acceptance evidence, not claims of existing support. Demonstrate the missing guest, lifecycle, API and recording capabilities end to end against a deployed instance; the other scenarios illustrate remaining extensions and applicable conformance checks.
 
-## Willing to learn the following tech stack
+## Willing to work with the following tech stack
 
 TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL, noVNC, Playwright.
 
