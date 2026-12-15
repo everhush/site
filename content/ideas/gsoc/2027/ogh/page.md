@@ -1,7 +1,7 @@
 ---
 title: "OGH: Local-first Live Streaming for Mobile and Desktop"
-description: "Extend the existing Android streaming application to Windows and Linux with native capture, scene composition, multistreaming, local recordings and cloud capability integration."
-updated: 2026-12-04
+description: "A local-first live-streaming application for creators and gamers to broadcast directly to multiple platforms from their own devices."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,7 +12,9 @@ placeholder: false
 
 ## Description
 
-[OGH](https://github.com/AOSSIE-Org/Ogh) is a local-first Android streaming application. Extend it to a practical mobile and desktop live-production tool with native capture, flexible scenes, composition, local recording and direct multistreaming. The Android app already captures camera/screen and audio, encodes once and streams to multiple RTMP destinations, including YouTube and Twitch.
+[OGH](https://github.com/AOSSIE-Org/Ogh) is an open-source, local-first live-streaming application for content creators, gamers and anyone looking to broadcast content across multiple streaming platforms.
+
+It enables users to stream directly from their devices without depending on intermediary cloud streaming services. Its vision is to provide an accessible yet powerful live-production experience across mobile and desktop devices, including those with limited hardware resources. This idea expands the existing Android application with desktop support, advanced production features and optional cloud integrations.
 
 ## Expected outcomes and deliverables
 

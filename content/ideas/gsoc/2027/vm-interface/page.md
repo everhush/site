@@ -1,7 +1,7 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
-description: "Extend the Kubernetes-native virtualization service with a management dashboard, advanced VM capabilities and unified APIs for humans and agents, including native Windows and Android demonstrations."
-updated: 2026-12-04
+description: "Persistent virtual computers that people, applications and AI agents can create, manage and operate through a unified interface."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,7 +12,9 @@ placeholder: false
 
 ## Description
 
-[VM Interface](https://github.com/everhush/vm_interface) is an API-based virtualization service for creating, configuring and operating persistent virtual computers. Humans use a dashboard and authorized scripts or agents use the same APIs, making hands-free computer operation possible without a separate agent platform. The existing Kubernetes-native KubeVirt backend has hosted-qualified lifecycle, declarative configuration, account-scoped API keys and basic quotas, durable operations, persistent disks, CDI import, BIOS/UEFI boot, cold CPU/RAM changes, authenticated RFB console and input ownership, screenshots, recordings, bounded file exchange, private TCP tunneling, restart recovery and a working Linux application showcase. Extend that foundation into a reliable, production-ready service.
+[VM Interface](https://github.com/everhush/vm_interface) is an open-source virtualization platform designed to enable people, applications and AI agents to create, manage and operate persistent virtual computers through a unified interface.
+
+It aims to make remote computing, software testing, automated computer interaction and isolated working environments accessible through a browser or APIs. This idea extends the existing virtualization foundation to support a broader range of operating systems, hardware configurations and practical computing workflows.
 
 ## Expected outcomes and deliverables
 

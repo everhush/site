@@ -1,7 +1,7 @@
 ---
 title: "Cloud-OGH: Independent Cloud Service for Streaming Applications"
-description: "Research and build an independently deployable cloud service for local-first streaming applications, with secure authorization, capability discovery and live feature integrations."
-updated: 2026-12-04
+description: "Optional cloud capabilities for OGH and compatible streaming applications, while core streaming and recordings stay on users' devices."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,7 +12,9 @@ placeholder: false
 
 ## Description
 
-Build an independent cloud service for compatible local-first streaming applications, keeping core streaming and recordings on users' devices. Research which features benefit from hosted infrastructure, select a justified provider architecture and implement a real, independently deployable reference service.
+Cloud-OGH is the complementary cloud-service initiative for OGH and other compatible streaming applications. It aims to provide streamers and content creators with optional capabilities that benefit from hosted infrastructure, such as automated moderation, audience analytics, chat management, live captions and AI-assisted features.
+
+Its provider-independent approach is intended to give users freedom over which cloud services they connect to, while keeping essential streaming functionality and recordings on their own devices. This idea develops an independent reference service alongside the existing OGH application, with features chosen through research and feasibility testing.
 
 ## Expected outcomes and deliverables
 

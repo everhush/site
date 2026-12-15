@@ -1,7 +1,7 @@
 ---
 title: "DOC: General-purpose Dependency-Oriented Computation"
-description: "Extend DOC with a more natural programming frontend, typed dependency-graph lowering, DOC-authored runtime algorithms, efficient CPU/GPU execution and stronger correctness guarantees."
-updated: 2026-12-04
+description: "A general-purpose computational model and programming language that uses dependencies to guide parallel execution and efficient recomputation."
+updated: 2026-12-15
 draft: false
 placeholder: false
 tags: [Research]
@@ -13,9 +13,9 @@ tags: [Research]
 
 ## Description
 
-[DOC](https://github.com/everhush/DOC) is a typed, general-purpose dependency-oriented programming language, computational model and native compiler. A single dependency graph governs implicit parallelism, reactive incremental computation, demand-driven evaluation and persistent result reuse with equality cutoff. Independent work can be scheduled autonomously without explicit threads or synchronization. GPU-enabled builds can automatically distribute eligible work across CPU and GPU resources. The model provides schedule-independent stable results under its stated assumptions, runtime-sized computational families, versioned recurrence, validated graph replacement, automatic value lifetime management and atomic publication.
+[DOC](https://github.com/everhush/DOC) is a general-purpose computational model and programming language that allows developers to express how computations depend on one another rather than manually managing their execution.
 
-The existing native implementation compiles standalone executables, generates WGSL kernels for supported operations and has self-hosting, 2D/3D application and bounded physical-GPU evidence. Programs currently declare their dependencies explicitly. The goal is a more natural programming interface over the same computational core, a simpler DOC-authored runtime, improved scaling efficiency and stronger correctness guarantees. General dependency inference, unrestricted dynamic graph generation and production distributed execution remain research and engineering directions.
+By understanding these dependencies, DOC can execute independent computations in parallel, reuse existing results and selectively recompute affected values when inputs change. Its long-term vision is to make efficient computation across CPUs, GPUs and distributed systems more accessible. This idea extends the existing language, compiler and runtime to make programming with DOC more natural, efficient and reliable.
 
 ## Expected outcomes and deliverables
 

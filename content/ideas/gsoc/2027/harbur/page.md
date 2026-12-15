@@ -1,7 +1,7 @@
 ---
 title: "Harbur: Production-Grade Collaboration and CI/CD"
-description: "Extend snapshot-based code collaboration with user-owned storage, stateless architecture, hosted or self-hosted CI/CD integration, workflow logs, artifacts and releases."
-updated: 2026-12-04
+description: "A free, open-source, stateless collaboration platform with simpler version control, user-controlled storage and familiar project collaboration tools."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,7 +12,9 @@ placeholder: false
 
 ## Description
 
-[Harbur](https://github.com/everhush/harbur) is a snapshot-based code collaboration platform for downloading, editing and uploading files without Git's branch/rebase workflow. Build a separate FOSS implementation based on Harbur that retains its simple collaboration model, stateless application and user-controlled storage while extending its collaboration and CI/CD capabilities.
+[Harbur](https://github.com/everhush/harbur) is a free, open-source, stateless project collaboration platform designed to remove the friction of everyday Git-based version control. Developers and non-technical users can collaborate through simple file and folder uploads and downloads, while retaining familiar features such as version history, issues, pull requests and code reviews.
+
+Anyone can use or self-host Harbur with their own storage, subject to the limits of their chosen hosting and storage providers, without needing complex infrastructure. This idea builds on the existing Harbur codebase through a separate free and open-source implementation, improving collaboration and adding automated testing, deployment and third-party integrations.
 
 ## Expected outcomes and deliverables
 
