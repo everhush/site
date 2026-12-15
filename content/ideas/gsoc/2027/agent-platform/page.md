@@ -1,7 +1,7 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
-description: "Complete a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
-updated: 2026-12-09
+description: "Configurable AI assistants for individuals, communities and businesses, connecting their own knowledge and services with web chat and messaging platforms."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,7 +12,9 @@ placeholder: false
 
 ## Description
 
-[Agent Platform](https://github.com/everhush/AgentPlatform) enables organizations and individuals to create configurable logical bots for communities, customer support, booking and other workflows, helping users answer questions and coordinate with staff. It uses a shared multi-tenant application and agent runtime, with persistent bot-owned context, conversations, instructions and replaceable provider-owned connections. The qualified K3s/GitOps foundation, PostgreSQL schema and scoped conversation repositories, Better Auth sessions, tenant registration/basic roles, basic bot settings/dashboard, encrypted vault CRUD, durable task records/leases/fencing and basic database/Secret restoration already exist. An isolated EVE/Chat SDK probe is qualified; integration into the main application is not. Complete the application and validate genuine real-world interactions.
+[Agent Platform](https://github.com/everhush/AgentPlatform) is a platform for creating and managing AI agents for individuals, communities and businesses. It aims to let users configure agents with their own knowledge, instructions and external services, and interact with them through messaging platforms or a web interface.
+
+These agents can assist with customer support, appointment scheduling, organizational knowledge, routine tasks and workflows that require human assistance. This idea focuses on extending the existing application and infrastructure foundation into a reliable, versatile platform without requiring users to develop separate bots for every use case.
 
 ## Technical specification
 

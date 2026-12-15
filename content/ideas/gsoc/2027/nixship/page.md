@@ -1,7 +1,7 @@
 ---
 title: "Nix Ship: Agentic Self-hosting and Application Management Platform"
-description: "Extend an agentic self-hosting and application management platform for Nix workloads, including Android, with intuitive workflows and better natural-language interaction with smaller models."
-updated: 2026-12-04
+description: "An agentic self-hosting platform for deploying and managing applications on your own computers, servers and supported Android devices."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,9 +12,9 @@ placeholder: false
 
 ## Description
 
-[Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform for trusted Nix flake applications on Nix-capable devices, including Android, with a dashboard and approval-based assistant. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports zero-downtime promotion, streams logs, manages LAN/Cloudflare routes and stores encrypted secrets. Its natural-language assistant discovers typed capabilities, reads live state and proposes approval-gated plans for applications, deployments, sources, domains, settings and AI providers. Deterministic code executes approved operations. The platform covers the full application lifecycle, not only deployment.
+[Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform that enables users to turn their own computers, servers and even [supported Android devices](https://github.com/everhush/nixship-android) into application hosting environments.
 
-[Nix Ship Android](https://github.com/everhush/nixship-android) packages the existing control plane and Nix-on-Droid into a self-contained ARM64 Android application. It runs the control plane locally in a foreground service and provides its management interface through an embedded WebView, without a separate hosted server. Improvements to the shared platform must account for this mobile deployment and management environment.
+It simplifies application deployment, configuration, updates, monitoring and management through a dashboard and a natural-language AI assistant, with user approval for changes. Users retain control over their infrastructure without depending entirely on commercial hosting platforms. This idea focuses on making the existing platform more accessible, reliable and capable across supported devices.
 
 ## Expected outcomes and deliverables
 

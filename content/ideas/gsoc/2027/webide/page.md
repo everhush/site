@@ -1,7 +1,7 @@
 ---
 title: "WebIDE: Real Linux development in your browser"
-description: "Improve an open source browser IDE with configurable Linux environments, faster genuine startup, reliable application previews and reproducible real-browser testing."
-updated: 2026-12-04
+description: "A browser-based development environment combining Code-OSS with real Linux execution on the user's device, without a remote development server."
+updated: 2026-12-15
 draft: false
 placeholder: false
 ---
@@ -12,9 +12,9 @@ placeholder: false
 
 ## Description
 
-[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS, the open source foundation of Visual Studio Code, with TryNix and QEMU compiled to WebAssembly. It lets learners and developers edit code and run real x86-64 Linux programs locally in the browser without a remote development machine or desktop installation. The existing [showcase](https://webide-linux.vercel.app) demonstrates Python, guest file editing, shell commands and HTTP previews. The reusable TypeScript SDK provides a workspace interface that developers can embed in their own tools. Broader toolchain compatibility, faster startup and reliable environment switching remain engineering goals.
+[WebIDE](https://github.com/everhush/WebIDE) is an open-source browser-based development environment that brings a real Linux operating environment directly into the browser alongside Code-OSS, the open-source foundation of Visual Studio Code.
 
-Rather than hardcode a list of languages, the IDE should boot from a host-selected Nix environment artifact. Package selection, versions, dependencies, environment variables and workspace inputs come from that configuration. A new compatible environment should not need a change to the IDE or SDK.
+It enables learners and developers to write, execute and test software without installing a desktop development environment or relying on remote computing servers. Its reusable development environment can also be integrated into educational platforms, interactive coding tutorials and other applications. This idea focuses on improving the existing implementation's performance, flexibility and compatibility with diverse development workloads through configurable Linux environments.
 
 ## Expected outcomes and deliverables
 
