@@ -1,5 +1,4 @@
-import fs from "node:fs"
-import path from "node:path"
+import bundled from "@/lib/generated/content.json"
 import matter from "gray-matter"
 import { calculateReadTime } from "@/lib/utils"
 
@@ -24,41 +23,30 @@ function dateValue(value: unknown): string | undefined {
 
 export function readMarkdownPage(section: "posts" | "ideas", segments: string[]): MarkdownPage | undefined {
   if (!segments.length || !segments.every(validSegment)) return undefined
-  const file = path.join(process.cwd(), "content", section, ...segments, "page.md")
-  try {
-    const raw = fs.readFileSync(file, "utf8")
-    const { data, content } = matter(raw)
-    return {
-      segments,
-      metadata: {
-        title: stringValue(data.title),
-        description: stringValue(data.description),
-        date: dateValue(data.date),
-        updated: dateValue(data.updated),
-        image: stringValue(data.image),
-        draft: data.draft === true,
-        placeholder: data.placeholder === true,
-        tags: Array.isArray(data.tags) ? Array.from(new Set<string>(data.tags.filter((tag: unknown): tag is string => typeof tag === "string" && tag.trim().length > 0).map((tag: string) => tag.trim()))) : undefined,
-        readtime: calculateReadTime(content),
-      },
-      content,
-    }
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined
-    throw error
+  const page = bundled[section].find(page => page.segments.length === segments.length && page.segments.every((segment, index) => segment === segments[index]))
+  if (!page) return undefined
+  return parsePage(page.segments, page.raw)
+}
+
+function parsePage(segments: string[], raw: string): MarkdownPage {
+  const { data, content } = matter(raw)
+  return {
+    segments,
+    metadata: {
+      title: stringValue(data.title),
+      description: stringValue(data.description),
+      date: dateValue(data.date),
+      updated: dateValue(data.updated),
+      image: stringValue(data.image),
+      draft: data.draft === true,
+      placeholder: data.placeholder === true,
+      tags: Array.isArray(data.tags) ? Array.from(new Set<string>(data.tags.filter((tag: unknown): tag is string => typeof tag === "string" && tag.trim().length > 0).map((tag: string) => tag.trim()))) : undefined,
+      readtime: calculateReadTime(content),
+    },
+    content,
   }
 }
 
 export function getMarkdownPages(section: "posts" | "ideas"): MarkdownPage[] {
-  const root = path.join(process.cwd(), "content", section)
-  function walk(segments: string[]): MarkdownPage[] {
-    const directory = path.join(root, ...segments)
-    if (!fs.existsSync(directory)) return []
-    const page = segments.length ? readMarkdownPage(section, segments) : undefined
-    const children = fs.readdirSync(directory, { withFileTypes: true })
-      .filter(entry => entry.isDirectory() && validSegment(entry.name))
-      .flatMap(entry => walk([...segments, entry.name]))
-    return [...(page && !page.metadata.draft ? [page] : []), ...children]
-  }
-  return walk([])
+  return bundled[section].map(page => parsePage(page.segments, page.raw)).filter(page => !page.metadata.draft)
 }

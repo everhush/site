@@ -49,3 +49,6 @@ vite.config.ts.timestamp-*
 # Serwist
 public/sw*
 public/swe-worker*
+
+# Generated server-side content snapshot
+/lib/generated/

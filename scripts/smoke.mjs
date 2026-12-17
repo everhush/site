@@ -127,7 +127,11 @@ assert.match(readFileSync(path.join("public", logoPath), "utf8"), /<title[^>]*>E
 
 const rss = await get("/rss.xml")
 assert.match(rss.headers.get("content-type") ?? "", /application\/rss\+xml/)
-assert.ok((await rss.text()).includes("<rss"))
+const rssBody = await rss.text()
+assert.ok(rssBody.includes("<rss"))
+const bundledOrigin = JSON.parse(readFileSync("lib/generated/content.json", "utf8")).siteUrl
+const configuredOrigin = new URL(process.env.SITE_URL || bundledOrigin || "http://localhost:3000").origin
+assert.ok(rssBody.includes(`<link>${configuredOrigin}/posts</link>`), "RSS uses the configured site origin")
 const sitemap = await (await get("/sitemap.xml")).text()
 const robots = await (await get("/robots.txt")).text()
 assert.match(robots, /Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/)

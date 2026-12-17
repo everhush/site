@@ -17,7 +17,7 @@ Source is available under the existing GNU AGPL license. See LICENSE for terms a
 ## Content
 
 - Projects: edit the `projects` array in `config.tsx`. Set `featured` for homepage cards and remove `placeholder` when ready. Do not invent repository URLs.
-- Posts: add `content/posts/<slug>/page.md` with Markdown front matter. See [contributor blog guidance](CONTRIBUTING.md). Published posts appear automatically on the posts page and up to two on the homepage after rebuild/deploy. Draft posts remain hidden.
+- Posts: add `content/posts/<slug>/page.md` with Markdown front matter. See [contributor blog guidance](CONTRIBUTING.md). Published posts appear automatically on the posts page and up to two on the homepage after rebuild/deploy. Markdown is bundled into a server-side snapshot at build time, so serverless runtimes do not need a source filesystem. Restart the dev server after editing Markdown (or run `npm run content:generate`). Draft posts remain hidden.
 - Ideas: add `content/ideas/<program>/<year>/<slug>/page.md` with title, description, optional draft and placeholder flags. Program/year/detail pages are discovered from folders. No manual route registration needed. Example: `/ideas/gsoc/2027/agent-platform`.
 
 The display name is defined once in `config.tsx`. Social URLs are configured in the same file. Unset mail, X and Discord entries are hidden, and active buttons center automatically. The web manifest is generated from config. Website source remains accessible from /projects.

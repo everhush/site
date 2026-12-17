@@ -42,6 +42,13 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true; cat /tmp/site.log' EXIT
           npm run test:smoke
+      - name: Verify deployment without source Markdown files
+        run: |
+          mv content content.test-hidden
+          node node_modules/next/dist/bin/next start > /tmp/site-bundle.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; mv content.test-hidden content; cat /tmp/site-bundle.log' EXIT
+          node scripts/bundled-content-check.mjs
       - name: Install isolated browser test tools
         run: |
           npm install --prefix "$RUNNER_TEMP/site-ui" --no-save --no-package-lock playwright@1.56.1 axe-core@4.10.3
