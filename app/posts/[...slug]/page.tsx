@@ -8,17 +8,9 @@ import ContentSearch from "@/components/contentSearch"
 import { contentHref, folderLabel } from "@/lib/content-tree"
 import { getPostBySlug, getPosts, postEntry } from "@/lib/posts"
 
-export async function generateStaticParams() {
-  const paths = new Map<string, string[]>()
-  for (const post of await getPosts()) {
-    const segments = post.slug.split("/")
-    for (let n = 1; n <= segments.length; n++) {
-      const slug = segments.slice(0, n)
-      paths.set(slug.join("/"), slug)
-    }
-  }
-  return Array.from(paths.values(), slug => ({ slug }))
-}
+// Resolve published bundled content on demand instead of relying on a provider-specific prerender cache.
+export const dynamic = "force-dynamic"
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
   const { slug } = await params
   const href = contentHref("posts", slug)

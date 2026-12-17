@@ -5,15 +5,9 @@ import ContentArticle from "@/components/contentArticle"
 import ContentSearch from "@/components/contentSearch"
 import { getIdeas, ideaEntry, programName } from "@/lib/ideas"
 
-export const dynamicParams = false
-export function generateStaticParams() {
-  const paths = new Map<string, string[]>()
-  for (const idea of getIdeas()) for (let n = 1; n <= idea.segments.length; n++) {
-    const slug = idea.segments.slice(0, n)
-    paths.set(slug.join("/"), slug)
-  }
-  return Array.from(paths.values(), slug => ({ slug }))
-}
+// Resolve published bundled content on demand instead of relying on a provider-specific prerender cache.
+export const dynamic = "force-dynamic"
+
 export default async function IdeaPage({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params
   const [program, year, name] = slug
