@@ -31,7 +31,7 @@ DOC, Rust (reference implementation), C and WGSL (compilation targets), WebGPU.
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
 | TODO | TODO |
 
