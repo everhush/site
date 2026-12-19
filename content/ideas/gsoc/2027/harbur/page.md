@@ -30,9 +30,9 @@ TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
-| TODO | TODO |
+| Anand | sinchan |
 
 ## Pre-evaluation
 
