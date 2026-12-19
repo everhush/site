@@ -34,9 +34,9 @@ TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNa
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
+| Rituraj | Rituraj |
 
 ## Pre-evaluation
 
