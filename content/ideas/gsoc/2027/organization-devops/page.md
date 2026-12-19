@@ -38,7 +38,7 @@ GitHub Actions, GitHub REST/GraphQL APIs, GitHub Apps, Terraform, Kubernetes, OC
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
 | TODO | TODO |
 
