@@ -29,9 +29,9 @@ Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
-| TODO | TODO |
+| Anand | sinchan |
 
 ## Pre-evaluation
 
