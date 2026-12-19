@@ -31,7 +31,7 @@ TypeScript, Code-OSS, WebAssembly, QEMU, TryNix, Nix and Playwright.
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
 | TODO | TODO |
 
