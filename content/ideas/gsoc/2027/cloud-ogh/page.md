@@ -31,7 +31,7 @@ TypeScript, Vinext, PostgreSQL, Kubernetes.
 
 | Discord server name | GitHub ID |
 | --- | --- |
-| TODO | TODO |
+| Pinjinx | [PinJinx](https://github.com/PinJinx) |
 
 ## Pre-evaluation
 
