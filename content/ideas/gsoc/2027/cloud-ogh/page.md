@@ -29,9 +29,9 @@ TypeScript, Vinext, PostgreSQL, Kubernetes.
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
-| Pinjinx | [PinJinx](https://github.com/PinJinx) |
+| Rohith | Pinjinx |
 
 ## Pre-evaluation
 
