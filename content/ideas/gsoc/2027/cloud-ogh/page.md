@@ -1,40 +1,31 @@
 ---
 title: "Cloud-OGH: Independent Cloud Service for Streaming Applications"
 description: "Research and build an independently deployable cloud service for local-first streaming applications, with secure authorization, capability discovery and live feature integrations."
-updated: 2026-12-04
+updated: 2026-12-19
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
-Build an independent cloud service for compatible local-first streaming applications, keeping core streaming and recordings on users' devices. Research which features benefit from hosted infrastructure, select a justified provider architecture and implement a real, independently deployable reference service.
+[Cloud-OGH](https://github.com/everhush/cloud-ogh) is an independent cloud-services project for local-first streaming applications. It explores hosted capabilities that complement on-device streaming and develops a provider-neutral integration and reference service in coordination with OGH.
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones and scope changes with mentors.
+- Assess streaming-platform APIs, cloud feature feasibility and feature-based, resource-based and hybrid provider models.
+- Investigate chat, moderation, automation, analytics, AI-assisted captions, translation, summaries and highlights, VTubing tracking and provider notifications; implement a justified subset.
+- Design the Cloud Services Interface (CSI) and deliver a secure, independently deployable reference provider with account-specific capabilities.
+- Demonstrate real hosted features during a live multistream through the OGH client, with reproducible deployment, integration tests and user tutorials.
 
-- **Hosted-platform research:** Investigate YouTube, Twitch, Kick, TikTok LIVE, Instagram Live, Facebook Live and other relevant platforms, including cloud-relevant API capabilities, permissions, account requirements, webhooks, chat, policies and hosted-infrastructure requirements. Reuse OGH's research on direct on-device capabilities; non-cloud research belongs to OGH.
-- **Provider model:** evaluate feature-based providers that implement operations behind CSI, resource-based providers that supply user-funded compute/storage for OGH-managed workloads, and hybrid approaches. Compare cost, deployability, privacy, security, interoperability, maintainability and low-end device performance. Document a justified decision rather than preselecting an architecture.
-- **Cloud feature inventory:** assess every cloud candidate for hosted-platform feasibility, required data/consent, resource costs, suitable provider model and whether to implement, using OGH's local-feasibility findings rather than repeating them: unified cross-platform chat (`chat.unified`), moderation (`chat.moderation`), always-on commands/timers/polls/giveaways/loyalty bots (`bot.automation`), historical stream/audience/chat analytics (`analytics.history`), transcription/captions (`ai.transcription`), chat/caption translation (`ai.translation`), stream/chat summaries (`ai.summary`), highlight discovery and clips (`ai.clips`), camera-driven VTubing tracking (`avatar.vtubing`), and account/status/maintenance/capability notifications (`provider.notifications`). Avatar rendering and recording archives remain local and are not cloud feature candidates. Research all remaining cloud candidates; select a feasible representative implementation subset for 350 hours.
-- **Cloud-backed unified chat:** use OGH's platform-by-platform on-device feasibility assessment. Research cloud-side platform APIs, permissions, lifecycle and hosted integration only where needed. If OGH can adequately support the complete agreed target set locally, do not build a cloud chat backend; otherwise implement the cloud-backed capability. Coordinate the placement decision, shared contract and integration tests without duplicating local research or the OGH-owned chat panel.
-- **Cloud Services Interface (CSI):** own the design, versioning, documentation and conformance tests for a provider-neutral contract. Define trusted discovery, browser-based authorization with secure native OAuth/PKCE callback, provider/subject validation, independent multiple-provider accounts, authenticated account-specific capability discovery, feature operations/events, expiry/version compatibility, deduplication, reconnect, revocation and safe disconnection. Coordinate the client contract with OGH, which implements the native consumer. Provider-side account management, payments if needed, quotas and subscriptions belong to the provider; keep schemas, endpoint names and internal design open until research is complete.
-- **Reference service:** implement a real independently deployable provider website and service with sign-up/sign-in, authorization/token exchange, account management, capability reporting, selected working feature operations/events, expiry, consent, disconnect and failure states. Choose implementation features based on the feasibility assessment. Deploy on a reachable secure machine/VPS; evaluate OCI/Kubernetes hosting subject to resource eligibility and cost. Document hosting, capacity, resource accounting, least-privilege credentials and self-hosting steps. Do not use mocked data as evidence of working integrations.
-- **End-to-end cloud validation:** own the hosted reference-service demo and joint integration acceptance. Show the actual OGH cloud-connect UI opening the provider website, sign-up/login, secure authorization callback, discovering/enabling account capabilities, and using real implemented cloud features during a live multistreaming broadcast. Record a technical demonstration of the independent service starting/deploying and functioning with the client, with reproducible setup and deployment evidence. Reuse the OGH client builds and stream demonstration; do not require Cloud-OGH to rebuild the native applications.
-- **Testing and documentation:** cover independent accounts, consent failures, invalid identities/versions, capability changes/expiry, duplicate/lost events, denied features, provider outages and notification preferences (promotions require explicit opt-in). Publish the feature/platform feasibility matrix, provider-model decision, versioned CSI contract, chosen features, security/privacy and cost trade-offs, reproducible deployment, contract/CI and hosted end-to-end test results, and honest limitations.
-- **Demonstration and user tutorials:** Publish a tutorial covering reference-service deployment, account setup, secure authorization from the OGH client, capability discovery and use of the implemented cloud features during a real broadcast. Reuse the existing end-to-end showcase where it teaches reproducible setup and usage. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
+See [OGH cloud integration #25](https://github.com/AOSSIE-Org/Ogh/issues/25), [chat #26](https://github.com/AOSSIE-Org/Ogh/issues/26) and the [Cloud-OGH repository](https://github.com/everhush/cloud-ogh) for technical requirements and coordination.
 
 ## Willing to work with the following tech stack
 
 TypeScript, Vinext, PostgreSQL, Kubernetes.
-
-## Scope and constraints
-
-No primary media relay, transcoding, cloud fan-out, hosted recording archives or automatic recording uploads. Local recording, rendering and non-cloud research are outside scope. Use consented transient inputs only where necessary. Standalone repository to be confirmed.
 
 ## Mentors
 
@@ -42,10 +33,8 @@ No primary media relay, transcoding, cloud fan-out, hosted recording archives or
 | --- | --- |
 | TODO | TODO |
 
-Contact mentors only in the designated official Discord channels.
-
 ## Pre-evaluation
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595623619203233) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**Prototype submission destination:** Confirm the independent provider repository with mentors, then follow the submission instructions. Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [Cloud-OGH prototype directory](https://github.com/everhush/cloud-ogh/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.

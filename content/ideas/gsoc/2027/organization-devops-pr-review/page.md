@@ -12,6 +12,8 @@ placeholder: false
 
 Help maintainers avoid repeatedly reviewing open pull requests whose readiness has not changed. The organization-wide agent should continuously assess each PR against current project context, mark readiness on GitHub and notify the owner when a PR becomes ready. Human maintainers retain the final merge decision.
 
+Archived internal concept, not an approved public GSoC idea. Routine administration, privileged access, purchases and operational configuration are outside contributor scope. Only a reusable, testable open-source engineering component may be reconsidered after owner approval and mentor confirmation.
+
 ## Expected outcomes and deliverables
 
 - Build a context-aware PR review agent that reads project requirements, changes and relevant tests, reports evidence-backed readiness and notifies authorized maintainers when readiness changes. Validate false positives, deduplication, security against untrusted repository text and human-only merge decisions.
@@ -24,10 +26,6 @@ Help maintainers avoid repeatedly reviewing open pull requests whose readiness h
 ## Willing to work with the following tech stack
 
 TypeScript, AI agent frameworks, GitHub Actions, Kubernetes.
-
-## Scope and constraints
-
-Archived internal concept, not an approved public GSoC idea. Routine administration, privileged access, purchases and operational configuration are outside contributor scope. Only a reusable, testable open-source engineering component may be reconsidered after owner approval and mentor confirmation.
 
 ## Mentors
 

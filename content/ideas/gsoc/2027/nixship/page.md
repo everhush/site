@@ -1,49 +1,37 @@
 ---
 title: "Nix Ship: Agentic Self-hosting and Application Management Platform"
 description: "Extend an agentic self-hosting and application management platform for Nix workloads, including Android, with intuitive workflows and better natural-language interaction with smaller models."
-updated: 2026-12-04
+updated: 2026-12-19
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
-[Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform for trusted Nix flake applications on Nix-capable devices, including Android, with a dashboard and approval-based assistant. It already deploys real GitHub and Harbur workloads, supervises processes, health-checks releases, supports zero-downtime promotion, streams logs, manages LAN/Cloudflare routes and stores encrypted secrets. Its natural-language assistant discovers typed capabilities, reads live state and proposes approval-gated plans for applications, deployments, sources, domains, settings and AI providers. Deterministic code executes approved operations. The platform covers the full application lifecycle, not only deployment.
-
-[Nix Ship Android](https://github.com/everhush/nixship-android) packages the existing control plane and Nix-on-Droid into a self-contained ARM64 Android application. It runs the control plane locally in a foreground service and provides its management interface through an embedded WebView, without a separate hosted server. Improvements to the shared platform must account for this mobile deployment and management environment.
+[Nix Ship](https://github.com/everhush/nixship) is an agentic self-hosting and application management platform for trusted Nix flakes, with a dashboard and approval-based natural-language assistant. It manages the application lifecycle, from source import and deployment to releases, domains, troubleshooting and recovery. [Nix Ship Android](https://github.com/everhush/nixship-android) runs the control plane locally on supported Android devices. Advance the platform's usability and intelligent management capabilities across desktop and mobile.
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones and scope changes with mentors.
+- Compare application management workflows with established deployment platforms and implement justified improvements to the self-hosted Nix experience.
+- Improve natural-language capability discovery, planning, clarification and multistep operations through smaller models while retaining approval-based execution.
+- Evaluate model performance and usability on representative tasks, including feasible on-device inference and compatibility with Nix Ship Android.
+- Demonstrate real workload management on supported devices, with reproducible comparisons, tests, setup guides and user tutorials.
 
-- **Capability comparison:** Compare Vercel, Fly.io and other serverless/deployment platforms against existing Nix Ship capabilities (repository imports, build/release lifecycle, previews, domains, logs, rollback, recovery and resource controls). Document concrete gaps and implement a justified subset suitable for self-hosted Nix workloads; do not recreate already-working deployment features.
-- **Intuitive workflows:** Improve source import, flake/output discovery, environment setup, release promotion, domain routing, diagnostics and recovery. Compare before/after task completion, clarity, errors and accessibility across desktop and mobile.
-- **Small-model natural language:** Improve role-scoped capability discovery, concise schemas, relevant live state, resource resolution and clarification for smaller models. Reduce prompt overhead and brittle hard-coded instructions; evaluate capability selection and generalization on previously unseen natural-language requests rather than keyword scripts.
-- **Agentic control plane:** Extend useful read and action capabilities and test multistep plans for deployment, configuration and troubleshooting; preserve strict typed proposals, immutable approval hashes, authorization, reauthentication, secret references and deterministic execution outside the model.
-- **Model evaluation:** Compare smaller local/OpenAI-compatible models on representative tasks; measure valid-plan and task success, clarification quality, latency, memory, failure and compatibility. Retain answer-only behavior for nonconforming models; do not weaken approval or safety checks to improve scores.
-- **Nix Ship Android and mobile inference:** Preserve the existing self-contained Android distribution and qualify the improved shared control plane on real ARM64 Android hardware. Explore quantized on-device models, memory, latency and battery, integrate a feasible local inference path and demonstrate actual phone-side execution where supported.
-- **Regression and showcase:** Extend existing deployment, recovery, security and browser tests for changed capabilities. Publish reproducible platform/model comparisons, measured UX improvements and a real demonstration.
-- **Demonstration and user tutorials:** Publish demonstration and user tutorial videos for deploying a supported Nix flake workload, configuring domains and releases, and using the natural-language agent for approved deployment and troubleshooting operations. Include installation and use of Nix Ship Android on a compatible device. Explain setup, model requirements and actual plan/approval/execution outcomes. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
+See [the implementation roadmap](https://github.com/everhush/nixship/issues/54) for detailed requirements.
 
 ## Willing to work with the following tech stack
 
 Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
-
-## Scope and constraints
-
-Use trusted flakes. Retain role-scoped capabilities, immutable plan approval, reauthentication, secret isolation and deterministic execution; models must not gain direct mutation authority. Do not promise unsupported device or model capabilities.
 
 ## Mentors
 
 | Discord server name | GitHub ID |
 | --- | --- |
 | TODO | TODO |
-
-Contact mentors only in the designated official Discord channels.
 
 ## Pre-evaluation
 

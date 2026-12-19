@@ -1,7 +1,7 @@
 ---
 title: "DevOps: Repository Governance, Integration and Cloud Automation"
 description: "Build reusable repository governance, contributor and review standards, behavior-specific issue and pull request templates, security integrations, CI/CD and efficient cloud automation."
-updated: 2026-12-04
+updated: 2026-12-19
 draft: true
 placeholder: false
 ---
@@ -13,6 +13,8 @@ placeholder: false
 ## Description
 
 Maintaining multiple open-source repositories requires consistent access management, reproducible CI/CD, useful security and maintenance integrations, and efficient deployment infrastructure. Build a reusable open-source DevOps toolkit that turns repository and service policies into reviewable configuration, automates safe provisioning and reconciliation, and produces evidence of compliance and operational improvements. The same tooling should be useful across projects rather than a collection of one-off administrative scripts.
+
+The primary deliverable is reusable, tested open-source software, not routine administration, paid service procurement or blanket migration. Work in isolated test repositories and non-production environments with least privilege. Organization-owner approvals, production credentials, team assignments, third-party app installation and production rollout remain with authorized maintainers. Respect free-plan limitations; do not bypass required checks or automatically merge production PRs. Repository-specific agent instructions and review standards are in scope. A continuously running context-aware PR review and merge-readiness notification agent remains outside this project's scope. No paid resources are required for evaluation.
 
 ## Expected outcomes and deliverables
 
@@ -33,10 +35,6 @@ Maintaining multiple open-source repositories requires consistent access managem
 ## Willing to work with the following tech stack
 
 GitHub Actions, GitHub REST/GraphQL APIs, GitHub Apps, Terraform, Kubernetes, OCI, K3s, and TypeScript or Python.
-
-## Scope and constraints
-
-The primary deliverable is reusable, tested open-source software, not routine administration, paid service procurement or blanket migration. Work in isolated test repositories and non-production environments with least privilege. Organization-owner approvals, production credentials, team assignments, third-party app installation and production rollout remain with authorized maintainers. Respect free-plan limitations; do not bypass required checks or automatically merge production PRs. Repository-specific agent instructions and review standards are in scope. A continuously running context-aware PR review and merge-readiness notification agent remains outside this project's scope. Agree feasible, prioritized milestones with mentors within the approved project hours. No paid resources are required for evaluation.
 
 ## Mentors
 

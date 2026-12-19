@@ -1,54 +1,32 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
 description: "Extend the Kubernetes-native virtualization service with a management dashboard, advanced VM capabilities and unified APIs for humans and agents, including native Windows and Android demonstrations."
-updated: 2026-12-04
+updated: 2026-12-19
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
-[VM Interface](https://github.com/everhush/vm_interface) is an API-based virtualization service for creating, configuring and operating persistent virtual computers. Humans use a dashboard and authorized scripts or agents use the same APIs, making hands-free computer operation possible without a separate agent platform. The existing Kubernetes-native KubeVirt backend has hosted-qualified lifecycle, declarative configuration, account-scoped API keys and basic quotas, durable operations, persistent disks, CDI import, BIOS/UEFI boot, cold CPU/RAM changes, authenticated RFB console and input ownership, screenshots, recordings, bounded file exchange, private TCP tunneling, restart recovery and a working Linux application showcase. Extend that foundation into a reliable, production-ready service.
+[VM Interface](https://github.com/everhush/vm_interface) is a Kubernetes-native virtualization service for creating, configuring and operating persistent virtual computers. A shared set of authorized APIs serves dashboard users, scripts and agents, enabling interactive and automated computer operation. Extend its management, hardware and operational capabilities for practical development, testing and remote-computer workflows.
 
 ## Expected outcomes and deliverables
 
-Agree on feasible milestones and scope changes with mentors.
+- Develop production identity, workspace management, a responsive dashboard and an authenticated browser console.
+- Extend VM configuration, resource management, storage, networking, transfers and operational recovery.
+- Qualify advanced virtualization capabilities on eligible hardware, including accelerators and live resource changes.
+- Demonstrate real Windows x86-64 and native Android ARM64 software testing through the APIs, alongside Linux workflows and independent acceptance.
+- Qualify production Kubernetes deployment, including evaluation of the AWS EKS target, and publish reproducible tests, API documentation, product demonstrations and tutorials.
 
-- **Production accounts and dashboard:** Implement OIDC/OAuth, durable workspace membership, human-account authorization and a responsive dashboard for creation, lifecycle, quotas, media, desired/effective configuration and advanced schema-driven editing.
-- **Browser console:** Use the existing authenticated RFB/WSS gateway, leases and human-priority takeover in a noVNC viewer with reconnect, screenshot and recording controls; extend display metadata, resize/orientation and supported input modes.
-- **Capacity and hardware:** Expand eligible-node capacity/reservations, accelerator and overhead accounting, verified image catalogs, Secure Boot/vTPM, advanced virtual devices and permitted hotplug. Qualify live CPU/RAM changes, migration, GPU/vGPU and virtio-mem on eligible hardware.
-- **Storage:** Extend existing persistent disks and exchange volumes to guest boot-disk/partition/filesystem growth, whole-VM cloning, pause/resume, CSI snapshots, backup, restore and retention. Qualify consistency and recovery; do not repeat already-tested cold disk operations.
-- **Transfers, networking and operations:** Extend bounded exchange to large/resumable and supported guest-native transfers, configurable networking/DNS/egress and authorized public guest application exposure. Add operation progress, safe cancellation/retry, diagnostics, privacy and artifact lifecycle controls.
-- **Guest qualification:** Use the same authenticated APIs to boot real Windows x86-64 and native Android ARM64 guests, upload/install/launch software or APKs, verify operation, exchange files and retrieve playable recordings. Reuse the completed Linux showcase; qualify all three with the outstanding independent native-device acceptance (three consecutive comprehensive reviewed passes).
-- **Production deployment:** Qualify the existing Kubernetes-native architecture on an operator-authorized KVM cluster, including real node/storage failure recovery, security, observability, resource pressure and upgrades. Evaluate AWS EKS as the production target described in the technical design, with verified eligible KVM node pools. K3s qualification does not prove EKS compatibility. Extend existing tests, REST/OpenAPI documentation, versioned ComputerSpec/capability schemas, capability matrix and reproducible demonstration.
-- **Demonstration and user tutorials:** Publish a comprehensive product demonstration and practical tutorials for creating, configuring and operating a persistent VM through the dashboard and documented APIs, including authorized console access, file exchange and recording retrieval. Include the actual Windows and native ARM64 Android showcases; the tutorial video is separate from the guest-recording artifacts. Link the videos in the project documentation and explain actual supported behavior, setup and limitations without exposing credentials or private data.
-
-### Illustrative use cases and required demonstrations
-
-The same documented REST/OpenAPI and authorized console interfaces must serve both people and API clients. No special SDK or separate agent runtime is required.
-
-1. **Human Linux desktop:** Create or reuse a persistent Linux VM, open its authenticated noVNC viewer, install/use an application, exchange files and stop/restart with data intact. Reuse the already qualified Linux workflow; extend it through the new dashboard.
-2. **API-driven computer operation:** Observe the real display, send authorized keyboard/pointer input, verify a fresh frame, upload client file bytes and download guest output. Demonstrate shared observation, human-priority input takeover (e.g. for an interactive login), release and opt-in recording retrieval.
-3. **Windows software test:** On compatible x86-64 KVM hardware, use licensed media and verified UEFI/Secure Boot/vTPM/drivers as applicable; create and boot/install Windows, upload actual installer bytes, install and launch software via console or authorized guest-native access, verify visible execution, and return the VM reference, observed results and playable recording through the API.
-4. **Native ARM64 Android APK test:** On compatible ARM64 hardware and Android/AOSP media, create and boot the guest, upload actual APK bytes, install and launch it through supported controls or authorized guest-native access, run defined functional/UI checks and return the VM reference, results and playable recording. Record API level, ABI, image and actual input/device limitations.
-5. **GPU workstation/training:** On an eligible node, validate assigned passthrough/vGPU devices and guest drivers before advertising acceleration; report unavailable profiles explicitly.
-6. **Resource reconfiguration:** Increase CPU/RAM/disk within quota; distinguish live updates, migration and controlled restarts, verify effective state and guest filesystem enlargement, and evaluate virtio-mem separately.
-7. **Hosted guest application:** Expose an approved guest port through a scoped, expiring gateway, verify access and revoke it without exposing console or cluster management.
-8. **Parallel isolated computers:** Exercise two accounts creating VMs and exchanging files concurrently; verify neither can enumerate or modify the other's VMs, keys, disks or console sessions.
-
-The Windows and native Android demonstrations require implementation and independent acceptance evidence, not claims of existing support. Demonstrate the missing guest, lifecycle, API and recording capabilities end to end against a deployed instance; the other scenarios illustrate remaining extensions and applicable conformance checks.
+See the [implementation and qualification issues](https://github.com/everhush/vm_interface/issues) for technical requirements.
 
 ## Willing to work with the following tech stack
 
 TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL, noVNC, Playwright.
-
-## Scope and constraints
-
-KubeVirt is the sole full-VM lifecycle owner. All deployments are Kubernetes-native; the technical design targets AWS EKS for production qualification, while the prototype may use a suitable authorized Kubernetes/KVM cluster. Follow the free-resource policy in the official rules. Keep raw hypervisor/cluster access private and respect guest isolation, authorization, human takeover and operator-controlled resources. Do not duplicate already-qualified core APIs or claim support for untested hardware.
 
 ## Mentors
 
@@ -56,8 +34,6 @@ KubeVirt is the sole full-VM lifecycle owner. All deployments are Kubernetes-nat
 | --- | --- |
 | Rituraj | [imxade](https://github.com/imxade) |
 | TODO | TODO |
-
-Contact mentors only in the designated official Discord channels.
 
 ## Pre-evaluation
 

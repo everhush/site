@@ -1,38 +1,33 @@
 ---
 title: "WebIDE: Real Linux development in your browser"
 description: "Improve an open source browser IDE with configurable Linux environments, faster genuine startup, reliable application previews and reproducible real-browser testing."
-updated: 2026-12-04
+updated: 2026-12-19
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
 
-[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS, the open source foundation of Visual Studio Code, with TryNix and QEMU compiled to WebAssembly. It lets learners and developers edit code and run real x86-64 Linux programs locally in the browser without a remote development machine or desktop installation. The existing [showcase](https://webide-linux.vercel.app) demonstrates Python, guest file editing, shell commands and HTTP previews. The reusable TypeScript SDK provides a workspace interface that developers can embed in their own tools. Broader toolchain compatibility, faster startup and reliable environment switching remain engineering goals.
-
-Rather than hardcode a list of languages, the IDE should boot from a host-selected Nix environment artifact. Package selection, versions, dependencies, environment variables and workspace inputs come from that configuration. A new compatible environment should not need a change to the IDE or SDK.
+[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS with TryNix and QEMU compiled to WebAssembly to run real Linux development environments locally in a browser. Its reusable TypeScript SDK supports embedding a workspace in other tools, and host-selected Nix artifacts define packages, toolchains and workspace inputs. Advance this foundation toward broader Linux compatibility and more responsive development workflows.
 
 ## Expected outcomes and deliverables
 
-Choose a coherent set of milestones with mentors within 350 hours. The following issue groups describe possible directions, not a requirement to implement every one.
+Possible directions include:
+- Improve [cold startup](https://github.com/everhush/WebIDE/issues/2), [warm startup and recovery](https://github.com/everhush/WebIDE/issues/3), measuring real guest execution.
+- Expand [configurable Linux environments and toolchain compatibility](https://github.com/everhush/WebIDE/issues/7), including application development workflows and previews.
+- Advance [controlled guest networking](https://github.com/everhush/WebIDE/issues/11), [real-browser conformance](https://github.com/everhush/WebIDE/issues/12) and [reproducible releases](https://github.com/everhush/WebIDE/issues/13).
+- Explore [desktop and mobile feasibility](https://github.com/everhush/WebIDE/issues/14) using the same workspace protocol.
+- Publish reproducible configurations, evidence, deployed demonstrations and user tutorials.
 
-- **Faster startup and recovery:** Measure real cold boot, warm startup, reload and memory use. Explore integrity-checked caches, prehydrated closures and compatible snapshots. Target faster time to the first successful guest command, with under ten seconds as an experimental goal. Compare equivalent devices, browsers, network conditions and workloads. See [#2](https://github.com/everhush/WebIDE/issues/2) and [#3](https://github.com/everhush/WebIDE/issues/3).
-- **Configurable Linux environments:** Load independently built, pinned Nix artifacts through the unchanged SDK and workbench. Test real Linux tools, environment switching, missing packages, malformed manifests and reset isolation. Investigate Node.js, Bun, Next.js, TanStack Start or other useful workloads without runtime-specific core code. Demonstrate actual development servers, file changes and previews where applicable. See [#4](https://github.com/everhush/WebIDE/issues/4), [#5](https://github.com/everhush/WebIDE/issues/5) and [#7](https://github.com/everhush/WebIDE/issues/7).
-- **Safe networking, validation and releases:** Where relevant, implement opt-in controlled guest egress, reproducible artifact distribution and real-browser conformance. Preserve offline defaults, trusted signatures, isolation and actionable errors. See [#11](https://github.com/everhush/WebIDE/issues/11), [#12](https://github.com/everhush/WebIDE/issues/12) and [#13](https://github.com/everhush/WebIDE/issues/13).
-- **Additional platforms:** Assess desktop and mobile feasibility with the same workspace protocol, using real execution and honest device constraints. See [#14](https://github.com/everhush/WebIDE/issues/14).
-- **Evidence and documentation:** Publish reproducible configurations, exact versions, test reports, real-browser recordings and user tutorials for the agreed deliverables. Document unsupported cases and trade-offs.
+See the [implementation issues](https://github.com/everhush/WebIDE/issues) for technical boundaries and acceptance criteria.
 
 ## Willing to work with the following tech stack
 
 TypeScript, Code-OSS, WebAssembly, QEMU, TryNix, Nix and Playwright.
-
-## Scope and constraints
-
-Reuse the existing SDK, editor and Linux runtime. Keep engine and editor assets separate from configured environment artifacts. Do not hardcode workload assets, introduce hidden fallback environments or use dummy output, fake readiness or fabricated tests to boost results. Isolated, clearly labeled demo and test fixtures are allowed. Legitimate verified caches and snapshots are allowed when selected by configuration and reported honestly. Missing or incompatible environments must produce actionable errors.
 
 ## Mentors
 
