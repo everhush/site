@@ -30,10 +30,10 @@ TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
-| Rituraj | [imxade](https://github.com/imxade) |
-| Pinjinx | [PinJinx](https://github.com/PinJinx) |
+| Rituraj | Rituraj |
+| Rohith | Pinjinx |
 
 ## Pre-evaluation
 
