@@ -153,8 +153,14 @@ const docIdea = await (await get("/ideas/gsoc/2027/doc")).text()
 for (const html of [home, ideasPage, program, docIdea]) {
   assert.match(html, /<span class="badge badge-outline content-badge">Research<\/span>/, "DOC research tag is rendered")
 }
-const mentorExceptions = new Set(["vm-interface", "agent-platform", "ogh"])
-const pinjinxMentorIdeas = new Set(["vm-interface", "ogh", "cloud-ogh"])
+const mentorRows = new Map([
+  ["agent-platform", ["| Rituraj | Rituraj |"]],
+  ["cloud-ogh", ["| Rohith | Pinjinx |"]],
+  ["harbur", ["| Anand | sinchan |"]],
+  ["nixship", ["| Anand | sinchan |"]],
+  ["ogh", ["| Rituraj | Rituraj |", "| Rohith | Pinjinx |"]],
+  ["vm-interface", ["| Rituraj | Rituraj |", "| Rohith | Pinjinx |"]],
+])
 const ideaDir = "content/ideas/gsoc/2027"
 for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue
@@ -164,9 +170,11 @@ for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
   assert.equal(source.split("\n").filter(line => line === "## Willing to work with the following tech stack").length, 1, "Tech-stack heading: " + entry.name)
   assert.ok(!source.includes("## Willing to learn the following tech stack"), "Old tech-stack heading: " + entry.name)
   const mentorSection = source.split("## Mentors")[1]?.split("\n## ")[0] ?? ""
-  assert.equal(/\|\s*Rituraj\s*\|/.test(mentorSection), mentorExceptions.has(entry.name), "Rituraj mentor assignment: " + entry.name)
-  assert.equal(mentorSection.includes("| Pinjinx | [PinJinx](https://github.com/PinJinx) |"), pinjinxMentorIdeas.has(entry.name), "Pinjinx mentor assignment: " + entry.name)
-  assert.equal(mentorSection.includes("| TODO | TODO |"), !mentorExceptions.has(entry.name) && !pinjinxMentorIdeas.has(entry.name), "Unassigned mentor placeholder: " + entry.name)
+  assert.deepEqual(mentorSection.split("\n").filter(line => line.startsWith("|")), [
+    "| Name | Discord |",
+    "| --- | --- |",
+    ...(mentorRows.get(entry.name) ?? ["| TODO | TODO |"]),
+  ], "Mentor table: " + entry.name)
 }
 const agentIdea = await (await get("/ideas/gsoc/2027/agent-platform")).text()
 assert.ok(agentIdea.includes('href="https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md"'), "Agent idea links to repository-local spec")
