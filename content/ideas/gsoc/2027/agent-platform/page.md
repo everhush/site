@@ -1,7 +1,7 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
 description: "Complete a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
-updated: 2026-12-09
+updated: 2026-12-19
 draft: false
 placeholder: false
 ---
@@ -37,7 +37,6 @@ TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNa
 | Discord server name | GitHub ID |
 | --- | --- |
 | Rituraj | [imxade](https://github.com/imxade) |
-| TODO | TODO |
 
 ## Pre-evaluation
 
