@@ -1,7 +1,7 @@
 ---
 title: "Continuous context-aware PR review and merge-readiness notifications"
 description: "Set up an organization-wide agent that continuously reviews open pull requests against the entire project context, determines whether each is genuinely ready to merge, marks readiness on GitHub and notifies the owner when a PR becomes ready. Human maintainers retain the final merge decision."
-updated: 2026-11-29
+updated: 2026-12-19
 draft: true
 placeholder: false
 ---
@@ -29,7 +29,7 @@ TypeScript, AI agent frameworks, GitHub Actions, Kubernetes.
 
 ## Mentors
 
-| Discord server name | GitHub ID |
+| Name | Discord |
 | --- | --- |
 | TODO | TODO |
 
