@@ -12,7 +12,7 @@ placeholder: false
 
 ## Description
 
-[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS with TryNix and QEMU compiled to WebAssembly to run real Linux development environments locally in a browser. Its reusable TypeScript SDK supports embedding a workspace in other tools, and host-selected Nix artifacts define packages, toolchains and workspace inputs. Advance this foundation toward broader Linux compatibility and more responsive development workflows.
+[WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS with TryNix and QEMU compiled to WebAssembly to run real Linux development environments locally in a browser. Its reusable TypeScript SDK supports embedding a workspace in other tools, and host-selected Nix artifacts define packages, toolchains and workspace inputs. The [existing showcase](https://webide-linux.vercel.app) demonstrates Python, guest file editing, shell commands and HTTP previews. Advance this foundation toward broader Linux compatibility and more responsive development workflows.
 
 ## Expected outcomes and deliverables
 

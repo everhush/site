@@ -14,6 +14,8 @@ placeholder: false
 
 [Agent Platform](https://github.com/everhush/AgentPlatform) is a shared, multi-tenant platform for configurable AI bots that support communities, businesses and other workflows. Bots can use persistent knowledge, independently configured messaging connections and authorized external APIs to answer questions, coordinate with staff and carry out durable tasks. The project advances the platform's real-world usability, integrations and operational reliability.
 
+## Technical specification
+
 [Living technical specification and architecture](https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md).
 
 ## Expected outcomes and deliverables
