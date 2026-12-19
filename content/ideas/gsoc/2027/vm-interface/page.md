@@ -33,7 +33,7 @@ TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL
 | Discord server name | GitHub ID |
 | --- | --- |
 | Rituraj | [imxade](https://github.com/imxade) |
-| TODO | TODO |
+| Pinjinx | [PinJinx](https://github.com/PinJinx) |
 
 ## Pre-evaluation
 
