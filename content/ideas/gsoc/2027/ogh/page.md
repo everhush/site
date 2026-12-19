@@ -32,7 +32,7 @@ Kotlin, Compose Multiplatform, Android, native media capture and encoding, RTMP/
 | Discord server name | GitHub ID |
 | --- | --- |
 | Rituraj | [imxade](https://github.com/imxade) |
-| TODO | TODO |
+| Pinjinx | [PinJinx](https://github.com/PinJinx) |
 
 ## Pre-evaluation
 
