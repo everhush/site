@@ -65,9 +65,10 @@ assert.ok(featuredSources.includes("https://github.com/everhush/WebIDE"), "WebID
 assert.ok(featuredSources.includes("https://github.com/AOSSIE-Org/Ogh"), "Ogh must be featured")
 assert.ok(home.includes(">Featured Projects<"), "Featured projects section is visible")
 for (const source of featuredSources) assert.ok(home.includes(`href="${source}"`), "Featured project missing: " + source)
+for (const page of [home, projectsPage]) assert.deepEqual(projectSources.map(source => page.indexOf(`href="${source}"`)), projectSources.map(source => page.indexOf(`href="${source}"`)).sort((a,b)=>a-b), "Project order matches catalog")
 for (const page of [home, projectsPage]) {
   assert.ok(page.includes('href="https://harbur.vercel.app/repo/rb/harbur"'), "Harbur deployed instance link")
-  assert.ok(page.includes('href="https://webide-linux.vercel.app"'), "WebIDE deployed instance link")
+  assert.ok(page.includes('href="https://webide.everhush.org"'), "WebIDE deployed instance link")
   assert.ok(!page.includes("Visit ↗"), "Project Visit links must not use diagonal arrows")
 }
 for (const source of projectSources.filter(source => !featuredSources.includes(source))) assert.ok(!home.includes(`href="${source}"`), "Nonfeatured project appears on homepage: " + source)
