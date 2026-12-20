@@ -1,7 +1,7 @@
 ---
 title: "Harbur: Production-Grade Collaboration and CI/CD"
 description: "Extend snapshot-based code collaboration with user-owned storage, stateless architecture, hosted or self-hosted CI/CD integration, workflow logs, artifacts and releases."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -21,8 +21,6 @@ placeholder: false
 - Explore build and deployment integrations with cloud providers and authorized ChatGPT/Claude integrations through common APIs.
 - Expand storage choices, usability and operational reliability while preserving the user-controlled data model.
 - Publish a working deployment, reproducible test evidence, technical demonstration and practical user tutorials.
-
-See [the implementation roadmap](https://github.com/everhush/harbur/issues/53) for detailed requirements.
 
 ## Willing to work with the following tech stack
 
