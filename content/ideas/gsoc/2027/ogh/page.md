@@ -1,7 +1,7 @@
 ---
 title: "OGH: Local-first Live Streaming for Mobile and Desktop"
 description: "Extend the existing Android streaming application to Windows and Linux with native capture, scene composition, multistreaming, local recordings and cloud capability integration."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -20,8 +20,6 @@ placeholder: false
 - Advance local live production with scenes, source composition, transitions, audio mixing and a local recording library, with attention to low-end devices.
 - Research and deliver the native [unified chat experience](https://github.com/AOSSIE-Org/Ogh/issues/26) and integrate the shared CSI contract with [Cloud-OGH](https://github.com/everhush/cloud-ogh).
 - Demonstrate real multi-platform streaming and supported cloud features, with reproducible builds, tests and user tutorials.
-
-See the [local and desktop implementation issues](https://github.com/AOSSIE-Org/Ogh/issues) and [cloud integration #25](https://github.com/AOSSIE-Org/Ogh/issues/25) for detailed requirements.
 
 ## Willing to work with the following tech stack
 
