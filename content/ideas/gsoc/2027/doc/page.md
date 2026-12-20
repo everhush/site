@@ -1,7 +1,7 @@
 ---
 title: "DOC: General-purpose Dependency-Oriented Computation"
 description: "Extend DOC with a more natural programming frontend, typed dependency-graph lowering, DOC-authored runtime algorithms, efficient CPU/GPU execution and stronger correctness guarantees."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 tags: [Research]
@@ -22,8 +22,6 @@ tags: [Research]
 - Explore language semantics, correctness proofs, resource guarantees and external-effect recovery.
 - Extend empirical evidence for many-core, accelerator and appropriately qualified distributed execution.
 - Publish reproducible programs, correctness and performance evidence, toolchain demonstrations and developer tutorials.
-
-See the [research and implementation issues](https://github.com/everhush/DOC/issues) for technical boundaries and qualification criteria.
 
 ## Willing to work with the following tech stack
 
