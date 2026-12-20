@@ -75,6 +75,13 @@ export const projects: ProjectType[] = [
     techstack: [],
   },
   {
+    title: "Rein",
+    featured: true,
+    description: "A cross-platform remote desktop tool for Windows and Linux with browser-based screen mirroring, audio, mouse and keyboard control, touch gestures, virtual gamepad, clipboard and file sharing over a local network.",
+    source: "https://github.com/AOSSIE-Org/Rein",
+    techstack: [],
+  },
+  {
     title: "Harbur",
     featured: true,
     description: "A serverless code collaboration workspace for publishing snapshots, tracking issues, reviewing pull requests and controlling access through user-owned Google Drive storage.",
