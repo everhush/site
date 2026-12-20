@@ -30,6 +30,7 @@ export const routes: routesType[] = [
   { name: "Posts", link: "/posts" },
   { name: "Projects", link: "/projects" },
   { name: "Ideas", link: "/ideas" },
+  { name: "AI policy", link: "/ai-policy" },
   { name: "RSS", link: "/rss.xml" },
 ]
 

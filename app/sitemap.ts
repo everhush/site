@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const lastModified = updated && (!previous?.lastModified || new Date(updated) > new Date(previous.lastModified)) ? updated : previous?.lastModified
     routes.set(url, { url, ...(lastModified ? { lastModified } : {}) })
   }
-  for (const route of ["/", "/projects", "/ideas", "/posts"]) add(route)
+  for (const route of ["/", "/projects", "/ideas", "/posts", "/ai-policy"]) add(route)
   for (const idea of getIdeas()) {
     if (idea.placeholder) continue
     for (let i = 1; i <= idea.segments.length; i++) add(contentHref("ideas", idea.segments.slice(0, i)), idea.updated ?? idea.date)

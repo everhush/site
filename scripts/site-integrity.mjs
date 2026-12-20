@@ -12,7 +12,7 @@ const axe = require.resolve("axe-core/axe.min.js")
 const origin = new URL(process.env.TEST_ORIGIN || "http://127.0.0.1:3000").origin
 const out = "test-results/site-integrity"
 mkdirSync(out, { recursive: true })
-const routes = new Set(["/", "/projects", "/ideas", "/posts", "/~offline"])
+const routes = new Set(["/", "/projects", "/ideas", "/posts", "/ai-policy", "/~offline"])
 const docs = new Map()
 const hidden = []
 function walk(section, dir) {
