@@ -59,14 +59,16 @@ assert.equal(new Set(projectSources).size, projectSources.length, "Project links
 for (const source of projectSources) assert.ok(projectsPage.includes(`href="${source}"`), "Missing project GitHub link: " + source)
 assert.ok(!projectsPage.includes(">Placeholder<"), "Project placeholders must not appear")
 const featuredSources = Array.from(config.matchAll(/title: "[^"]+",\s+featured: true,[\s\S]*?source: "(https:\/\/github\.com\/[^"]+)"/g), match => match[1])
-assert.equal(featuredSources.length, 6, "Six featured projects configured")
+assert.deepEqual(featuredSources.slice(0, 6), projectSources.slice(0, 6), "Completed projects are featured first")
+assert.deepEqual(projectSources.slice(0, 6), ["https://github.com/everhush/nixship", "https://github.com/everhush/nixship-android", "https://github.com/AOSSIE-Org/Ogh", "https://github.com/everhush/harbur", "https://github.com/everhush/WebIDE", "https://github.com/everhush/kitsy"], "Completed projects first")
 assert.ok(featuredSources.includes("https://github.com/everhush/WebIDE"), "WebIDE must be featured")
 assert.ok(featuredSources.includes("https://github.com/AOSSIE-Org/Ogh"), "Ogh must be featured")
 assert.ok(home.includes(">Featured Projects<"), "Featured projects section is visible")
 for (const source of featuredSources) assert.ok(home.includes(`href="${source}"`), "Featured project missing: " + source)
+for (const [page, sources] of [[home, featuredSources], [projectsPage, projectSources]]) assert.deepEqual(sources.map(source => page.indexOf(`href="${source}"`)), sources.map(source => page.indexOf(`href="${source}"`)).sort((a,b)=>a-b), "Project order matches catalog")
 for (const page of [home, projectsPage]) {
   assert.ok(page.includes('href="https://harbur.vercel.app/repo/rb/harbur"'), "Harbur deployed instance link")
-  assert.ok(page.includes('href="https://webide-linux.vercel.app"'), "WebIDE deployed instance link")
+  assert.ok(page.includes('href="https://webide.everhush.org"'), "WebIDE deployed instance link")
   assert.ok(!page.includes("Visit ↗"), "Project Visit links must not use diagonal arrows")
 }
 for (const source of projectSources.filter(source => !featuredSources.includes(source))) assert.ok(!home.includes(`href="${source}"`), "Nonfeatured project appears on homepage: " + source)

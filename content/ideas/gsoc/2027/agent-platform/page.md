@@ -1,12 +1,14 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
-description: "Complete a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
+description: "Advance a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
 updated: 2026-12-20
 draft: false
 placeholder: false
 ---
 
 **Project length:** 350 hours (large)
+
+**Difficulty and skills:** Advanced · TypeScript, asynchronous APIs and basic backend testing; Kubernetes experience helpful.
 
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
@@ -40,4 +42,4 @@ TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNa
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595626890760263) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**Prototype submission destination:** [AgentPlatform prototype directory](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [AgentPlatform prototype directory](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the prescribed assessment; start its PR title with `[PROTOTYPE]`.
