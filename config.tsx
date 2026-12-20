@@ -123,11 +123,4 @@ export const projects: ProjectType[] = [
     source: "https://github.com/everhush/cloud-ogh/tree/main",
     techstack: [],
   },
-  {
-    title: "Aunix",
-    featured: true,
-    description: "An experimental Linux distribution installer designed to install systems from an existing Linux environment without a separate installation ISO.",
-    source: "https://github.com/everhush/aunix",
-    techstack: [],
-  },
 ]

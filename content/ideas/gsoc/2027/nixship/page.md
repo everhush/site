@@ -37,4 +37,4 @@ Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680686453268640) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**Prototype submission destination:** [nixship prototype directory](https://github.com/everhush/nixship/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the prescribed assessment; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [nixship prototype directory](https://github.com/everhush/nixship/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype demonstrating as much of the prescribed assessment as feasible; start its PR title with `[PROTOTYPE]`.
