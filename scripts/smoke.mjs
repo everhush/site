@@ -41,6 +41,9 @@ assert.ok(ready, "Production server did not become ready")
 
 const home = await (await get("/")).text()
 assert.ok(home.includes(name))
+assert.ok(home.includes('href="/ai-policy"'), "AI policy is discoverable from the homepage")
+const aiPolicy = await (await get("/ai-policy")).text()
+assert.ok(aiPolicy.includes("AI usage policy") && aiPolicy.includes("Contributor responsibility") && aiPolicy.includes("Privacy, security and licensing"), "Full AI policy is rendered")
 const organizationUrl = config.match(/export const organizationUrl = "([^"]+)"/)?.[1]
 const sourceUrl = config.match(/export const sourceUrl = "([^"]+)"/)?.[1]
 assert.ok(organizationUrl && sourceUrl, "Organization and source URLs must be configured")
@@ -135,13 +138,14 @@ assert.ok(rssBody.includes(`<link>${configuredOrigin}/posts</link>`), "RSS uses 
 const sitemap = await (await get("/sitemap.xml")).text()
 const robots = await (await get("/robots.txt")).text()
 assert.match(robots, /Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/)
-for (const route of ["/", "/projects", "/posts", "/ideas", ...ideaRoutes, ...postRoutes]) {
+for (const route of ["/", "/projects", "/posts", "/ideas", "/ai-policy", ...ideaRoutes, ...postRoutes]) {
   assert.ok(sitemap.includes(route + "</loc>"), "Sitemap route missing " + route)
 }
 assert.ok(!sitemap.includes("organization-devops"), "Draft DevOps ideas must not be indexed")
 for (const slug of ["organization-devops", "organization-devops-github", "organization-devops-integrations", "organization-devops-pr-review"]) await get("/ideas/gsoc/2027/" + slug, 404)
 assert.ok(!sitemap.includes("/~offline"), "Offline route must not be indexed")
 const program = await (await get("/ideas/gsoc/2027")).text()
+assert.ok(program.includes('href="/ai-policy"'), "GSoC portal links the public AI usage policy")
 assert.ok(program.includes("1576086775686893620") && !program.includes("exactly 12-slide") && !program.includes("one-page résumé"), "Proposal guidance must refer to the rules instead of duplicating them")
 assert.ok(program.includes('href="https://discord.com/channels/1576086775686893618/1577000795696799784"') && program.includes('href="https://discord.com/channels/1576086775686893618/1577000797361803398"'), "Program guidance links instructions and guidelines")
 assert.ok(program.includes("Assessment demonstrations are implementation targets") && program.includes("independent work and early completion"), "Program guidance clarifies implementation targets and refers to shared rules")
