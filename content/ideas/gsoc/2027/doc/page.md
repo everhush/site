@@ -2,7 +2,7 @@
 title: "DOC: General-purpose Dependency-Oriented Computation"
 description: "Extend DOC with a more natural programming frontend, typed dependency-graph lowering, DOC-authored runtime algorithms, efficient CPU/GPU execution and stronger correctness guarantees."
 updated: 2026-12-20
-draft: false
+draft: true
 placeholder: false
 tags: [Research]
 ---

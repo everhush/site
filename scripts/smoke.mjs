@@ -149,9 +149,13 @@ await get("/ideas/gsoc/2027/organization-quality-assurance-and-video", 404)
 assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdrawn idea must not be indexed")
 console.log("Production route and metadata smoke checks passed")
 
-const docIdea = await (await get("/ideas/gsoc/2027/doc")).text()
-for (const html of [home, ideasPage, program, docIdea]) {
-  assert.match(html, /<span class="badge badge-outline content-badge">Research<\/span>/, "DOC research tag is rendered")
+const docMetadata = matter(readFileSync("content/ideas/gsoc/2027/doc/page.md", "utf8")).data
+assert.ok(docMetadata.tags.includes("Research"), "DOC retains its Research tag")
+if (!docMetadata.draft) {
+  const docIdea = await (await get("/ideas/gsoc/2027/doc")).text()
+  for (const html of [home, ideasPage, program, docIdea]) {
+    assert.match(html, /<span class="badge badge-outline content-badge">Research<\/span>/, "DOC research tag is rendered")
+  }
 }
 const mentorRows = new Map([
   ["agent-platform", ["| Rituraj | Rituraj |"]],
@@ -166,7 +170,7 @@ for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
   if (!entry.isDirectory()) continue
   const file = path.join(ideaDir, entry.name, "page.md")
   if (!existsSync(file)) continue
-  const source = matter(readFileSync(file, "utf8")).content
+  const { data, content: source } = matter(readFileSync(file, "utf8"))
   assert.equal(source.split("\n").filter(line => line === "## Willing to work with the following tech stack").length, 1, "Tech-stack heading: " + entry.name)
   assert.ok(!source.includes("## Willing to learn the following tech stack"), "Old tech-stack heading: " + entry.name)
   const mentorSection = source.split("## Mentors")[1]?.split("\n## ")[0] ?? ""
@@ -175,6 +179,15 @@ for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
     "| --- | --- |",
     ...(mentorRows.get(entry.name) ?? ["| TODO | TODO |"]),
   ], "Mentor table: " + entry.name)
+  assert.ok(mentorRows.has(entry.name) || data.draft === true, "Ideas without mentors must be drafts: " + entry.name)
+  if (data.draft) {
+    const route = "/ideas/gsoc/2027/" + entry.name
+    await get(route, 404)
+    for (const html of [home, ideasPage, program]) {
+      assert.ok(!html.includes(`href="${route}"`), "Draft idea must not be listed: " + route)
+    }
+    assert.ok(!sitemap.includes(route + "</loc>"), "Draft idea must not be indexed: " + route)
+  }
 }
 const agentIdea = await (await get("/ideas/gsoc/2027/agent-platform")).text()
 assert.ok(agentIdea.includes('href="https://github.com/everhush/AgentPlatform/blob/main/docs/spec.md"'), "Agent idea links to repository-local spec")
