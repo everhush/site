@@ -1,7 +1,7 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
 description: "Extend the Kubernetes-native virtualization service with a management dashboard, advanced VM capabilities and unified APIs for humans and agents, including native Windows and Android demonstrations."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -21,8 +21,6 @@ placeholder: false
 - Qualify advanced virtualization capabilities on eligible hardware, including accelerators and live resource changes.
 - Demonstrate real Windows x86-64 and native Android ARM64 software testing through the APIs, alongside Linux workflows and independent acceptance.
 - Qualify production Kubernetes deployment, including evaluation of the AWS EKS target, and publish reproducible tests, API documentation, product demonstrations and tutorials.
-
-See the [implementation and qualification issues](https://github.com/everhush/vm_interface/issues) for technical requirements.
 
 ## Willing to work with the following tech stack
 
