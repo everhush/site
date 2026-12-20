@@ -149,6 +149,7 @@ assert.ok(program.includes('href="/ai-policy"'), "GSoC portal links the public A
 assert.ok(program.includes("1576086775686893620") && !program.includes("exactly 12-slide") && !program.includes("one-page résumé"), "Proposal guidance must refer to the rules instead of duplicating them")
 assert.ok(program.includes('href="https://discord.com/channels/1576086775686893618/1577000795696799784"') && program.includes('href="https://discord.com/channels/1576086775686893618/1577000797361803398"'), "Program guidance links instructions and guidelines")
 assert.ok(program.includes("Assessment demonstrations are implementation targets") && program.includes("independent work and early completion"), "Program guidance clarifies implementation targets and refers to shared rules")
+assert.ok(program.includes("Extensive outreach and pre-program implementation are preferred, but neither is mandatory.") && program.includes("Applicants are not required to complete the proposed project before GSoC begins."), "Program guidance distinguishes preferred preparation from mandatory evaluation")
 await get("/ideas/gsoc/2027/organization-quality-assurance-and-video", 404)
 assert.ok(!sitemap.includes("organization-quality-assurance-and-video"), "Withdrawn idea must not be indexed")
 console.log("Production route and metadata smoke checks passed")
