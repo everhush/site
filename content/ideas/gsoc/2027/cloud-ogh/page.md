@@ -1,7 +1,7 @@
 ---
 title: "Cloud-OGH: Independent Cloud Service for Streaming Applications"
 description: "Research and build an independently deployable cloud service for local-first streaming applications, with secure authorization, capability discovery and live feature integrations."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -20,8 +20,6 @@ placeholder: false
 - Investigate chat, moderation, automation, analytics, AI-assisted captions, translation, summaries and highlights, VTubing tracking and provider notifications; implement a justified subset.
 - Design the Cloud Services Interface (CSI) and deliver a secure, independently deployable reference provider with account-specific capabilities.
 - Demonstrate real hosted features during a live multistream through the OGH client, with reproducible deployment, integration tests and user tutorials.
-
-See [OGH cloud integration #25](https://github.com/AOSSIE-Org/Ogh/issues/25), [chat #26](https://github.com/AOSSIE-Org/Ogh/issues/26) and the [Cloud-OGH repository](https://github.com/everhush/cloud-ogh) for technical requirements and coordination.
 
 ## Willing to work with the following tech stack
 
