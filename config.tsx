@@ -76,6 +76,7 @@ export const projects: ProjectType[] = [
     title: "Kitsy",
     description: "An offline-capable browser toolbox for files, images, PDFs, media, recording and tasks that processes files locally and offers optional Google Drive integration.",
     source: "https://github.com/everhush/kitsy",
+    href: "https://kitsy.everhush.org",
     techstack: [],
   },
   {
