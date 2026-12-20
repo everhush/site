@@ -2,7 +2,7 @@
 title: "WebIDE: Real Linux development in your browser"
 description: "Improve an open source browser IDE with configurable Linux environments, faster genuine startup, reliable application previews and reproducible real-browser testing."
 updated: 2026-12-20
-draft: false
+draft: true
 placeholder: false
 ---
 
