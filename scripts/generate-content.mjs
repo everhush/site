@@ -23,8 +23,10 @@ function collect(section) {
 
 const ideas = collect("ideas")
 const posts = collect("posts")
+const aiPolicy = readFileSync("AI_POLICY.md", "utf8")
+if (!aiPolicy.trim()) throw new Error("AI usage policy is empty")
 if (!ideas.length) throw new Error("No published ideas found during content generation")
 const siteUrl = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "")
 mkdirSync("lib/generated", { recursive: true })
-writeFileSync("lib/generated/content.json", JSON.stringify({ ideas, posts, siteUrl }) + "\n")
+writeFileSync("lib/generated/content.json", JSON.stringify({ ideas, posts, aiPolicy, siteUrl }) + "\n")
 console.log(`Bundled ${ideas.length} published ideas and ${posts.length} published posts`)
