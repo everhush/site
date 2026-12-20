@@ -1,7 +1,7 @@
 ---
 title: "Nix Ship: Agentic Self-hosting and Application Management Platform"
 description: "Extend an agentic self-hosting and application management platform for Nix workloads, including Android, with intuitive workflows and better natural-language interaction with smaller models."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -20,8 +20,6 @@ placeholder: false
 - Improve natural-language capability discovery, planning, clarification and multistep operations through smaller models while retaining approval-based execution.
 - Evaluate model performance and usability on representative tasks, including feasible on-device inference and compatibility with Nix Ship Android.
 - Demonstrate real workload management on supported devices, with reproducible comparisons, tests, setup guides and user tutorials.
-
-See [the implementation roadmap](https://github.com/everhush/nixship/issues/54) for detailed requirements.
 
 ## Willing to work with the following tech stack
 
