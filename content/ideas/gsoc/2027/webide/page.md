@@ -1,7 +1,7 @@
 ---
 title: "WebIDE: Real Linux development in your browser"
 description: "Improve an open source browser IDE with configurable Linux environments, faster genuine startup, reliable application previews and reproducible real-browser testing."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -22,8 +22,6 @@ Possible directions include:
 - Advance [controlled guest networking](https://github.com/everhush/WebIDE/issues/11), [real-browser conformance](https://github.com/everhush/WebIDE/issues/12) and [reproducible releases](https://github.com/everhush/WebIDE/issues/13).
 - Explore [desktop and mobile feasibility](https://github.com/everhush/WebIDE/issues/14) using the same workspace protocol.
 - Publish reproducible configurations, evidence, deployed demonstrations and user tutorials.
-
-See the [implementation issues](https://github.com/everhush/WebIDE/issues) for technical boundaries and acceptance criteria.
 
 ## Willing to work with the following tech stack
 
