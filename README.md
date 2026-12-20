@@ -4,6 +4,8 @@ Discover Everhush's open source software, contributor resources, project ideas a
 
 [Explore our repositories](https://github.com/everhush) · [Join the community](https://discord.gg/5HkAwUjNR) · [View project ideas](content/ideas/)
 
+[AI usage policy](AI_POLICY.md) · Responsible AI-assisted development and review are encouraged.
+
 ## Explore and contribute
 
 Visit the project catalog to find software that interests you. The ideas section describes proposed contributor work and the posts section contains community updates and technical articles. Ideas associated with external programs are prospective until official acceptance.
