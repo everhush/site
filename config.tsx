@@ -39,7 +39,7 @@ export function About() {
     <div className="space-y-5">
       <p className="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{siteTagline}</p>
       <p className="leading-relaxed text-base-content/85 sm:text-base">
-        Everhush grew out of established open-source collaborations dating back to 2024. Our members include GSoC alumni, friends and contributors from our wider network.
+        Everhush grew out of open-source collaborations dating back to 2024. Our members include GSoC alumni, friends and contributors from our wider network.
       </p>
       <p className="leading-relaxed text-base-content/85 sm:text-base">
         Everhush was formed to bring promising projects and ideas that were previously pursued independently, often without the support or attention they deserved, under one umbrella. We aim to create a shared space where people can discover these projects, collaborate and build on them. We also welcome other projects that could benefit from greater visibility and community support.
