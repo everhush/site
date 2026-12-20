@@ -41,4 +41,4 @@ Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the pr
 
 Test on your own suitable local machine with K3s. No remote or managed cluster is required.
 
-**Prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the prescribed assessment; start its PR title with `[PROTOTYPE]`.
+**Prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype demonstrating as much of the prescribed assessment as feasible; start its PR title with `[PROTOTYPE]`.

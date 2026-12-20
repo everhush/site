@@ -22,7 +22,12 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
     <main className="space-y-8 py-10">
       <BackLink href="/ideas">All ideas</BackLink>
       <h1 className="text-4xl font-bold">{programName(program)} {year}</h1>
-      {program === "gsoc" && year === "2027" && <ProgramGuidance />}
+      {program === "gsoc" && year === "2027" && (
+        <>
+          <p className="text-sm text-base-content/80">Our participation in GSoC 2027 is subject to Google&apos;s acceptance.</p>
+          <ProgramGuidance />
+        </>
+      )}
       <ContentSearch entries={ideas.map(ideaEntry)} prefix={slug} label="ideas" />
     </main>
   )
