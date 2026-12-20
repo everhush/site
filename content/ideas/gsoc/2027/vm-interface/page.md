@@ -8,6 +8,8 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
+**Difficulty and skills:** Advanced · Linux, TypeScript, Kubernetes fundamentals and virtualization.
+
 **[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
 
 ## Description
@@ -20,7 +22,7 @@ placeholder: false
 - Extend VM configuration, resource management, storage, networking, transfers and operational recovery.
 - Qualify advanced virtualization capabilities on eligible hardware, including accelerators and live resource changes.
 - Demonstrate real Windows x86-64 and native Android ARM64 software testing through the APIs, alongside Linux workflows and independent acceptance.
-- Qualify production Kubernetes deployment, including evaluation of the AWS EKS target, and publish reproducible tests, API documentation, product demonstrations and tutorials.
+- Validate on local K3s with real compatible hardware; managed Kubernetes (such as AWS EKS) testing is preferred where feasible, not mandatory, and publish reproducible tests, API documentation, product demonstrations and tutorials.
 
 ## Willing to work with the following tech stack
 
@@ -37,4 +39,6 @@ TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL
 
 Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595608565850123) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
-**Prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+Test on your own suitable local machine with K3s. No remote or managed cluster is required.
+
+**Prototype submission destination:** [vm_interface prototype directory](https://github.com/everhush/vm_interface/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the prescribed assessment; start its PR title with `[PROTOTYPE]`.
