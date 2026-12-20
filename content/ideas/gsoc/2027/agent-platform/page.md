@@ -1,7 +1,7 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
 description: "Complete a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 placeholder: false
 ---
@@ -25,8 +25,6 @@ placeholder: false
 - Qualify the integrated Kubernetes deployment, including identity, isolation, recovery and reliable execution.
 - Demonstrate configurable bots for customer support, product research using the X API, and booking management using an external booking API. An organizational or SME assistant is another possible use case.
 - Publish reproducible tests, a product showcase and user tutorials covering setup, messaging, external APIs and handoffs.
-
-See the [implementation issues](https://github.com/everhush/AgentPlatform/issues) and the living specification for detailed requirements.
 
 ## Willing to work with the following tech stack
 
