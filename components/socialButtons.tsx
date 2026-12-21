@@ -8,14 +8,40 @@ function SocialIcon({ id }: { id: (typeof socials)[number]["id"] }) {
   return <svg {...common} fill="currentColor"><path d="M19.7 5.1a18 18 0 0 0-4.4-1.4l-.6 1.2a16 16 0 0 0-5.4 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.5 9.2.7 13.2 1.1 17.2a18 18 0 0 0 5.4 2.7l1.2-2a12 12 0 0 1-1.8-.9l.4-.3a13.7 13.7 0 0 0 11.4 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.5-3.2-12.1ZM8.3 14.7c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7.4 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>
 }
 
-export default function SocialButtons() {
+async function getDiscordMemberCount(inviteUrl: string | null | undefined): Promise<number | null> {
+  if (!inviteUrl) return null
+
+  try {
+    const inviteCode = new URL(inviteUrl).pathname.split("/").filter(Boolean).pop()
+    if (!inviteCode) return null
+
+    const response = await fetch(
+      `https://discord.com/api/v10/invites/${encodeURIComponent(inviteCode)}?with_counts=true`,
+      { next: { revalidate: 300 }, signal: AbortSignal.timeout(3000) },
+    )
+    if (!response.ok) return null
+
+    const { approximate_member_count: count } = await response.json()
+    return typeof count === "number" && Number.isSafeInteger(count) && count >= 0 ? count : null
+  } catch {
+    return null
+  }
+}
+
+export default async function SocialButtons() {
   const active = socials.filter(social => social.href)
   if (!active.length) return null
+  const discordMemberCount = await getDiscordMemberCount(active.find(social => social.id === "discord")?.href)
   return (
     <div aria-label="Community links" className="flex flex-wrap items-center justify-center gap-3">
       {active.map(social => (
         <a key={social.id} href={social.href!} className="btn btn-outline min-w-28 gap-2 rounded-xl border-base-content/20 hover:border-primary hover:bg-primary/10 hover:text-base-content">
           <SocialIcon id={social.id} />{social.label}
+          {social.id === "discord" && discordMemberCount !== null && (
+            <span className="text-sm font-normal text-base-content/70">
+              · {discordMemberCount.toLocaleString("en-US")} {discordMemberCount === 1 ? "member" : "members"}
+            </span>
+          )}
         </a>
       ))}
     </div>
