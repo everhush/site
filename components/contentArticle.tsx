@@ -10,7 +10,7 @@ export default function ContentArticle({ title, description, date, readtime, ima
   return (
     <main className="mx-auto max-w-3xl space-y-6 py-10">
       <BackLink href={backHref}>{backLabel}</BackLink>
-      {image && <div className="relative aspect-video overflow-hidden rounded-xl"><Image src={image} alt="" fill className="object-contain" sizes="(max-width: 768px) 100vw, 768px" /></div>}
+      {image && <div className="relative aspect-video overflow-hidden rounded-xl"><Image src={image} alt="" fill unoptimized={image.startsWith("https://images.unsplash.com/")} className="object-contain" sizes="(max-width: 768px) 100vw, 768px" /></div>}
       <header className="space-y-3">
         <h1 className="text-4xl font-bold tracking-tight break-words">{title}</h1>
         {!!tags?.length && <div className="flex flex-wrap items-start gap-2">

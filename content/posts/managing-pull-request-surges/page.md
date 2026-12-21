@@ -2,6 +2,8 @@
 title: "An Approach to PR Surges"
 description: "Our experiment with contributor prototypes and a more flexible review process."
 date: "2026-12-21"
+# Photograph: Robert Noreiko on Unsplash (https://unsplash.com/photos/MtNi0mFmTV0)
+image: "https://images.unsplash.com/photo-1718635753137-1cef790cbd44?auto=format&fit=crop&w=1440&h=810&q=80"
 tags:
   - Open Source
   - GSoC
