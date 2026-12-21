@@ -51,6 +51,10 @@ assert.ok(home.includes(`href="${organizationUrl}"`), "Homepage GitHub organizat
 const discordUrl = config.match(/id: "discord", label: "Discord", href: "([^"]+)"/)?.[1]
 assert.ok(discordUrl, "Discord invite configured")
 assert.ok(home.includes(`href="${discordUrl}"`), "Homepage Discord community link")
+const countResponse = await get("/api/discord-count")
+const { memberCount } = await countResponse.json()
+assert.ok(memberCount === null || (Number.isSafeInteger(memberCount) && memberCount >= 0), "Discord count API returns a valid count or null")
+assert.match(countResponse.headers.get("cache-control") ?? "", memberCount === null ? /no-store/ : /max-age=300/, "Discord count API cache policy")
 const projectsPage = await (await get("/projects")).text()
 assert.ok(projectsPage.includes(`href="${sourceUrl}"`), "Projects website source link")
 const projectSources = Array.from(config.matchAll(/^\s+source: "(https:\/\/github\.com\/(?:everhush|AOSSIE-Org)\/[^"]+)",$/gm), match => match[1])
