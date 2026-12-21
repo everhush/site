@@ -2,7 +2,7 @@
 title: "Cloud-OGH: Independent Cloud Service for Streaming Applications"
 description: "Research and build an independently deployable cloud service for local-first streaming applications, with secure authorization, capability discovery and live feature integrations."
 updated: 2026-12-20
-draft: false
+draft: true
 placeholder: false
 ---
 
