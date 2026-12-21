@@ -93,7 +93,7 @@ try {
   assert.ok(brand && logo && brand.y >= logo.y + logo.height - 1, "Name should be below logo")
   const socialLinks = page.locator('[aria-label="Community links"] a')
   const github = await socialLinks.getByText("GitHub", { exact: true }).boundingBox()
-  const discord = await socialLinks.getByText("Discord", { exact: true }).boundingBox()
+  const discord = await socialLinks.filter({ hasText: /^Discord(?:\s*·\s*[\d,]+\s+members?)?$/ }).boundingBox()
   const hero = await page.locator(".hero-panel").boundingBox()
   assert.ok(github && discord && hero, "Both community links render")
   assert.ok(discord.x >= github.x + github.width && Math.abs(discord.y - github.y) < 2, "Discord should be beside GitHub")
