@@ -8,7 +8,7 @@ tags:
   - Contributions
 ---
 
-Around programs like Google Summer of Code (GSoC), several contributors might pick up the same issue, each with a different idea of how to solve it. If everyone opens a series of pull requests (PRs), the review queue can grow quite quickly. We wanted to find a way to deal with **PR bombing** without discouraging people from contributing or expecting mentors to be available all the time.
+Around programs like Google Summer of Code (GSoC), several contributors might pick up the same issue, each with a different idea of how to solve it. If everyone opens a series of pull requests (PRs), the review queue can grow quite quickly. We wanted to handle that volume of PRs without discouraging people from contributing or expecting mentors to be available all the time.
 
 At Everhush, we've been experimenting with a separate branch for prototypes. Each contributor works in a directory named after their GitHub username. Their PRs to this branch are automatically merged if they pass a set of predefined checks, including a check that their changes are confined to their own directory. This keeps a record of each submission without leaving every eligible PR open until someone has time to review it.
 
