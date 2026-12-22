@@ -10,8 +10,6 @@ tags:
 image: "https://images.unsplash.com/photo-1554306274-f23873d9a26c?auto=format&fit=crop&w=1440&h=810&q=80"
 ---
 
-*By Rituraj Basak. Originally published on [my personal blog](https://riturajbasak.vercel.app/posts/composition-over-inheritance) and revised for Everhush.*
-
 When I first started thinking about how classes should relate to one another, inheritance felt like the natural choice. A dog is a mammal, a poodle is a dog, and so on. Why not organize the code the same way?
 
 The problem starts when we use the same hierarchy to decide where all of an object's behavior should live. The way things are classified in the real world isn't necessarily the most useful way to organize the things they do.
@@ -28,7 +26,7 @@ flowchart TD
     C --> D[Poodle]
 ```
 
-Here, the arrows go from a base class to its derived class. A poodle inherits behavior from every class above it. That's convenient when the shared behavior really belongs in those classes.
+Here, the arrows go from a base class to its derived class. A poodle can inherit behavior from the classes above it, unless it overrides that behavior. That's convenient when the shared behavior really belongs in those classes.
 
 But imagine we add a method for feeding animals. The subclasses start overriding it for different diets, and some depend on details of the original implementation. A change to feeding in the base class might now have consequences in places we weren't expecting.
 
