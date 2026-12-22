@@ -46,6 +46,6 @@ All of this happens outside the primary branch, without affecting the main codeb
 
 An automatic merge into the prototype branch is **not an approval of the implementation**. Whatever makes its way into the primary branch still needs to go through the normal review process.
 
-The idea grew out of discussions about prototypes with Bruno from AOSSIE. Some of the prototypes from contributors can be seen in our [Agent Platform repository](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE).
+The idea grew out of discussions about prototypes with Dr. Bruno Woltzenlogel Paleo from [AOSSIE](https://aossie.org/). Some of the prototypes from contributors can be seen in our [Agent Platform repository](https://github.com/everhush/AgentPlatform/tree/prototype-gsoc-2027/PROTOTYPE).
 
 We're still trying this out and hope it might be useful to other open-source communities dealing with a surge in contributions, particularly around GSoC.
