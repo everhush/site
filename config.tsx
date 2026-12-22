@@ -68,7 +68,7 @@ export const projects: ProjectType[] = [
     title: "Ogh",
     featured: true,
     description: "A local-first Android broadcasting app for camera and screen capture with audio and simultaneous RTMP or RTMPS streams, including YouTube and Twitch integration.",
-    source: "https://github.com/AOSSIE-Org/Ogh",
+    source: "https://github.com/everhush/Ogh",
     techstack: [],
   },
   {
