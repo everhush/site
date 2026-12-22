@@ -19,7 +19,9 @@ We wanted to handle that volume without discouraging people from contributing or
 
 At Everhush, we've been experimenting with a separate branch for prototypes. Each contributor works in a directory named after their GitHub username. Their PRs to this branch are automatically merged if they pass a set of predefined checks, including a check that their changes are confined to their own directory.
 
-This keeps a record of each eligible submission without leaving it open until someone has time to review it.
+Contributors can still develop in their own forks, but we didn't want their work to remain there until a particular implementation was chosen. Merging eligible submissions into a shared branch keeps a record of their work in the project's own history without leaving PRs open until someone has time to review them.
+
+Even if a prototype never makes it into the primary branch, the contribution remains part of the project and can be found and revisited by others.
 
 ```mermaid
 flowchart TD
