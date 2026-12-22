@@ -61,10 +61,10 @@ html { scroll-padding-bottom: 6rem; }
 .mermaid-diagram { overflow-x: auto; max-width: 100%; }
 .mermaid-diagram:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .mermaid-graphic > svg { display: block; width: 100%; height: auto; }
-/* Keep compact blog illustrations at their natural size. Larger diagrams
-   on other content pages retain the existing scrollable layout. */
+/* Keep compact blog illustrations at their natural size. Wide illustrations
+   may scroll within the card rather than shrinking labels below readability. */
 .mermaid-diagram:not(.blog-article *) .mermaid-graphic > svg { min-width: 56rem; max-width: none !important; }
-.blog-article .mermaid-graphic > svg { min-width: 0; margin-inline: auto; height: auto; }
+.blog-article .mermaid-graphic > svg { min-width: var(--diagram-min-readable-width, 0px); margin-inline: auto; height: auto; }
 .blog-article .mermaid-diagram { margin-block: 1.75rem; }
 
 /* Tags may wrap onto another row; their borders must enclose the entire label. */

@@ -24,10 +24,10 @@ This keeps a record of each eligible submission without leaving it open until so
 ```mermaid
 flowchart TD
     accTitle: How prototype submissions are handled
-    P[Contributor submits PR] --> C{Predefined checks pass?}
-    C -->|Yes| I[Merge into contributor's prototype directory]
-    C -->|No| N[No automatic merge]
-    I --> R[Mentor reviews the prototype]
+    P[Contributor submits PR] --> C[Predefined checks]
+    C -->|Pass| I[Merge into own directory]
+    C -->|Fail| N[No automatic merge]
+    I --> R[Mentor reviews when available]
 ```
 
 Instead of going through several individual PRs from each contributor, mentors can look at their approach as a whole and give feedback when they have time. The review becomes asynchronous, and contributors can keep building, experimenting with features or improving earlier submissions without waiting for approval at each step.
