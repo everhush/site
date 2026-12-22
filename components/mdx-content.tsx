@@ -27,6 +27,10 @@ function MermaidDiagram({ source }: { source: string }) {
       template.innerHTML = svg
       const image = template.content.querySelector("svg")
       if (!image) throw new Error("Mermaid did not return an SVG")
+      const naturalWidth = image.viewBox.baseVal.width
+      if (Number.isFinite(naturalWidth) && naturalWidth > 0) {
+        image.style.setProperty("--diagram-min-readable-width", `${Math.ceil(naturalWidth * 0.8)}px`)
+      }
       if (!image.hasAttribute("aria-label") && !image.hasAttribute("aria-labelledby")) {
         image.setAttribute("aria-label", "Architecture flowchart")
       }

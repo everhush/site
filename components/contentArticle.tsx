@@ -3,9 +3,9 @@ import BackLink from "./backLink"
 import MDXContent from "./mdx-content"
 import { formatDate } from "@/lib/utils"
 
-export default function ContentArticle({ title, description, date, readtime, image, placeholder, tags, content, backHref, backLabel }: {
+export default function ContentArticle({ title, description, date, readtime, image, placeholder, tags, content, backHref, backLabel, blog = false }: {
   title: string; description?: string; date?: string; readtime?: number; image?: string; placeholder?: boolean; tags?: string[];
-  content: string; backHref: string; backLabel: string;
+  content: string; backHref: string; backLabel: string; blog?: boolean;
 }) {
   return (
     <main className="mx-auto max-w-3xl space-y-6 py-10">
@@ -20,7 +20,7 @@ export default function ContentArticle({ title, description, date, readtime, ima
         {description && <p>{description}</p>}
         {(date || readtime !== undefined) && <p className="text-sm text-base-content/70">{[date && formatDate(date), readtime !== undefined && readtime + " min read"].filter(Boolean).join(" · ")}</p>}
       </header>
-      <article className="prose max-w-none border-t border-base-content/15 pt-6"><MDXContent source={content} /></article>
+      <article className={`prose max-w-none border-t border-base-content/15 pt-6${blog ? " blog-article sm:prose-lg" : ""}`}><MDXContent source={content} /></article>
     </main>
   )
 }
