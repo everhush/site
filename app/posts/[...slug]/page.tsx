@@ -41,7 +41,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const parent = slug.slice(0, -1)
   if (post) return (
     <>
-      <ContentArticle {...post.metadata} title={post.metadata.title ?? slug.at(-1) ?? joined} content={post.content}
+      <ContentArticle blog {...post.metadata} title={post.metadata.title ?? slug.at(-1) ?? joined} content={post.content}
         backHref={parent.length ? contentHref("posts", parent) : "/posts"} backLabel={parent.length ? folderLabel(parent.at(-1)!) : "All posts"} />
       {!!related.length && <section className="mx-auto max-w-3xl space-y-6 pb-10"><h2 className="text-2xl font-semibold">In this series</h2><ContentSearch entries={related.map(postEntry)} prefix={slug} label="posts" columns={1} /></section>}
     </>
