@@ -12,7 +12,7 @@ tags:
 image: "https://images.unsplash.com/photo-1772096167496-a5970fcd9ae8?auto=format&fit=crop&w=1440&h=810&q=80"
 ---
 
-*By Rituraj Basak. Originally published on my personal blog on October 30, 2024, and revised for Everhush.*
+*By Rituraj Basak. Originally published on [my personal blog](https://riturajbasak.vercel.app/posts/only-design-principle) and revised for Everhush.*
 
 There are a lot of principles that tell us how to design software. SOLID, DRY, KISS, and quite a few others. Most of them offer something useful, but I keep coming back to two ideas that seem to explain a large part of what they're trying to achieve: **independence and composition**.
 
@@ -70,12 +70,13 @@ flowchart TD
     accTitle: A modular monolith and separately deployed services
     subgraph M[Modular monolith]
       direction LR
-      U[Users] --> C[Content]
+      U[Users] -->|Call| C[Content]
     end
     subgraph S[Separate services]
       direction LR
-      US[User service] -->|API| CS[Content service]
+      US[Users] -->|API| CS[Content]
     end
+    M ~~~ S
 ```
 
 In a monolith, we might interact through a function call. In a distributed system, the interaction may go through an API or a message. The latter lets teams deploy services separately, but it also means accounting for network failures, latency and consistency.

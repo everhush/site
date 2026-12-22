@@ -12,7 +12,7 @@ tags:
 image: "https://images.unsplash.com/photo-1639322537231-2f206e06af84?auto=format&fit=crop&w=1440&h=810&q=80"
 ---
 
-*By Rituraj Basak. Originally published on my personal blog on November 20, 2026, and revised for Everhush.*
+*By Rituraj Basak. Originally published on [my personal blog](https://riturajbasak.vercel.app/posts/goose-rust-and-the-cost-of-memory-safety) and revised for Everhush.*
 
 I've been thinking about what I would want from a programming language if I could use it for almost everything. A native desktop application, an Android or iOS app, a backend service, maybe even WebAssembly. Ideally, most of the code would stay in one language, including the parts that talk to operating-system APIs.
 
@@ -66,14 +66,15 @@ flowchart TD
     accTitle: Separate string allocations compared with inline string data
     subgraph R[Rust Vec of String]
       direction TB
-      V["A header, B header, C header"]
-      V --> A[String A bytes]
-      V --> B[String B bytes]
-      V --> C[String C bytes]
+      V["A, B, C headers"]
+      V --> A[A bytes]
+      V --> B[B bytes]
+      V --> C[C bytes]
     end
     subgraph G[Goose inline layout]
       I["A len + bytes, B len + bytes, C len + bytes"]
     end
+    R ~~~ G
 ```
 
 *Conceptual layouts, not exact byte representations.*

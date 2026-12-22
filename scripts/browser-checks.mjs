@@ -212,6 +212,25 @@ try {
     await mobile.waitForFunction(() => document.documentElement.dataset.theme === "cupcake")
     await noOverflow(mobile, "Mobile Cupcake " + width)
     await audit(mobile, "mobile-" + width + "-cupcake")
+    // Blog illustrations should remain readable without widening the page.
+    for (const [slug, expected] of [
+      ["managing-pull-request-surges", 1],
+      ["composition-over-inheritance", 2],
+      ["only-design-principle", 3],
+      ["goose-rust-and-the-cost-of-memory-safety", 2],
+    ]) {
+      const response = await mobile.goto(origin + "/posts/" + slug)
+      assert.equal(response.status(), 200, slug)
+      const diagrams = mobile.locator("article .mermaid-diagram")
+      assert.equal(await diagrams.count(), expected, slug + " diagrams")
+      await mobile.waitForFunction(count => document.querySelectorAll('article [data-mermaid-state="ready"]').length === count, expected)
+      await noOverflow(mobile, slug + " mobile " + width)
+      const sizes = await diagrams.locator("svg").evaluateAll(images => images.map(svg => ({
+        natural: svg.viewBox.baseVal.width,
+        actual: svg.getBoundingClientRect().width,
+      })))
+      for (const size of sizes) assert.ok(size.natural > 0 && size.actual / size.natural >= 0.79, slug + " diagram labels should not be shrunk excessively")
+    }
     await context.close()
   }
 } finally {

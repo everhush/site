@@ -10,7 +10,7 @@ tags:
 image: "https://images.unsplash.com/photo-1554306274-f23873d9a26c?auto=format&fit=crop&w=1440&h=810&q=80"
 ---
 
-*By Rituraj Basak. Originally published on my personal blog on October 19, 2024, and revised for Everhush.*
+*By Rituraj Basak. Originally published on [my personal blog](https://riturajbasak.vercel.app/posts/composition-over-inheritance) and revised for Everhush.*
 
 When I first started thinking about how classes should relate to one another, inheritance felt like the natural choice. A dog is a mammal, a poodle is a dog, and so on. Why not organize the code the same way?
 
@@ -45,8 +45,8 @@ flowchart TD
     accTitle: A dog composed of independently replaceable behaviors
     D[Dog] --> F[Feeding behavior]
     D --> M[Movement behavior]
-    F -. Possible implementation .-> S[Regular diet]
-    F -. Possible implementation .-> T[Special diet]
+    F -.-> S[Regular diet]
+    F -.-> T[Special diet]
 ```
 
 Think of it like assembling something with LEGO. We can select pieces that fit together without needing a new kind of brick for every possible combination.
