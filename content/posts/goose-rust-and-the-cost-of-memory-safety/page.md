@@ -12,8 +12,6 @@ tags:
 image: "https://images.unsplash.com/photo-1639322537231-2f206e06af84?auto=format&fit=crop&w=1440&h=810&q=80"
 ---
 
-*By Rituraj Basak. Originally published on [my personal blog](https://riturajbasak.vercel.app/posts/goose-rust-and-the-cost-of-memory-safety) and revised for Everhush.*
-
 I've been thinking about what I would want from a programming language if I could use it for almost everything. A native desktop application, an Android or iOS app, a backend service, maybe even WebAssembly. Ideally, most of the code would stay in one language, including the parts that talk to operating-system APIs.
 
 But the more interesting question turned out to be about memory.
@@ -24,7 +22,7 @@ Rust gets remarkably close. Then I came across [Goose](https://aardappel.github.
 
 ## Rust already manages memory automatically
 
-There's a common misunderstanding that a language without garbage collection must make you call `malloc` and `free`. In ordinary safe Rust, values have owners. When an owner goes out of scope, Rust drops its value. A `String` or `Vec` can allocate on the heap, and that allocation is released automatically when the owner is dropped.
+There's a common misunderstanding that a language without garbage collection must make you call `malloc` and `free`. In ordinary safe Rust, values have owners. When an owned value goes out of scope without being moved elsewhere, Rust normally drops it. A `String` or `Vec` can allocate on the heap, and that allocation is released automatically when the owner is dropped.
 
 Rust doesn't use reference counting by default, either. `Rc` and `Arc` are tools you opt into when shared ownership makes sense.
 
@@ -144,7 +142,7 @@ But [Kotlin/Native uses a tracing garbage collector](https://kotlinlang.org/docs
 
 Compiling to native machine code doesn't guarantee that a language is convenient for writing native applications. Android, Apple's frameworks and Windows expose very different APIs.
 
-Goose supports C interoperability and compiles through C. Its documentation also notes that callbacks and variadic C functions can require adapters. Calling into a native library is different from having complete, ergonomic bindings to all of a platform's services.
+Goose supports C interoperability, with a C-emitting build backend and an in-process TinyCC backend. Its documentation also notes that callbacks and variadic C functions can require adapters. Calling into a native library is different from having complete, ergonomic bindings to all of a platform's services.
 
 Rust has a much broader collection of native bindings and frameworks, but mobile UI integration or particular platform services can still require some platform-specific code.
 

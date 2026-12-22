@@ -216,13 +216,16 @@ try {
     for (const [slug, expected] of [
       ["managing-pull-request-surges", 1],
       ["composition-over-inheritance", 2],
-      ["only-design-principle", 3],
+      ["only-design-principle", 2],
       ["goose-rust-and-the-cost-of-memory-safety", 2],
     ]) {
       const response = await mobile.goto(origin + "/posts/" + slug)
       assert.equal(response.status(), 200, slug)
       const diagrams = mobile.locator("article .mermaid-diagram")
       assert.equal(await diagrams.count(), expected, slug + " diagrams")
+      if (slug === "only-design-principle") {
+        assert.equal(await mobile.getByRole("img", { name: /Clean Architecture concentric layers/ }).count(), 1, "Clean Architecture illustration is present")
+      }
       await mobile.waitForFunction(count => document.querySelectorAll('article [data-mermaid-state="ready"]').length === count, expected)
       await noOverflow(mobile, slug + " mobile " + width)
       const sizes = await diagrams.locator("svg").evaluateAll(images => images.map(svg => ({

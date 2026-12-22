@@ -80,6 +80,7 @@ try {
           headings: Array.from(document.querySelectorAll("main h1, main article.prose :is(h1,h2,h3,h4,h5,h6)"), el => ({ text: el.textContent.trim(), id: el.id, tag: el.tagName })),
           links: Array.from(document.querySelectorAll("a[href]"), el => ({ href: el.href, raw: el.getAttribute("href"), text: el.textContent.trim(), label: el.getAttribute("aria-label") })),
           articleLinks: Array.from(document.querySelectorAll("article.prose a[href]"), el => el.href),
+          articleImages: Array.from(document.querySelectorAll("article.prose img[src]"), el => el.src),
           main: document.querySelectorAll("main").length,
           nav: document.querySelectorAll('nav[aria-label="Main navigation"]').length,
           scrollWidth: document.documentElement.scrollWidth,
@@ -118,8 +119,10 @@ try {
         }
         if (doc.title && !info.headings.some(h => h.tag === "H1" && h.text === doc.title)) error(current, "Incorrect Markdown title")
         for (const h of info.headings.filter(h => h.tag !== "H1")) if (!h.id || !ids.has(h.id)) error(current, "Missing Markdown heading ID: " + h.text)
-        const expectedLinks = [...doc.content.matchAll(/\[[^\]\n]+\]\((https?:\/\/[^\s)]+|#[^\s)]+|\/[^\s)]+)\)/g)].map(m => new URL(m[1], origin + route).href)
+        const expectedLinks = [...doc.content.matchAll(/(?<!!)\[[^\]\n]+\]\((https?:\/\/[^\s)]+|#[^\s)]+|\/[^\s)]+)\)/g)].map(m => new URL(m[1], origin + route).href)
         for (const link of expectedLinks) if (!info.articleLinks.includes(link)) error(current, "Markdown hyperlink missing: " + link)
+        const expectedImages = [...doc.content.matchAll(/!\[[^\]\n]*\]\((https?:\/\/[^\s)]+|\/[^\s)]+)\)/g)].map(m => new URL(m[1], origin + route).href)
+        for (const image of expectedImages) if (!info.articleImages.includes(image)) error(current, "Markdown image missing: " + image)
         if (!info.headings.some(h => h.tag === "H2") && route.startsWith("/ideas/")) error(current, "Missing rendered idea sections")
       }
       for (const link of info.links) {

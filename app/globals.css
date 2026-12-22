@@ -66,6 +66,7 @@ html { scroll-padding-bottom: 6rem; }
 .mermaid-diagram:not(.blog-article *) .mermaid-graphic > svg { min-width: 56rem; max-width: none !important; }
 .blog-article .mermaid-graphic > svg { min-width: var(--diagram-min-readable-width, 0px); margin-inline: auto; height: auto; }
 .blog-article .mermaid-diagram { margin-block: 1.75rem; }
+.blog-article img { display: block; width: auto; max-width: min(100%, 34rem); height: auto; margin-inline: auto; border-radius: 0.5rem; }
 
 /* Tags may wrap onto another row; their borders must enclose the entire label. */
 .content-badge {
