@@ -144,7 +144,7 @@ Compiling to native machine code doesn't guarantee that a language is convenient
 
 Goose supports C interoperability, with a C-emitting build backend and an in-process TinyCC backend. Its documentation also notes that callbacks and variadic C functions can require adapters. Calling into a native library is different from having complete, ergonomic bindings to all of a platform's services.
 
-Rust has a much broader collection of native bindings and frameworks, but mobile UI integration or particular platform services can still require some platform-specific code.
+Rust has a much broader collection of native bindings and frameworks. [Dioxus](https://github.com/DioxusLabs/dioxus), for instance, lets you share Rust UI and application code across desktop, mobile and the web. It typically uses WebViews for desktop and mobile, with experimental alternatives for native rendering. Particular platform services can still require some platform-specific code.
 
 I would aim for most application code to stay in one language, rather than expect to eliminate every cross-language boundary.
 
