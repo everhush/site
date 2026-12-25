@@ -171,10 +171,10 @@ if (!docMetadata.draft) {
 const mentorRows = new Map([
   ["agent-platform", ["| Rohith | Pinjinx |", "| Rituraj | Rituraj |"]],
   ["cloud-ogh", ["| Rohith | Pinjinx |"]],
-  ["harbur", ["| Anand | sinchan |"]],
+  ["harbur", ["| Anand | sinchan |", "| Rituraj | Rituraj |"]],
   ["nixship", ["| Anand | sinchan |"]],
-  ["ogh", ["| Rituraj | Rituraj |", "| Rohith | Pinjinx |"]],
-  ["vm-interface", ["| Rituraj | Rituraj |", "| Rohith | Pinjinx |"]],
+  ["ogh", ["| Anand | sinchan |", "| Rituraj | Rituraj |"]],
+  ["vm-interface", ["| Rohith | Pinjinx |", "| Rituraj | Rituraj |"]],
 ])
 const ideaDir = "content/ideas/gsoc/2027"
 for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
