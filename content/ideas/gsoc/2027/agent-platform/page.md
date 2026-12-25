@@ -1,7 +1,7 @@
 ---
 title: "Agent Platform: Reusable Chatbots for Projects and Communities"
 description: "Advance a shared platform for configurable chat agents across web and messaging channels, with persistent context, provider handoffs, scheduled workflows and authorized external API operations."
-updated: 2026-12-20
+updated: 2026-12-25
 draft: false
 placeholder: false
 ---
@@ -36,6 +36,7 @@ TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNa
 
 | Name | Discord |
 | --- | --- |
+| Rohith | Pinjinx |
 | Rituraj | Rituraj |
 
 ## Pre-evaluation

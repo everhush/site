@@ -1,7 +1,7 @@
 ---
 title: "OGH: Local-first Live Streaming for Mobile and Desktop"
 description: "Extend the existing Android streaming application to Windows and Linux with native capture, scene composition, multistreaming, local recordings and cloud capability integration."
-updated: 2026-12-20
+updated: 2026-12-25
 draft: false
 placeholder: false
 ---
@@ -31,8 +31,8 @@ Kotlin, Compose Multiplatform, Android, native media capture and encoding, RTMP/
 
 | Name | Discord |
 | --- | --- |
+| Anand | sinchan |
 | Rituraj | Rituraj |
-| Rohith | Pinjinx |
 
 ## Pre-evaluation
 
