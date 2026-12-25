@@ -169,7 +169,7 @@ if (!docMetadata.draft) {
   }
 }
 const mentorRows = new Map([
-  ["agent-platform", ["| Rituraj | Rituraj |"]],
+  ["agent-platform", ["| Rohith | Pinjinx |", "| Rituraj | Rituraj |"]],
   ["cloud-ogh", ["| Rohith | Pinjinx |"]],
   ["harbur", ["| Anand | sinchan |"]],
   ["nixship", ["| Anand | sinchan |"]],
