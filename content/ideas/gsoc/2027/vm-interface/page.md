@@ -1,7 +1,7 @@
 ---
 title: "VM Interface: Create, Manage and Operate Virtual Machines"
 description: "Extend the Kubernetes-native virtualization service with a management dashboard, advanced VM capabilities and unified APIs for humans and agents, including native Windows and Android demonstrations."
-updated: 2026-12-20
+updated: 2026-12-25
 draft: false
 placeholder: false
 ---
@@ -32,8 +32,8 @@ TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL
 
 | Name | Discord |
 | --- | --- |
-| Rituraj | Rituraj |
 | Rohith | Pinjinx |
+| Rituraj | Rituraj |
 
 ## Pre-evaluation
 
