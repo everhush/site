@@ -1,7 +1,7 @@
 ---
 title: "Harbur: Production-Grade Collaboration and CI/CD"
 description: "Extend snapshot-based code collaboration with user-owned storage, stateless architecture, hosted or self-hosted CI/CD integration, workflow logs, artifacts and releases."
-updated: 2026-12-20
+updated: 2026-12-25
 draft: false
 placeholder: false
 ---
@@ -33,6 +33,7 @@ TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 | Name | Discord |
 | --- | --- |
 | Anand | sinchan |
+| Rituraj | Rituraj |
 
 ## Pre-evaluation
 
