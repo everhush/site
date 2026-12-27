@@ -65,7 +65,7 @@ for (const source of projectSources) assert.ok(projectsPage.includes(`href="${so
 assert.ok(!projectsPage.includes(">Placeholder<"), "Project placeholders must not appear")
 const featuredSources = Array.from(config.matchAll(/title: "[^"]+",\s+featured: true,[\s\S]*?source: "(https:\/\/github\.com\/[^"]+)"/g), match => match[1])
 assert.deepEqual(featuredSources, projectSources.slice(0, 6), "Homepage shows exactly the first six projects")
-assert.deepEqual(projectSources.slice(0, 7), ["https://github.com/everhush/nixship", "https://github.com/everhush/nixship-android", "https://github.com/everhush/Ogh", "https://github.com/AOSSIE-Org/Rein", "https://github.com/everhush/harbur", "https://github.com/everhush/WebIDE", "https://github.com/everhush/kitsy"], "Completed projects first")
+assert.deepEqual(projectSources.slice(0, 7), ["https://github.com/everhush/Ogh", "https://github.com/AOSSIE-Org/Rein", "https://github.com/everhush/nixship", "https://github.com/everhush/nixship-android", "https://github.com/everhush/harbur", "https://github.com/everhush/WebIDE", "https://github.com/everhush/kitsy"], "Completed projects first")
 assert.ok(featuredSources.includes("https://github.com/everhush/WebIDE"), "WebIDE must be featured")
 assert.ok(featuredSources.includes("https://github.com/everhush/Ogh"), "Ogh must be featured")
 assert.ok(featuredSources.includes("https://github.com/AOSSIE-Org/Rein"), "Rein must be featured")
