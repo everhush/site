@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Only Design Principle to Rule Them All"
 description: "A way of looking at familiar software design principles through independence and composition."
 date: "2024-10-30"

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Goose, Rust, and the Cost of Memory Safety"
 description: "Can we get memory safety without a garbage collector, reference counting, or Rust's borrow checker? A closer look at the trade-offs."
 date: "2026-11-20"
