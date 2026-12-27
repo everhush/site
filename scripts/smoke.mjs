@@ -15,14 +15,14 @@ try {
   if (error.status !== 1) throw error
 }
 
-function pages(dir) {
+function pages(dir, includeDrafts = false) {
   if (!existsSync(dir)) return []
   return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const file = path.join(dir, entry.name)
-    if (entry.isDirectory()) return pages(file)
+    if (entry.isDirectory()) return pages(file, includeDrafts)
     if (entry.name !== "page.md") return []
     const { data } = matter(readFileSync(file, "utf8"))
-    return data.draft ? [] : [file]
+    return data.draft && !includeDrafts ? [] : [file]
   })
 }
 
@@ -41,6 +41,7 @@ assert.ok(ready, "Production server did not become ready")
 
 const home = await (await get("/")).text()
 assert.ok(home.includes(name))
+assert.ok(!home.includes("dating back to 2024"), "Homepage must not include the removed origin date")
 assert.ok(home.includes('href="/ai-policy"'), "AI policy is discoverable from the homepage")
 const aiPolicy = await (await get("/ai-policy")).text()
 assert.ok(aiPolicy.includes("AI usage policy") && aiPolicy.includes("Contributor responsibility") && aiPolicy.includes("Privacy, security and licensing"), "Full AI policy is rendered")
@@ -147,6 +148,18 @@ const robots = await (await get("/robots.txt")).text()
 assert.match(robots, /Sitemap: https?:\/\/[^\s]+\/sitemap\.xml/)
 for (const route of ["/", "/projects", "/posts", "/ideas", "/ai-policy", ...ideaRoutes, ...postRoutes]) {
   assert.ok(sitemap.includes(route + "</loc>"), "Sitemap route missing " + route)
+}
+const postsPage = await (await get("/posts")).text()
+for (const file of pages("content/posts", true)) {
+  const { data } = matter(readFileSync(file, "utf8"))
+  if (data.draft !== true) continue
+  const route = "/posts/" + path.relative("content/posts", path.dirname(file)).split(path.sep).map(encodeURIComponent).join("/")
+  if (!postRoutes.has(route)) await get(route, 404)
+  for (const html of [home, postsPage]) {
+    assert.ok(!html.includes(`href="${route}"`), "Draft post must not be listed: " + route)
+  }
+  if (!postRoutes.has(route)) assert.ok(!sitemap.includes(route + "</loc>"), "Draft post must not be indexed: " + route)
+  assert.ok(!rssBody.includes(route + "</link>"), "Draft post must not be syndicated: " + route)
 }
 assert.ok(!sitemap.includes("organization-devops"), "Draft DevOps ideas must not be indexed")
 for (const slug of ["organization-devops", "organization-devops-github", "organization-devops-integrations", "organization-devops-pr-review"]) await get("/ideas/gsoc/2027/" + slug, 404)

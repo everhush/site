@@ -219,7 +219,12 @@ try {
       ["only-design-principle", 2],
       ["goose-rust-and-the-cost-of-memory-safety", 2],
     ]) {
+      const { data } = matter(readFileSync(path.join("content/posts", slug, "page.md"), "utf8"))
       const response = await mobile.goto(origin + "/posts/" + slug)
+      if (data.draft === true) {
+        assert.equal(response.status(), 404, "Draft post must not be publicly accessible: " + slug)
+        continue
+      }
       assert.equal(response.status(), 200, slug)
       const diagrams = mobile.locator("article .mermaid-diagram")
       assert.equal(await diagrams.count(), expected, slug + " diagrams")
