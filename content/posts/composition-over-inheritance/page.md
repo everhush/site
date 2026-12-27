@@ -1,5 +1,4 @@
 ---
-draft: true
 title: "Why Composition Over Inheritance?"
 description: "Why I prefer composing behavior to building deep class hierarchies."
 date: "2024-10-19"

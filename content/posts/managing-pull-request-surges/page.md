@@ -1,5 +1,4 @@
 ---
-draft: true
 title: "An Approach to PR Surges"
 description: "Our experiment with contributor prototypes and a more flexible review process."
 date: "2026-12-21"
