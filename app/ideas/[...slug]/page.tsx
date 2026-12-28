@@ -16,18 +16,16 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
   if (name) {
     const idea = ideas.find(item => item.slug === name)
     if (!idea) notFound()
-    return <ContentArticle title={idea.title} placeholder={idea.placeholder} tags={idea.tags} content={idea.content} backHref={"/ideas/" + program + "/" + year} backLabel={programName(program) + " " + year} />
+    return <ContentArticle title={idea.title} placeholder={idea.placeholder} tags={idea.tags} content={idea.content} backHref={"/ideas/" + program + "/" + year} backLabel={programName(program) + " " + year} guidance={program === "gsoc" ? <ProgramGuidance /> : undefined} />
   }
   return (
     <main className="space-y-8 py-10">
       <BackLink href="/ideas">All ideas</BackLink>
       <h1 className="text-4xl font-bold">{programName(program)} {year}</h1>
       {program === "gsoc" && year === "2027" && (
-        <>
-          <p className="text-sm text-base-content/80">Our participation in GSoC 2027 is subject to Google&apos;s acceptance.</p>
-          <ProgramGuidance />
-        </>
+        <p className="text-sm text-base-content/80">Our participation in GSoC 2027 is subject to Google&apos;s acceptance.</p>
       )}
+      {program === "gsoc" && <ProgramGuidance />}
       <ContentSearch entries={ideas.map(ideaEntry)} prefix={slug} label="ideas" />
     </main>
   )

@@ -72,7 +72,7 @@ for (const source of projectSources) assert.ok(projectsPage.includes(`href="${so
 assert.ok(!projectsPage.includes(">Placeholder<"), "Project placeholders must not appear")
 const featuredSources = Array.from(config.matchAll(/title: "[^"]+",\s+featured: true,[\s\S]*?source: "(https:\/\/github\.com\/[^"]+)"/g), match => match[1])
 assert.deepEqual(featuredSources, projectSources.slice(0, 6), "Homepage shows exactly the first six projects")
-assert.deepEqual(projectSources.slice(0, 7), ["https://github.com/everhush/nixship", "https://github.com/everhush/nixship-android", "https://github.com/everhush/Ogh", "https://github.com/AOSSIE-Org/Rein", "https://github.com/everhush/harbur", "https://github.com/everhush/WebIDE", "https://github.com/everhush/kitsy"], "Completed projects first")
+assert.deepEqual(projectSources.slice(0, 7), ["https://github.com/everhush/Ogh", "https://github.com/AOSSIE-Org/Rein", "https://github.com/everhush/nixship", "https://github.com/everhush/nixship-android", "https://github.com/everhush/harbur", "https://github.com/everhush/WebIDE", "https://github.com/everhush/kitsy"], "Completed projects first")
 assert.ok(featuredSources.includes("https://github.com/everhush/WebIDE"), "WebIDE must be featured")
 assert.ok(featuredSources.includes("https://github.com/everhush/Ogh"), "Ogh must be featured")
 assert.ok(featuredSources.includes("https://github.com/AOSSIE-Org/Rein"), "Rein must be featured")
@@ -110,14 +110,25 @@ for (const html of [home, ideasPage]) {
 }
 assert.match(themeCss, /\.content-badge\s*\{/, "Responsive badge styling is compiled")
 for (const route of ideaRoutes) {
-  await get(route)
+  const html = await (await get(route)).text()
+  const gsoc = route === "/ideas/gsoc" || route.startsWith("/ideas/gsoc/")
+  assert.equal((html.match(/id="program-guidance"/g) ?? []).length, gsoc ? 1 : 0, "Shared guidance appears once on GSoC routes only: " + route)
+  if (gsoc) {
+    const guidance = html.match(/<section aria-labelledby="program-guidance"[^>]*>[\s\S]*?<\/section>/)?.[0]
+    assert.ok(guidance, "Shared guidance: " + route)
+    assert.ok(guidance.includes(`href="${discordUrl}"`) && guidance.includes('href="https://discord.com/channels/1576086775686893618/1576086775686893620"'), "Discord invite and rules: " + route)
+    assert.ok(guidance.includes("before contacting mentors, starting a prototype or preparing a proposal"), "Rules notice: " + route)
+    assert.ok(guidance.includes('href="/ai-policy"') && guidance.includes('href="https://discord.com/channels/1576086775686893618/1577000795696799784"'), "AI policy and submission guidance: " + route)
+    assert.match(guidance, /<li><strong>Pre-evaluation:<\/strong> Refer to the pinned evaluation post[^<]*<\/li><\/ul>/, "Pre-evaluation is the final item: " + route)
+  }
   if (route.split("/").length === 5) {
     assert.ok(home.includes(`href="${route}"`), "Homepage idea missing: " + route)
     assert.ok(ideasPage.includes(`href="${route}"`), "Ideas index missing: " + route)
-    if (route.startsWith("/ideas/gsoc/2027/")) {
-      const article = await (await get(route)).text()
-      assert.ok(article.includes('<strong><a href="https://discord.com/channels/1576086775686893618/1576086775686893620">Important: Read every message in the official rules channel'), "Prominent linked rules notice: " + route)
-      assert.doesNotMatch(article, /<blockquote>\s*<p>\s*<strong>Important: Read all rules first/, "No quoted rules notice: " + route)
+    if (gsoc) {
+      const article = html.match(/<article[^>]*>[\s\S]*?<\/article>/)?.[0]
+      assert.ok(article, "Idea article: " + route)
+      assert.doesNotMatch(article, /href="https?:\/\/(?:discord\.com|discord\.gg)\//, "No duplicate Discord links: " + route)
+      assert.doesNotMatch(article, /Prototype submission destination:|Important: Read every message/, "No duplicate common instructions: " + route)
     }
   }
 }
@@ -190,6 +201,8 @@ for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
   const file = path.join(ideaDir, entry.name, "page.md")
   if (!existsSync(file)) continue
   const { data, content: source } = matter(readFileSync(file, "utf8"))
+  assert.doesNotMatch(source, /https?:\/\/(?:discord\.com|discord\.gg)\//, "No Discord links in idea Markdown: " + entry.name)
+  assert.ok(!source.includes("## Pre-evaluation") && !source.includes("Prototype submission destination:"), "No duplicated guidance in idea Markdown: " + entry.name)
   assert.equal(source.split("\n").filter(line => line === "## Willing to work with the following tech stack").length, 1, "Tech-stack heading: " + entry.name)
   assert.ok(!source.includes("## Willing to learn the following tech stack"), "Old tech-stack heading: " + entry.name)
   const mentorSection = source.split("## Mentors")[1]?.split("\n## ")[0] ?? ""

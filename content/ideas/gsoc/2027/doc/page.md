@@ -9,8 +9,6 @@ tags: [Research]
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/w9Bv83aex3) first.
-
 ## Description
 
 [DOC](https://github.com/everhush/DOC) is a typed dependency-oriented programming language, computational model and native compiler. Its dependency graph enables implicit parallelism, reactive incremental computation, demand-driven evaluation and result reuse, with eligible work distributed automatically across CPU and GPU resources. Advance DOC's programming model, runtime and execution efficiency while strengthening its semantic and empirical foundations.
@@ -33,10 +31,6 @@ DOC, Rust (reference implementation), C and WGSL (compilation targets), WebGPU.
 | --- | --- |
 | TODO | TODO |
 
-## Pre-evaluation
+## Academic or research qualification
 
-**Academic or research qualification:** Applicants must hold a master's degree in a relevant field, be pursuing master's-level or doctoral study in a relevant field, or have conducted or be actively participating in relevant research in at least one area: theory of computation, parallel computation, GPU computing/GPGPU, GPU kernel programming or shader-based GPU computation (e.g. WebGL). Practical understanding and this qualification are assessed separately.
-
-Join the [official Discord server](https://discord.gg/w9Bv83aex3) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680700529348618) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
-
-**Prototype submission destination:** [DOC prototype directory](https://github.com/everhush/DOC/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype covering the project scope; start its PR title with `[PROTOTYPE]`.
+Applicants must hold a master's degree in a relevant field, be pursuing master's-level or doctoral study in a relevant field, or have conducted or be actively participating in relevant research in at least one area: theory of computation, parallel computation, GPU computing/GPGPU, GPU kernel programming or shader-based GPU computation (e.g. WebGL). Practical understanding and this qualification are assessed separately.

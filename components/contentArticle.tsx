@@ -1,11 +1,12 @@
+import type { ReactNode } from "react"
 import Image from "next/image"
 import BackLink from "./backLink"
 import MDXContent from "./mdx-content"
 import { formatDate } from "@/lib/utils"
 
-export default function ContentArticle({ title, description, date, readtime, image, placeholder, tags, content, backHref, backLabel, blog = false }: {
+export default function ContentArticle({ title, description, date, readtime, image, placeholder, tags, content, backHref, backLabel, guidance, blog = false }: {
   title: string; description?: string; date?: string; readtime?: number; image?: string; placeholder?: boolean; tags?: string[];
-  content: string; backHref: string; backLabel: string; blog?: boolean;
+  content: string; backHref: string; backLabel: string; guidance?: ReactNode; blog?: boolean;
 }) {
   return (
     <main className="mx-auto max-w-3xl space-y-6 py-10">
@@ -20,6 +21,7 @@ export default function ContentArticle({ title, description, date, readtime, ima
         {description && <p>{description}</p>}
         {(date || readtime !== undefined) && <p className="text-sm text-base-content/70">{[date && formatDate(date), readtime !== undefined && readtime + " min read"].filter(Boolean).join(" · ")}</p>}
       </header>
+      {guidance}
       <article className={`prose max-w-none border-t border-base-content/15 pt-6${blog ? " blog-article sm:prose-lg" : ""}`}><MDXContent source={content} /></article>
     </main>
   )

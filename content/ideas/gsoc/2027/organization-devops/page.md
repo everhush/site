@@ -8,8 +8,6 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/w9Bv83aex3) first.
-
 ## Description
 
 Maintaining multiple open-source repositories requires consistent access management, reproducible CI/CD, useful security and maintenance integrations, and efficient deployment infrastructure. Build a reusable open-source DevOps toolkit that turns repository and service policies into reviewable configuration, automates safe provisioning and reconciliation, and produces evidence of compliance and operational improvements. The same tooling should be useful across projects rather than a collection of one-off administrative scripts.
@@ -44,6 +42,4 @@ GitHub Actions, GitHub REST/GraphQL APIs, GitHub Apps, Terraform, Kubernetes, OC
 
 Mentor assignments to be confirmed before publication.
 
-## Pre-evaluation
-
-Join the [official Discord server](https://discord.gg/w9Bv83aex3) and follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620). The project-specific pinned evaluation and designated prototype repository will be linked after mentor and repository confirmation. Use the `prototype-gsoc-2027` submission branch of the designated repository.
+The project-specific assessment and designated prototype repository will be confirmed after mentor and repository confirmation.

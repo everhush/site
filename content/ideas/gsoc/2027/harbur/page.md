@@ -10,8 +10,6 @@ placeholder: false
 
 **Difficulty and skills:** Advanced · TypeScript, web APIs and CI/CD fundamentals.
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/w9Bv83aex3) first.
-
 ## Description
 
 [Harbur](https://github.com/everhush/harbur) is a snapshot-based code collaboration platform for downloading, editing and uploading files without Git's branch/rebase workflow. Extend Harbur’s collaboration and integration capabilities while retaining its stateless architecture and user-owned storage.
@@ -34,9 +32,3 @@ TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 | --- | --- |
 | Anand | sinchan |
 | Rituraj | Rituraj |
-
-## Pre-evaluation
-
-Join the [official Discord server](https://discord.gg/w9Bv83aex3) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576595629273251901) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
-
-**Prototype submission destination:** [harbur prototype directory](https://github.com/everhush/harbur/tree/prototype-gsoc-2027/PROTOTYPE). The linked branch is for submissions, not production code. Submit one consolidated prototype demonstrating as much of the prescribed assessment as feasible; start its PR title with `[PROTOTYPE]`.
