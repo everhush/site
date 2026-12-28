@@ -21,7 +21,7 @@ placeholder: false
 - Research and deliver the native [unified chat experience](https://github.com/everhush/Ogh/issues/26) and integrate the shared CSI contract with [Cloud-OGH](https://github.com/everhush/cloud-ogh).
 - Demonstrate real multi-platform streaming and supported cloud features, with reproducible builds, tests and user tutorials. The client integration can be verified independently against a reference provider. Coordinate integration evidence with Cloud-OGH while keeping native client work in OGH.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 Kotlin, Compose Multiplatform, Android, native media capture and encoding, RTMP/RTMPS.
 

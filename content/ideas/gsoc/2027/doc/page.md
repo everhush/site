@@ -21,7 +21,7 @@ tags: [Research]
 - Extend empirical evidence for many-core, accelerator and appropriately qualified distributed execution.
 - Publish reproducible programs, correctness and performance evidence, toolchain demonstrations and developer tutorials.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 DOC, Rust (reference implementation), C and WGSL (compilation targets), WebGPU.
 
