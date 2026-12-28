@@ -8,8 +8,6 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/w9Bv83aex3) first.
-
 ## Description
 
 [WebIDE](https://github.com/everhush/WebIDE) combines Code-OSS with TryNix and QEMU compiled to WebAssembly to run real Linux development environments locally in a browser. Its reusable TypeScript SDK supports embedding a workspace in other tools, and host-selected Nix artifacts define packages, toolchains and workspace inputs. The [existing showcase](https://webide-linux.vercel.app) demonstrates Python, guest file editing, shell commands and HTTP previews. Advance this foundation toward broader Linux compatibility and more responsive development workflows.
@@ -33,12 +31,8 @@ TypeScript, Code-OSS, WebAssembly, QEMU, TryNix, Nix and Playwright.
 | --- | --- |
 | TODO | TODO |
 
-Contact mentors in the designated official Discord channels.
+## Technical assessment
 
-## Pre-evaluation
-
-Choose any meaningful working prototype within the WebIDE project scope. Complete as much meaningful work as feasible. If selected, agree on eligible remaining work within the approved program scope and hours. Early completion does not guarantee selection. Follow the [repository contribution and evidence requirements](https://github.com/everhush/WebIDE/blob/master/CONTRIBUTING.md), [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784). Join the [official Discord server](https://discord.gg/w9Bv83aex3) for project discussion.
+Choose any meaningful working prototype within the WebIDE project scope. Complete as much meaningful work as feasible. If selected, agree on eligible remaining work within the approved program scope and hours. Early completion does not guarantee selection. Follow the [repository contribution and evidence requirements](https://github.com/everhush/WebIDE/blob/master/CONTRIBUTING.md).
 
 Submit source, exact environment configuration, reproducible setup and tests, a video demonstrating the entire working prototype and a live deployed URL for independent testing. The deployment must be your submitted build, not the existing showcase. Show real environment boot, commands, the chosen issue outcomes and genuine errors for invalid configuration. Clearly identify any demo data and do not use it as a fallback. Keep the deployed build tied to the submitted revision and provide safe test access. Each implementation PR needs its issue-required showcase or before/after video. Use eligible free resources and discuss accessible alternatives if needed.
-
-**Prototype submission destination:** [WebIDE prototype directory](https://github.com/everhush/WebIDE/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated PR beginning with `[PROTOTYPE]`, within your own username directory.
