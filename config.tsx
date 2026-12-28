@@ -52,20 +52,6 @@ export function About() {
 // Public projects, including explicitly selected projects hosted by other organizations.
 export const projects: ProjectType[] = [
   {
-    title: "Nix Ship",
-    featured: true,
-    description: "An agentic self-hosting and application management platform for trusted Nix flake applications, with release management, routing, diagnostics and approval-gated natural language operations.",
-    source: "https://github.com/everhush/nixship",
-    techstack: [],
-  },
-  {
-    title: "Nix Ship Android",
-    featured: true,
-    description: "An Android application that bundles the Nix Ship control plane and Nix-on-Droid to run and manage self-hosted applications directly on an ARM64 device.",
-    source: "https://github.com/everhush/nixship-android",
-    techstack: [],
-  },
-  {
     title: "Ogh",
     featured: true,
     description: "A local-first Android broadcasting app for camera and screen capture with audio and simultaneous RTMP or RTMPS streams, including YouTube and Twitch integration.",
@@ -77,6 +63,20 @@ export const projects: ProjectType[] = [
     featured: true,
     description: "A cross-platform remote desktop tool for Windows and Linux with browser-based screen mirroring, audio, mouse and keyboard control, touch gestures, virtual gamepad, clipboard and file sharing over a local network.",
     source: "https://github.com/AOSSIE-Org/Rein",
+    techstack: [],
+  },
+  {
+    title: "Nix Ship",
+    featured: true,
+    description: "An agentic self-hosting and application management platform for trusted Nix flake applications, with release management, routing, diagnostics and approval-gated natural language operations.",
+    source: "https://github.com/everhush/nixship",
+    techstack: [],
+  },
+  {
+    title: "Nix Ship Android",
+    featured: true,
+    description: "An Android application that bundles the Nix Ship control plane and Nix-on-Droid to run and manage self-hosted applications directly on an ARM64 device.",
+    source: "https://github.com/everhush/nixship-android",
     techstack: [],
   },
   {
