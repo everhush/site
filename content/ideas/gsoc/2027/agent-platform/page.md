@@ -26,7 +26,7 @@ placeholder: false
 - Demonstrate configurable bots for customer support, product research using the X API, and booking management using an external booking API. An organizational or SME assistant is another possible use case.
 - Publish reproducible tests, a product showcase and user tutorials covering setup, messaging, external APIs and handoffs.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 TypeScript, Vinext, Vite+, Vercel EVE, Chat SDK, PostgreSQL, Kubernetes (CloudNativePG, Argo CD), Playwright.
 

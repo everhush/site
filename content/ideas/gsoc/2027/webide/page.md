@@ -21,7 +21,7 @@ Possible directions include:
 - Explore [desktop and mobile feasibility](https://github.com/everhush/WebIDE/issues/14) using the same workspace protocol.
 - Publish reproducible configurations, evidence, deployed demonstrations and user tutorials.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 TypeScript, Code-OSS, WebAssembly, QEMU, TryNix, Nix and Playwright.
 

@@ -23,7 +23,7 @@ Archived internal concept, not an approved public GSoC idea. Routine administrat
 - Measure and reduce resource usage across services: identify actual CPU, memory, storage, network and idle costs; simplify or redesign inefficient architecture where evidence supports it. Compare before/after measurements and preserve functionality, performance and reliability. Avoid over-engineering and unnecessary complexity. Coordinate cost attribution and pricing with the separate cloud-cost idea.
 - Deliver bounded reusable software and validated migrations, not routine administration. Use isolated environments and least privilege; no production credentials needed for pre-evaluation.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 TypeScript, AI agent frameworks, GitHub Actions, Kubernetes.
 

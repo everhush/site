@@ -21,7 +21,7 @@ placeholder: false
 - Evaluate model performance and usability on representative tasks, including feasible local inference.
 - Demonstrate real workload management on supported devices, with reproducible comparisons, tests, setup guides and user tutorials.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
 

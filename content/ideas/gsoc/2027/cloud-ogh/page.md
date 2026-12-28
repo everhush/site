@@ -21,7 +21,7 @@ placeholder: false
 - Design the Cloud Services Interface (CSI) and deliver a secure, independently deployable reference provider with account-specific capabilities.
 - Demonstrate real hosted features with reproducible deployment, integration tests and user tutorials. Verify the provider against a reference client; demonstrate live integration with OGH when its client implementation is available.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 TypeScript, Vinext, PostgreSQL, Kubernetes.
 

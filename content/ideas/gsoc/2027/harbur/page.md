@@ -22,7 +22,7 @@ placeholder: false
 - Expand storage choices, usability and operational reliability while preserving the user-controlled data model.
 - Publish a working deployment, reproducible test evidence, technical demonstration and practical user tutorials.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 TypeScript, TanStack Start, Vite, Google Drive, Playwright.
 

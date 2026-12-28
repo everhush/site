@@ -22,7 +22,7 @@ placeholder: false
 - Demonstrate real Windows x86-64 and native Android ARM64 software testing through the APIs, alongside Linux workflows and independent acceptance.
 - Validate on your own suitable local machine with K3s and real compatible hardware; managed Kubernetes (such as AWS EKS) testing is preferred where feasible, not mandatory, and publish reproducible tests, API documentation, product demonstrations and tutorials.
 
-## Willing to work with the following tech stack
+## Willing to work with:
 
 TypeScript, Vinext, Vite+, Kubernetes (KubeVirt, CDI, CloudNativePG), PostgreSQL, noVNC, Playwright.
 

@@ -203,8 +203,8 @@ for (const entry of readdirSync(ideaDir, { withFileTypes: true })) {
   const { data, content: source } = matter(readFileSync(file, "utf8"))
   assert.doesNotMatch(source, /https?:\/\/(?:discord\.com|discord\.gg)\//, "No Discord links in idea Markdown: " + entry.name)
   assert.ok(!source.includes("## Pre-evaluation") && !source.includes("Prototype submission destination:"), "No duplicated guidance in idea Markdown: " + entry.name)
-  assert.equal(source.split("\n").filter(line => line === "## Willing to work with the following tech stack").length, 1, "Tech-stack heading: " + entry.name)
-  assert.ok(!source.includes("## Willing to learn the following tech stack"), "Old tech-stack heading: " + entry.name)
+  assert.equal(source.split("\n").filter(line => line === "## Willing to work with:").length, 1, "Tech-stack heading: " + entry.name)
+  assert.doesNotMatch(source, /^## Willing to (?:learn|work with) the following tech stack$/m, "Old tech-stack heading: " + entry.name)
   const mentorSection = source.split("## Mentors")[1]?.split("\n## ")[0] ?? ""
   assert.deepEqual(mentorSection.split("\n").filter(line => line.startsWith("|")), [
     "| Name | Discord |",
