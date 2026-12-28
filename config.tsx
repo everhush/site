@@ -21,10 +21,11 @@ export const sourceUrl = "https://github.com/everhush/site"
 // Set a URL (or mailto: address) to show the corresponding social button.
 export const socials: { id: "github" | "mail" | "twitter" | "discord"; label: string; href: string | null }[] = [
   { id: "github", label: "GitHub", href: organizationUrl },
-  { id: "discord", label: "Discord", href: "https://discord.gg/5HkAwUjNR" },
+  { id: "discord", label: "Discord", href: "https://discord.gg/w9Bv83aex3" },
   { id: "mail", label: "Email", href: null },
   { id: "twitter", label: "X / Twitter", href: null },
 ]
+export const discordUrl = socials.find(social => social.id === "discord")!.href!
 
 export const routes: routesType[] = [
   { name: "Posts", link: "/posts" },

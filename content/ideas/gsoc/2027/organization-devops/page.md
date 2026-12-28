@@ -8,7 +8,7 @@ placeholder: false
 
 **Project length:** 350 hours (large)
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** Follow all applicable rules. If you are not a server member, [join the official Discord server](https://discord.gg/w9Bv83aex3) first.
 
 ## Description
 
@@ -46,4 +46,4 @@ Mentor assignments to be confirmed before publication.
 
 ## Pre-evaluation
 
-Join the [official Discord server](https://discord.gg/5HkAwUjNR) and follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620). The project-specific pinned evaluation and designated prototype repository will be linked after mentor and repository confirmation. Use the `prototype-gsoc-2027` submission branch of the designated repository.
+Join the [official Discord server](https://discord.gg/w9Bv83aex3) and follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620). The project-specific pinned evaluation and designated prototype repository will be linked after mentor and repository confirmation. Use the `prototype-gsoc-2027` submission branch of the designated repository.

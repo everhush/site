@@ -2,7 +2,7 @@
 
 Discover Everhush's open source software, contributor resources, project ideas and community updates. This repository contains the website source and public content.
 
-[Explore our repositories](https://github.com/everhush) · [Join the community](https://discord.gg/5HkAwUjNR) · [View project ideas](content/ideas/)
+[Explore our repositories](https://github.com/everhush) · [Join the community](https://discord.gg/w9Bv83aex3) · [View project ideas](content/ideas/)
 
 [AI usage policy](AI_POLICY.md) · Responsible AI-assisted development and review are encouraged.
 

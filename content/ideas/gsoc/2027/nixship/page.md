@@ -10,7 +10,7 @@ placeholder: false
 
 **Difficulty and skills:** Advanced · TypeScript, Linux and Nix fundamentals; model evaluation experience helpful.
 
-**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/5HkAwUjNR) first.
+**[Important: Read every message in the official rules channel before contacting mentors, beginning a prototype or preparing a proposal.](https://discord.com/channels/1576086775686893618/1576086775686893620)** If you are not a server member, [join the official Discord server](https://discord.gg/w9Bv83aex3) first.
 
 ## Description
 
@@ -35,6 +35,6 @@ Nix, TypeScript, Next.js, SQLite, AI SDK, Playwright.
 
 ## Pre-evaluation
 
-Join the [official Discord server](https://discord.gg/5HkAwUjNR) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680686453268640) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
+Join the [official Discord server](https://discord.gg/w9Bv83aex3) and open the project's forum. Read the [pinned project evaluation post](https://discord.com/channels/1576086775686893618/1576680686453268640) for the complete assessment and submission instructions. Use the project's discussion post for questions and submissions; follow the [submission instructions](https://discord.com/channels/1576086775686893618/1577000795696799784).
 
 **Prototype submission destination:** [nixship prototype directory](https://github.com/everhush/nixship/tree/prototype-gsoc-2027/PROTOTYPE). Submit one consolidated prototype demonstrating as much of the prescribed assessment as feasible; start its PR title with `[PROTOTYPE]`.

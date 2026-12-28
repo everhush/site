@@ -51,6 +51,14 @@ assert.ok(home.includes(`href="${organizationUrl}"`), "Homepage GitHub organizat
 const discordUrl = config.match(/id: "discord", label: "Discord", href: "([^"]+)"/)?.[1]
 assert.ok(discordUrl, "Discord invite configured")
 assert.ok(home.includes(`href="${discordUrl}"`), "Homepage Discord community link")
+const discordInviteCode = new URL(discordUrl).pathname.split("/").filter(Boolean).pop()
+assert.ok(discordInviteCode, "Discord invite code configured")
+try {
+  const duplicated = execFileSync("git", ["grep", "-inF", discordInviteCode, "--", "app", "components", "lib", "public", "package.json", "package-lock.json"], { encoding: "utf8" })
+  assert.fail("Discord invite repeated outside config.tsx:\n" + duplicated)
+} catch (error) {
+  if (error.status !== 1) throw error
+}
 const countResponse = await get("/api/discord-count")
 const { memberCount } = await countResponse.json()
 assert.ok(memberCount === null || (Number.isSafeInteger(memberCount) && memberCount >= 0), "Discord count API returns a valid count or null")
