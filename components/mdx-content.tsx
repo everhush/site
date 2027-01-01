@@ -1,6 +1,5 @@
 "use client"
 
-import mermaid from "mermaid"
 import { isValidElement, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { useTheme } from "next-themes"
 import ReactMarkdown from "react-markdown"
@@ -20,8 +19,12 @@ function MermaidDiagram({ source }: { source: string }) {
   useEffect(() => {
     let active = true
     const renderId = "mermaid-" + id + "-" + ++attempt.current
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: palette, flowchart: { htmlLabels: false } })
-    mermaid.render(renderId, source.trim()).then(({ svg }) => {
+    async function render() {
+      // Ordinary Markdown should not load the diagram renderer.
+      const { default: mermaid } = await import("mermaid")
+      if (!active) return
+      mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: palette, flowchart: { htmlLabels: false } })
+      const { svg } = await mermaid.render(renderId, source.trim())
       if (!active) return
       const template = document.createElement("template")
       template.innerHTML = svg
@@ -35,7 +38,8 @@ function MermaidDiagram({ source }: { source: string }) {
         image.setAttribute("aria-label", "Architecture flowchart")
       }
       setResult({ svg: image.outerHTML, failed: false })
-    }).catch((error: unknown) => {
+    }
+    void render().catch((error: unknown) => {
       if (active) {
         console.error("Mermaid rendering failed", error)
         setResult({ svg: "", failed: true })
